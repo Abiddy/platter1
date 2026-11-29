@@ -99,6 +99,16 @@ function cleanCravings(list) {
   return out.length ? out : null;
 }
 const cravingsOf = (menu) => menu.cravings || DEFAULT_CRAVINGS;
+// The free item an order gets: the guest's pick when the restaurant offers a choice, else its one free item.
+// Returns '' when the guest still has to choose (or picked something that isn't on the list).
+function freeNameFor(rest, freeId) {
+  const f = rest.menu.free || {};
+  if (!f.opts || !f.opts.length) return f.name || 'free item';
+  const id = String(freeId || '');
+  if (!f.opts.includes(id)) return '';
+  const it = rest.menu.items.find((i) => i.id === id && i.on !== false);
+  return it ? it.n : '';
+}
 // Item tags guests can filter or lean on: halal/vegetarian are strict filters, the rest are preferences.
 const TAGS = ['halal', 'vegetarian', 'seafood', 'spicy', 'savory', 'breakfast', 'lunch'];
 // a dish photo: our own /img folder or our CDN
@@ -126,7 +136,9 @@ function cleanMenu(b) {
   }).filter((i) => i.n);
   const ids = new Set(items.filter((i) => i.k !== 'drink').map((i) => i.id));
   const popular = (Array.isArray(b.popular) ? b.popular : []).map((x) => String(x)).filter((x, k, a) => ids.has(x) && a.indexOf(x) === k).slice(0, 30);
-  const menu = { free: { on: !!f.on, name: clean(f.name, 40) || 'free item', min: num(f.min, 0, 500), grace: num(f.grace ?? 0.5, 0, 5), img: okImg(f.img) ? String(f.img) : '' }, items, popular };
+  const allIds = new Set(items.map((i) => i.id));
+  const opts = (Array.isArray(f.opts) ? f.opts : []).map((x) => String(x)).filter((x, k, a) => allIds.has(x) && a.indexOf(x) === k).slice(0, 30);
+  const menu = { free: { on: !!f.on, name: clean(f.name, 40) || 'free item', min: num(f.min, 0, 500), grace: num(f.grace ?? 0.5, 0, 5), img: okImg(f.img) ? String(f.img) : '', ...(opts.length ? { opts } : {}) }, items, popular };
   if (cravings) menu.cravings = cravings;
   const lib = cleanLibrary(b.library, new Set(items.map((i) => i.id)), CRAVES);
   if (lib.length) menu.library = lib;
@@ -410,7 +422,7 @@ function menuFromRows(rows, keep, key) {
   return cleanMenu({ free: keep.free || { on: true, name: 'Iced tea', min: 20, grace: 0.5 }, popular, cravings, items, library });
 }
 // Build the Square order for a Foodol cart. Prices always come from Square's catalog, never the browser.
-async function sqOrderFor(rest, lines, extra) {
+async function sqOrderFor(rest, lines, extra, freeId) {
   const byId = new Map(rest.menu.items.map((i) => [i.id, i]));
   const picked = [];
   for (const l of Array.isArray(lines) ? lines.slice(0, 30) : []) {
@@ -429,8 +441,9 @@ async function sqOrderFor(rest, lines, extra) {
   const total = calc.order.total_money.amount, tax = (calc.order.total_tax_money || {}).amount || 0;
   const subtotal = total - tax, free = rest.menu.free;
   const qualifies = !!(extra && free && free.on && subtotal / 100 >= free.min - (free.grace || 0));
-  if (qualifies) order.line_items.push({ name: `FREE ${free.name} (Foodol)`, quantity: '1', base_price_money: { amount: 0, currency: 'USD' }, note: 'Free with a Foodol combo' });
-  return { order, picked, subtotal, tax, total, qualifies };
+  const freeName = qualifies ? freeNameFor(rest, freeId) : '';
+  if (freeName) order.line_items.push({ name: `FREE ${freeName} (Foodol)`, quantity: '1', base_price_money: { amount: 0, currency: 'USD' }, note: 'Free with a Foodol combo' });
+  return { order, picked, subtotal, tax, total, qualifies, freeName };
 }
 
 /* ---------- Clover: same idea, through Clover's Platform API (orders) + Ecommerce API (payments) ---------- */
@@ -463,7 +476,7 @@ function menuFromClover(items, keep) {
     .map((i) => ({ pid: i.id, s: (i.categories && i.categories.elements && i.categories.elements[0] && i.categories.elements[0].name) || 'Menu', n: i.name, d: i.alternateName || '', p: (i.price || 0) / 100 }));
   return menuFromRows(rows, keep, 'cl');
 }
-async function clOrderFor(rest, lines, extra) {
+async function clOrderFor(rest, lines, extra, freeId) {
   const byId = new Map(rest.menu.items.map((i) => [i.id, i]));
   const picked = [];
   for (const l of Array.isArray(lines) ? lines.slice(0, 30) : []) {
@@ -481,30 +494,30 @@ async function clOrderFor(rest, lines, extra) {
   const tax = calc.taxAmount != null ? Math.round(+calc.taxAmount) : Math.max(0, total - subtotal);
   const free = rest.menu.free;
   const qualifies = !!(extra && free && free.on && subtotal / 100 >= free.min - (free.grace || 0));
-  return { cart, picked, subtotal, tax, total: total || subtotal + tax, qualifies };
+  return { cart, picked, subtotal, tax, total: total || subtotal + tax, qualifies, freeName: qualifies ? freeNameFor(rest, freeId) : '' };
 }
 
 // One interface for every POS, so the routes don't care which one a restaurant uses.
 const PROVIDERS = {
   square: {
-    quote: (rest, items, extra) => sqOrderFor(rest, items, extra),
+    quote: (rest, items, extra, freeId) => sqOrderFor(rest, items, extra, freeId),
     async place(rest, q, o) {
       const { order: created } = await sq(rest, '/v2/orders', { method: 'POST', body: JSON.stringify({ idempotency_key: o.idem + '-order', order: { ...q.order, reference_id: 'foodol-' + o.code, source: { name: 'Foodol' },
-        fulfillments: [{ type: 'PICKUP', state: 'PROPOSED', pickup_details: { schedule_type: 'ASAP', prep_time_duration: 'PT20M', note: `Foodol #${o.code}${q.qualifies ? ' · includes FREE ' + rest.menu.free.name : ''}`, recipient: { display_name: o.name, phone_number: o.phone, email_address: o.email || undefined } } }] } }) });
+        fulfillments: [{ type: 'PICKUP', state: 'PROPOSED', pickup_details: { schedule_type: 'ASAP', prep_time_duration: 'PT20M', note: `Foodol #${o.code}${q.freeName ? ' · includes FREE ' + q.freeName : ''}`, recipient: { display_name: o.name, phone_number: o.phone, email_address: o.email || undefined } } }] } }) });
       const { payment } = await sq(rest, '/v2/payments', { method: 'POST', body: JSON.stringify({ idempotency_key: o.idem + '-pay', source_id: o.sourceId, verification_token: o.verificationToken || undefined,
         amount_money: created.total_money, order_id: created.id, location_id: rest.square.locationId, autocomplete: true, buyer_email_address: o.email || undefined, buyer_phone_number: o.phone, note: `Foodol pickup for ${o.name}` }) });
       return { posOrderId: created.id, charged: created.total_money.amount, paymentStatus: payment.status, receiptUrl: payment.receipt_url || null, field: 'squareOrderId' };
     },
   },
   clover: {
-    quote: (rest, items, extra) => clOrderFor(rest, items, extra),
+    quote: (rest, items, extra, freeId) => clOrderFor(rest, items, extra, freeId),
     async place(rest, q, o) {
       if (!rest.clover.ecomPrivate) throw new ClError('Online payments aren’t switched on for this restaurant yet.', 503);
       const mid = rest.clover.mid;
-      const note = `Foodol #${o.code} · PICKUP for ${o.name} · ${o.phone}${q.qualifies ? ' · includes FREE ' + rest.menu.free.name : ''}`;
+      const note = `Foodol #${o.code} · PICKUP for ${o.name} · ${o.phone}${q.freeName ? ' · includes FREE ' + q.freeName : ''}`;
       const created = await cl(rest, `/v3/merchants/${mid}/atomic_order/orders`, { method: 'POST', body: JSON.stringify({ orderCart: { ...q.cart, title: `Foodol · ${o.name}`.slice(0, 60), note } }) });
-      if (q.qualifies) {
-        await cl(rest, `/v3/merchants/${mid}/orders/${created.id}/line_items`, { method: 'POST', body: JSON.stringify({ name: `FREE ${rest.menu.free.name} (Foodol)`.slice(0, 127), price: 0, note: 'Free with a Foodol combo' }) }).catch(() => {});
+      if (q.freeName) {
+        await cl(rest, `/v3/merchants/${mid}/orders/${created.id}/line_items`, { method: 'POST', body: JSON.stringify({ name: `FREE ${q.freeName} (Foodol)`.slice(0, 127), price: 0, note: 'Free with a Foodol combo' }) }).catch(() => {});
       }
       let paid;
       try {
@@ -542,7 +555,7 @@ http.createServer(async (req, res) => {
       r: rest.slug,
       code: newCode(rest.slug),
       kind: clean(b.kind, 20), title: clean(b.title, 40), party: Math.min(20, +b.party || 1),
-      items, extra: clean(b.extra, 40), lib: libIds(b.lib),
+      items, extra: b.extra ? (rest.menu.free && rest.menu.free.opts ? freeNameFor(rest, b.freeId) : clean(b.extra, 40)) : '', lib: libIds(b.lib),
       total: Math.round(items.reduce((t, i) => t + i.p * i.q, 0) * 100) / 100,
       src: clean(url.searchParams.get('src') || b.src, 20),
       email: cleanEmail(b.email),
@@ -572,7 +585,7 @@ http.createServer(async (req, res) => {
   if (p === '/api/pay/quote' && req.method === 'POST') {
     const b = await readBody(req), rest = findR(clean(b.r, 40));
     if (!posOf(rest)) return send(res, 404, { error: 'Online ordering isn’t set up here.' });
-    try { const q = await PROVIDERS[posOf(rest)].quote(rest, b.items, b.extra); return send(res, 200, { subtotal: q.subtotal, tax: q.tax, total: q.total, free: q.qualifies }); }
+    try { const q = await PROVIDERS[posOf(rest)].quote(rest, b.items, b.extra, b.freeId); return send(res, 200, { subtotal: q.subtotal, tax: q.tax, total: q.total, free: q.qualifies, freeName: q.freeName }); }
     catch (e) { return send(res, e.status && e.status < 500 ? e.status : 502, { error: e.message }); }
   }
   if (p === '/api/pay' && req.method === 'POST') {
@@ -586,14 +599,15 @@ http.createServer(async (req, res) => {
     if (!b.sourceId) return send(res, 400, { error: 'Payment details are missing.' });
     const idem = clean(b.idem, 40).replace(/[^\w-]/g, '') || crypto.randomUUID();
     try {
-      const q = await P.quote(rest, b.items, b.extra);
+      const q = await P.quote(rest, b.items, b.extra, b.freeId);
+      if (q.qualifies && !q.freeName) return send(res, 400, { error: 'Choose your free item first.' });
       if (q.qualifies && !email) return send(res, 400, { error: 'Add your email to get the free item.' });
       const code = newCode(rest.slug);
       const placed = await P.place(rest, q, { code, name, phone, email, idem, sourceId: String(b.sourceId), verificationToken: b.verificationToken });
       const order = {
         id: crypto.randomBytes(9).toString('base64url'), r: rest.slug, code,
         kind: clean(b.kind, 20), title: clean(b.title, 40), party: Math.min(20, +b.party || 1), lib: libIds(b.lib),
-        items: q.picked.map(({ it, q: n }) => ({ n: it.n, q: n, p: it.p })), extra: q.qualifies ? rest.menu.free.name : '',
+        items: q.picked.map(({ it, q: n }) => ({ n: it.n, q: n, p: it.p })), extra: q.freeName || '',
         total: q.subtotal / 100, tax: q.tax / 100, charged: placed.charged / 100,
         paid: true, pickupName: name, pos: posOf(rest), [placed.field]: placed.posOrderId, paymentStatus: placed.paymentStatus, receiptUrl: placed.receiptUrl,
         src: clean(b.src, 20), email, createdAt: new Date().toISOString(), redeemedAt: new Date().toISOString(),
@@ -921,7 +935,7 @@ try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'a
     if (live.items.filter((i) => i.k !== 'drink').length < 2) return send(res, 200, simplePage(`Foodol is coming to ${rest.name}`, '<p>Foodol is setting up the menu here. Check back soon!</p>'), MIME['.html']);
     const img = `https://d2ol7oe51mr4n9.cloudfront.net/user_3GsbRE1t9hIx7tjNcLo5jEaZ8ao/${/^[0-9a-f-]{36}$/.test(rest.ogImage || '') ? rest.ogImage : OG_GENERIC}.jpg`;
     const title = `${rest.name} · Let Foodol pick your perfect meal`;
-    const desc = `Two quick questions and Foodol picks your perfect combo at ${rest.name}${rest.menu.free && rest.menu.free.on ? `, plus a free ${rest.menu.free.name} on orders $${rest.menu.free.min}+` : ''}.`;
+    const desc = `Two quick questions and Foodol picks your perfect combo at ${rest.name}${rest.menu.free && rest.menu.free.on ? `, plus a free ${rest.menu.free.opts ? 'item of your choice' : rest.menu.free.name} on orders $${rest.menu.free.min}+` : ''}.`;
     const head = `<title>${escH(title)}</title>
 <meta name="description" content="${escH(desc)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Foodol">

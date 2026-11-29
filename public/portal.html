@@ -65,6 +65,25 @@ h2{font-size:30px;font-weight:800;letter-spacing:-.025em}
 .sw{width:46px;height:28px;border-radius:99px;background:#d6e0da;position:relative;transition:background .15s;flex:none}
 .sw:after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .15s}
 .sw.on{background:var(--g)}.sw.on:after{left:21px}
+.fmode{display:inline-flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px;margin-top:2px}
+.fmode button{font-weight:700;font-size:14px;color:var(--ink2);padding:9px 14px;border-radius:9px}
+.fmode button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(18,58,34,.12)}
+.fopts{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.fopts .ftop{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.fopts .ftop .in{padding:10px 12px;font-size:14px}
+.fopts .fcnt{flex:none;font-size:13px;font-weight:700;color:var(--gd);background:var(--soft);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.fopts .flist{max-height:380px;overflow:auto}
+.fopts .fsec{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;padding:10px 12px 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);z-index:1}
+.fopts .fsec button{font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--gd)}
+.fopts .fo{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 12px;border-bottom:1px solid #f1f5f2;font-size:14.5px}
+.fopts .fo:hover{background:#fafcfb}
+.fopts .fo .bx{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #cfdcd4;display:grid;place-items:center;color:#fff;transition:background .12s,border-color .12s}
+.fopts .fo.on .bx{background:var(--g);border-color:var(--g)}
+.fopts .fo .th{flex:none;width:34px;height:34px;border-radius:9px;overflow:hidden;background:var(--soft)}
+.fopts .fo .th img{width:100%;height:100%;object-fit:cover}
+.fopts .fo .n{flex:1;font-weight:600}.fopts .fo .p{color:var(--mut);font-size:13.5px}
+.prev .stk{display:flex;justify-content:center;margin:12px 0 2px}.prev .stk span{width:38px;height:38px;border-radius:50%;overflow:hidden;border:2.5px solid #fff6e4;margin-left:-10px;background:#fff}
+.prev .stk img{width:100%;height:100%;object-fit:cover}
 .prev{background:#fff6e4;border-radius:20px;padding:26px;text-align:center}
 .prev .f{font-weight:800;font-size:54px;color:var(--org);letter-spacing:-.04em;line-height:1}
 .prev .n{font-weight:800;font-size:26px;margin-top:4px}
@@ -291,7 +310,11 @@ td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
       <div class="free">
         <div class="card">
           <div class="fld"><div class="tgl"><button class="sw" id="fon" type="button" aria-label="Free item on or off"></button><span id="fonl"></span></div></div>
-          <div class="fld"><label for="fname">Free item</label><input class="in" id="fname" maxlength="40" placeholder="Thai iced tea"><small>Pick something cheap for you that guests love, ideally under $1 to make.</small></div>
+          <div class="fld"><label>How it works</label><div class="fmode" id="fmode"><button type="button" data-m="one">One free item</button><button type="button" data-m="pick">Guests choose</button></div></div>
+          <div class="fld"><label for="fname" id="fnameL">Free item</label><input class="in" id="fname" maxlength="40" placeholder="Thai iced tea"><small id="fnameS">Pick something cheap for you that guests love, ideally under $1 to make.</small></div>
+          <div class="fld" id="foptsW" hidden><label>Guests choose one of</label>
+            <div class="fopts"><div class="ftop"><input class="in" id="fq" placeholder="Search your menu"><span class="fcnt" id="fcnt"></span></div><div class="flist" id="flist"></div></div>
+            <small>Guests who earn the reward pick one of these before they pay. Tip: add a whole section, like all your coffees.</small></div>
           <div class="fld"><label for="fmin">Minimum order</label><div class="money"><input class="in" id="fmin" type="number" min="0" step="0.5"></div><small>Set it a little above your usual order, so guests add one more thing to get it.</small></div>
           <div class="fld"><label for="fgr">Rounding allowance</label><div class="money"><input class="in" id="fgr" type="number" min="0" max="5" step="0.25"></div><small>Orders this close to the minimum still qualify, so nobody sees “add 2 cents”.</small></div>
         </div>
@@ -414,7 +437,7 @@ function renderOverview(){
   const freeGiven = o.filter((x) => x.extra).length;
   const st = [[D.totalOrders,'Foodol orders','var(--soft)'],[money(sum(o)),'Foodol sales','var(--peach)'],[money(o.length ? sum(o) / o.length : 0),'average order','var(--sky)'],[red.length,'confirmed by cashier','var(--butter)'],[freeGiven,'free items given','#f3eefb'],[(D.guests || []).length,'guest emails','#eef8f1']];
   $('stats').innerHTML = st.map(([v,l,bg]) => `<div class="stat" style="background:${bg}"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
-  $('qfree').textContent = M.free.on ? `Free ${M.free.name} on orders over ${money(M.free.min)}` : 'Off right now';
+  $('qfree').textContent = M.free.on ? (Array.isArray(M.free.opts) ? `Guests pick ${M.free.name} (${M.free.opts.length} items) on orders over ${money(M.free.min)}` : `Free ${M.free.name} on orders over ${money(M.free.min)}`) : 'Off right now';
   const on = M.items.filter((i) => i.on !== false).length;
   $('qmenu').textContent = `${on} of ${M.items.length} items showing to guests`;
 }
@@ -506,14 +529,45 @@ $('crAdd').onclick = () => { const L = crList(); if (L.length >= 6) return; let 
 
 /* free item */
 function renderFree(){
-  const f = M.free;
+  const f = M.free, pick = Array.isArray(f.opts);
+  $('fmode').querySelectorAll('button').forEach((b) => b.classList.toggle('on', (b.dataset.m === 'pick') === pick));
+  $('foptsW').hidden = !pick;
+  $('fnameL').textContent = pick ? 'Offer name' : 'Free item';
+  $('fname').placeholder = pick ? 'any coffee or cookies' : 'Thai iced tea';
+  $('fnameS').textContent = pick ? 'How the offer reads to guests, e.g. “Get a free coffee or cookies”.' : 'Pick something cheap for you that guests love, ideally under $1 to make.';
+  if (pick) renderFreeOpts();
   $('fon').classList.toggle('on', !!f.on); $('fonl').textContent = f.on ? 'Free item is on' : 'Free item is off';
   if (document.activeElement !== $('fname')) $('fname').value = f.name;
   if (document.activeElement !== $('fmin')) $('fmin').value = f.min;
   if (document.activeElement !== $('fgr')) $('fgr').value = f.grace ?? 0.5;
-  $('pn').textContent = f.name || 'Your free item'; $('pc').textContent = `with any order of ${money(f.min).replace('.00','')} or more`;
+  $('pn').textContent = f.name || 'Your free item'; $('pc').textContent = `${pick ? `guests pick 1 of ${f.opts.length} items, ` : ''}with any order of ${money(f.min).replace('.00','')} or more`;
+  const pics = pick ? f.opts.map((id) => M.items.find((i) => i.id === id)).filter((i) => i && i.img).slice(0, 5) : [];
+  let st = $('fprev').querySelector('.stk'); if (!st) { st = document.createElement('div'); st.className = 'stk'; $('fprev').appendChild(st); }
+  st.innerHTML = pics.map((i) => `<span><img src="${esc(i.img)}" alt=""></span>`).join(''); st.hidden = !pics.length;
   $('fprev').classList.toggle('off', !f.on);
 }
+function renderFreeOpts(){
+  const sel = new Set(M.free.opts), qy = $('fq').value.trim().toLowerCase();
+  const its = M.items.filter((i) => i.on !== false && (!qy || (i.n + ' ' + i.s).toLowerCase().includes(qy)));
+  const secs = [...new Set(its.map((i) => i.s))];
+  const ck = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  $('flist').innerHTML = secs.map((sn) => { const rows = its.filter((i) => i.s === sn), all = rows.every((i) => sel.has(i.id));
+    return `<div class="fsec"><span>${esc(sn)}</span><button type="button" data-sec="${esc(sn)}" data-all="${all ? 0 : 1}">${all ? 'Clear' : 'Select all'}</button></div>` + rows.map((i) => `<button type="button" class="fo${sel.has(i.id) ? ' on' : ''}" data-id="${esc(i.id)}"><span class="bx">${ck}</span><span class="th">${i.img ? `<img src="${esc(i.img)}" alt="">` : ''}</span><span class="n">${esc(i.n)}</span><span class="p">${money(i.p)}</span></button>`).join(''); }).join('') || '<p style="padding:14px;color:var(--mut)">No items match.</p>';
+  $('fcnt').textContent = `${sel.size} selected`;
+}
+$('fmode').onclick = (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.m === 'pick' && !Array.isArray(M.free.opts)) { const cur = M.items.find((i) => i.n === M.free.name); M.free.opts = cur ? [cur.id] : []; }
+  if (b.dataset.m === 'one' && Array.isArray(M.free.opts)) { const first = M.items.find((i) => i.id === M.free.opts[0]); delete M.free.opts; if (first) M.free.name = first.n; }
+  renderFree(); renderOverview(); dirty(); };
+$('fq').oninput = () => renderFreeOpts();
+$('flist').onclick = (e) => {
+  const sb = e.target.closest('[data-sec]'), row = e.target.closest('.fo'); const sel = new Set(M.free.opts);
+  if (sb) { const qy = $('fq').value.trim().toLowerCase(); M.items.filter((i) => i.on !== false && i.s === sb.dataset.sec && (!qy || (i.n + ' ' + i.s).toLowerCase().includes(qy))).forEach((i) => sb.dataset.all === '1' ? sel.add(i.id) : sel.delete(i.id)); }
+  else if (row) { sel.has(row.dataset.id) ? sel.delete(row.dataset.id) : sel.add(row.dataset.id); }
+  else return;
+  M.free.opts = M.items.map((i) => i.id).filter((id) => sel.has(id)).slice(0, 30);
+  renderFree(); renderOverview(); dirty();
+};
 $('fon').onclick = () => { M.free.on = !M.free.on; renderFree(); renderOverview(); dirty(); };
 $('fname').oninput = () => { M.free.name = $('fname').value; renderFree(); renderOverview(); dirty(); };
 $('fmin').oninput = () => { M.free.min = Math.max(0, +$('fmin').value || 0); renderFree(); renderOverview(); dirty(); };
