@@ -70,6 +70,27 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #hello .say.s1{position:absolute;bottom:0;left:50%;width:max-content;max-width:none;transform:translateX(-50%);font-size:clamp(20px,2.9dvh,24px)}
 #hello .say.s1,#hello .say.s2{transform-origin:50% 100%}
 #hello .walker{display:inline-block}
+/* welcome screen: free item is the headline, mascot is the sidekick */
+#hello .htop{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+#hello .addr{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:underline;text-decoration-color:rgba(0,0,0,.18);text-underline-offset:3px;max-width:100%}
+#hello .addr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hello .addr svg{flex:none;color:var(--green)}
+#hello .freebig{text-align:center;margin-bottom:clamp(10px,2.4dvh,26px)}
+#hello .fword{font-size:clamp(84px,15dvh,128px);font-weight:900;line-height:.86;letter-spacing:-.04em;color:var(--green);text-shadow:0 5px 0 var(--green-d)}
+#hello .fline{margin-top:clamp(12px,2dvh,18px);font-size:clamp(19px,2.9dvh,23px);font-weight:700;line-height:1.25;color:var(--ink);text-wrap:balance}
+#hello .fline span{color:var(--green-d);white-space:nowrap}
+#hello .fchip{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(12px,2dvh,16px);padding:6px 16px 6px 6px;background:#fff;border-radius:999px;box-shadow:0 8px 24px rgba(18,58,34,.10),0 1px 3px rgba(18,58,34,.06);text-align:left}
+#hello .fchip b{display:block;font-size:15px;font-weight:800;color:var(--ink);line-height:1.15}
+#hello .fchip small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+#hello .fimg{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;background:var(--green-soft);display:grid;place-items:center;color:var(--green-d)}
+#hello .fimg img{width:100%;height:100%;object-fit:cover}
+#hello .mascot{display:flex;align-items:center;gap:10px}
+#hello .mascot .hero{height:clamp(110px,19dvh,170px);width:auto;max-width:40vw}
+#hello .say.s3{order:2;max-width:170px;margin:0;font-size:clamp(14px,2dvh,16px);padding:10px 14px;border-radius:18px;text-align:left}
+#hello .say.s3::after{left:-5px;top:50%;bottom:auto;width:12px;height:12px;transform:translateY(-50%) rotate(45deg);border-radius:0 0 0 3px;box-shadow:-3px 3px 6px rgba(18,58,34,.05)}
+#hello:not(.seen) .freebig{animation:fbIn .6s cubic-bezier(.2,1.4,.4,1) .15s both}
+#hello:not(.seen) .mascot{animation:fbIn .6s cubic-bezier(.2,1.2,.4,1) .45s both}
+@keyframes fbIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 #hello .walker .hero{transform-origin:50% 100%}
 #hello:not(.seen) .walker{animation:fdWalk 1.25s cubic-bezier(.25,.9,.35,1) both}
 #hello:not(.seen) .walker .hero{animation:fdWaddle .3s ease-in-out 4 alternate both,fdLand .35s ease-out 1.2s forwards}
@@ -205,6 +226,12 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
 #picks .pdots{margin:0 0 10px!important}
 .actrow{display:flex;gap:10px;align-items:stretch}
 .actrow .btn{flex:1}
+/* pickup box: where to collect the order (taps open maps) */
+.pickbox{display:flex;align-items:center;gap:12px;text-align:left;background:var(--green-soft);border-radius:16px;padding:12px 14px;margin:8px 0 14px;color:var(--ink);text-decoration:none}
+.pickbox .pi{flex:none;width:38px;height:38px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center}
+.pickbox .pt{font-size:14.5px;line-height:1.3}.pickbox b{font-weight:800}
+.pickbox small{display:block;margin-top:2px;font-size:13px;color:var(--green-d);text-decoration:underline;text-underline-offset:2px}
+#ticket .pickbox{max-width:360px;width:100%;margin:6px auto 14px}
 #choose.earn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;padding-top:10px;padding-bottom:10px}
 #choose .ctl{display:flex;align-items:center;gap:7px;font-size:18px;white-space:nowrap}
 #choose .cts{font-size:12.5px;font-weight:600;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -343,14 +370,21 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
 
   <!-- 1. hello -->
   <section class="screen on" id="hello">
-    <span class="tag">Foodol has made it to <span class="rName">Sausalido Cafe</span>!</span>
-    <span class="halpill" id="halPill" hidden>✓ Showing halal picks</span>
+    <div class="htop">
+      <span class="tag">Foodol has made it to <span class="rName">Sausalido Cafe</span>!</span>
+      <a class="addr" id="addr" target="_blank" rel="noopener" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span></span></a>
+      <span class="halpill" id="halPill" hidden>✓ Showing halal picks</span>
+    </div>
     <div class="mid">
-      <div class="says">
-        <div class="say s2">I'll pick the best items on the menu for you, <b>plus a FREE item</b> with your order!<small>On orders <span class="fmin">$20</span>+</small></div>
-        <div class="say s1" aria-hidden="true">Hi, I'm Foodol! 👋</div>
+      <div class="freebig" id="freeBig">
+        <div class="fword">FREE</div>
+        <div class="fline">item when you order a <span>Foodol Combo</span></div>
+        <div class="fchip"><span class="fimg" id="freeImg"></span><span><b class="xname2"></b><small>on orders <span class="fmin">$20</span>+</small></span></div>
       </div>
-      <div class="walker"><img class="hero" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GsbRE1t9hIx7tjNcLo5jEaZ8ao/ef5762c4-ec59-4f1f-8adf-2f9ef89aa771.svg" width="1180" height="1395" alt="Foodol waving hello"></div>
+      <div class="mascot">
+        <div class="say s3">I'll pick the best combo for you!</div>
+        <img class="hero" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GsbRE1t9hIx7tjNcLo5jEaZ8ao/ef5762c4-ec59-4f1f-8adf-2f9ef89aa771.svg" width="1180" height="1395" alt="Foodol waving hello">
+      </div>
     </div>
     <div class="bottom">
       <button class="btn" data-go="who">Let me pick for you</button>
@@ -409,6 +443,7 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
     <img class="thumb" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GsbRE1t9hIx7tjNcLo5jEaZ8ao/fb01c05e-949a-4e50-86de-253056e50ede.webp" alt="Foodol giving a thumbs-up">
     <h2 id="tkHead">Show this at the counter</h2>
     <p class="sub" id="tkSub">The cashier will ring up your order and add your free item.</p>
+    <a class="pickbox" id="tkPick" target="_blank" rel="noopener" hidden><span class="pi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><span class="pt"><b>Pickup at <span class="rName">Sausalido Cafe</span></b><small class="pa"></small></span></a>
     <div class="tk" id="tk">
       <div class="code">Foodol combo<b id="tkCode">0000</b></div>
       <div class="ttl" id="tkTitle"></div>
@@ -444,7 +479,8 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
 </div></div>
 <div class="sheet" id="pay" role="dialog" aria-modal="true" aria-labelledby="payTitle"><div class="in">
   <button class="close" data-close aria-label="Close">×</button>
-  <h3 id="payTitle">Your order</h3>
+  <h3 id="payTitle">Your pickup order</h3>
+  <a class="pickbox" id="payPick" target="_blank" rel="noopener"><span class="pi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><span class="pt"><b>Pickup only</b> · pick it up at the counter<small class="pa"></small></span></a>
   <p class="test" id="payTest" style="display:none">Test mode: use card 4111 1111 1111 1111, any future date, any CVV. No real charge.</p>
   <div class="lines" id="payLines"></div>
   <div class="sum" id="paySum"></div>
@@ -530,6 +566,15 @@ const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':
 const src = new URLSearchParams(location.search).get('src') || '';
 document.querySelectorAll('.xname').forEach((e) => e.textContent = FREE_EXTRA);
 document.querySelectorAll('.fmin').forEach((e) => e.textContent = '$' + (+FREE.min || 0));
+// tappable address (opens maps) on the welcome screen and the pickup boxes
+const MAPS = REST.addr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(REST.name + ', ' + REST.addr) : '';
+if (REST.addr) { const a = $('addr'); a.hidden = false; a.querySelector('span').textContent = REST.addr; a.href = MAPS; }
+document.querySelectorAll('.pickbox').forEach((b) => { const a = b.querySelector('.pa'); if (REST.addr) { a.textContent = REST.addr; b.href = MAPS; } else { a.textContent = REST.name; b.removeAttribute('href'); } });
+// welcome screen headline: the free item (or, with no free item, just the mascot's promise)
+if (FREE.on) {
+  document.querySelectorAll('.xname2').forEach((e) => e.textContent = FREE_EXTRA);
+  $('freeImg').innerHTML = FREE.img ? `<img src="${esc(FREE.img)}" alt="">` : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5h4zm0 0s1.5-5 4-5a2.5 2.5 0 0 1 0 5h-4z"/></svg>';
+} else $('freeBig').hidden = true;
 
 setTimeout(() => $('hello').classList.add('seen'), 4200);
 function go(id){
@@ -884,7 +929,7 @@ function showTicket(){
 function setRedeemed(on){
   if (S.order && S.order.paid) {
     $('tk').classList.add('redeemed'); $('cashier').style.display = 'none';
-    $('tkHead').textContent = 'Order placed!';
+    $('tkHead').textContent = 'Pickup order placed!'; $('tkPick').hidden = false;
     $('tkSub').textContent = `${S.order.pickupName ? S.order.pickupName + ', p' : 'P'}ick it up at the counter in about 20 minutes.`;
     $('tkWhen').textContent = 'Paid ' + money(S.order.charged || S.order.total);
     document.querySelector('#tk .stamp b').textContent = 'Paid';

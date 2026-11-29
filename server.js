@@ -332,7 +332,7 @@ function stats(r) {
   const last = os.reduce((m, o) => (o.createdAt > m ? o.createdAt : m), '');
   return { orders: os.length, redeemed: red.length, sales: Math.round(sales * 100) / 100, guests: gs.length, freeGiven: os.filter((o) => o.extra).length, lastOrder: last || null };
 }
-const publicRest = (r) => ({ slug: r.slug, name: r.name, createdAt: r.createdAt, accepted: r.accepted || null, owner: r.owner ? { email: r.owner.email } : null, stats: stats(r), items: r.menu.items.length,
+const publicRest = (r) => ({ slug: r.slug, name: r.name, addr: r.addr || '', createdAt: r.createdAt, accepted: r.accepted || null, owner: r.owner ? { email: r.owner.email } : null, stats: stats(r), items: r.menu.items.length,
   square: r.square ? { env: r.square.env, locationId: r.square.locationId, locationName: r.square.locationName || '', appId: r.square.appId, linked: r.menu.items.filter((i) => i.sq).length } : null,
   clover: r.clover ? { env: r.clover.env, mid: r.clover.mid, merchantName: r.clover.merchantName || '', orderType: r.clover.orderTypeName || '', canPay: !!(r.clover.ecomPublic && r.clover.ecomPrivate), linked: r.menu.items.filter((i) => i.cl).length } : null });
 
@@ -810,6 +810,7 @@ http.createServer(async (req, res) => {
       const r = findR(nm[1]); if (!r) return send(res, 404, { error: 'not found' });
       const b = await readBody(req); const name = clean(b.name, 60).trim();
       if (name) r.name = name;
+      if (typeof b.addr === 'string') r.addr = clean(b.addr, 120).trim() || undefined; // street address guests can tap for directions
       if (typeof b.ogImage === 'string' && (b.ogImage === '' || /^[0-9a-f-]{36}$/.test(b.ogImage))) r.ogImage = b.ogImage || undefined;
       saveRestaurants();
       return send(res, 200, publicRest(r));
@@ -913,7 +914,7 @@ try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'a
   if (/^\/[a-z0-9-]+$/.test(p) && aliases[p.slice(1)]) return redirect(res, '/' + go(p.slice(1)) + url.search);
   const rest = /^\/[a-z0-9-]+$/.test(p) ? findR(p.slice(1)) : null;
   if (rest) {
-    const live = { restaurant: { slug: rest.slug, name: rest.name }, free: rest.menu.free, popular: rest.menu.popular, cravings: cravingsOf(rest.menu),
+    const live = { restaurant: { slug: rest.slug, name: rest.name, addr: rest.addr || '' }, free: rest.menu.free, popular: rest.menu.popular, cravings: cravingsOf(rest.menu),
       ...(rest.menu.library ? { library: rest.menu.library.filter((pl) => pl.on !== false), stats: Object.fromEntries(Object.entries(libStats(rest.slug)).map(([k, v]) => [k, [v[0], v[1]]])) } : {}),
       pay: rest.square && rest.square.appId ? { provider: 'square', appId: rest.square.appId, locationId: rest.square.locationId, sandbox: rest.square.env !== 'production' }
         : rest.clover && rest.clover.ecomPublic && rest.clover.ecomPrivate ? { provider: 'clover', publicKey: rest.clover.ecomPublic, merchantId: rest.clover.mid, sandbox: rest.clover.env !== 'production' } : null, items: rest.menu.items.filter((i) => i.on !== false && i.p > 0) };
