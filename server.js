@@ -95,6 +95,7 @@ function cleanCravings(list) {
     label: clean(c.label, 24).trim(),
     emoji: clean(c.emoji, 8).trim() || undefined,
     img: /^[0-9a-f-]{36}$/.test(String(c.img || '')) ? c.img : undefined,
+    photo: okImg(c.photo) ? String(c.photo) : undefined,
   })).filter((c) => c.id && c.label && c.id !== 'surprise' && !seen.has(c.id) && seen.add(c.id));
   return out.length ? out : null;
 }

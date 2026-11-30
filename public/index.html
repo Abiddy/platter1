@@ -139,6 +139,9 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
 .tile .emo{font-size:58px;line-height:76px;height:76px}
 .tile .s{font-size:14px;opacity:.75}
 .tile img{width:76px;height:76px;object-fit:contain;margin-bottom:auto}
+.tile img.ph{width:auto;max-width:82%;height:96px;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 6px 8px rgba(40,30,10,.22));transform:rotate(-4deg);transform-origin:left bottom;transition:transform .2s}
+.tile.sel img.ph{transform:rotate(-2deg) scale(1.05)}
+.tile.wide img.ph{height:72px;max-width:40%}
 .t1{background:var(--green-soft)}.t2{background:var(--peach)}.t3{background:var(--butter)}.t4{background:var(--sky)}.t5{background:#f1e9ff}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:96px;justify-content:flex-start;gap:14px}
 .tile.wide img{margin:0}
@@ -609,7 +612,7 @@ const CRAVE = (MENU.cravings && MENU.cravings.length ? MENU.cravings : [
   {id:'thai',label:'Thai plates',img:'ef1348d1-72d0-4ed7-8f84-505475182206'},
   {id:'sandwich',label:'Sandwiches',img:'c59bdaf3-865d-4654-8242-a22608ab3560'},
   {id:'sweet',label:'Sweet & fresh',img:'59e60bcd-83ce-45c7-9dad-044bda9f8425'},
-]).map((c, i) => [c.id, c.label, c.img, TONES[i % TONES.length], c.emoji])
+]).map((c, i) => [c.id, c.label, c.img, TONES[i % TONES.length], c.emoji, c.photo])
   .concat([['surprise','Surprise me!','683fe273-a1dc-4057-aad1-5e229c7e08dc','t4']]);
 const KINDS = FoodolCombos.KINDS;
 
@@ -643,7 +646,7 @@ function go(id){
 document.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => go(b.dataset.go));
 
 /* question tiles */
-$('craveGrid').innerHTML = CRAVE.map(([k,l,img,t,emo],i) => `<button class="tile ${t} ${i === CRAVE.length - 1 && CRAVE.length % 2 ? 'wide' : ''}" data-k="${esc(k)}" aria-pressed="false"><span class="check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>${img ? `<img src="${IMG + img}.webp" alt="" width="76" height="76">` : `<span class="emo" aria-hidden="true">${esc(emo || '🍽️')}</span>`}<span class="lbl">${esc(l)}</span></button>`).join('');
+$('craveGrid').innerHTML = CRAVE.map(([k,l,img,t,emo,photo],i) => `<button class="tile ${t} ${i === CRAVE.length - 1 && CRAVE.length % 2 ? 'wide' : ''}" data-k="${esc(k)}" aria-pressed="false"><span class="check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>${photo ? `<img class="ph" src="${esc(photo)}" alt="" width="132" height="96">` : img ? `<img src="${IMG + img}.webp" alt="" width="76" height="76">` : `<span class="emo" aria-hidden="true">${esc(emo || '🍽️')}</span>`}<span class="lbl">${esc(l)}</span></button>`).join('');
 const pickTile = (b, then) => { b.classList.add('pick'); setTimeout(() => { b.classList.remove('pick'); then(); }, 160); };
 function syncCrave(){
   $('craveGrid').querySelectorAll('.tile').forEach((b) => { const on = S.craves.has(b.dataset.k); b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
