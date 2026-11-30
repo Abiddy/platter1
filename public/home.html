@@ -143,6 +143,37 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
   .fbig{flex-direction:column;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){.float{animation:none}.rv{opacity:1;transform:none;transition:none}}
+
+/* pricing */
+.found{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin:34px auto 0;max-width:900px;background:var(--butter);color:var(--butterInk);border-radius:18px;padding:14px 20px;font-weight:600;font-size:16px}
+.found b{color:#3f3112}
+.found .tag{background:#3f3112;color:var(--butter);border-radius:999px;padding:5px 12px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.bill{display:inline-flex;background:var(--cream);border-radius:14px;padding:5px;gap:4px;margin-top:30px}
+.bill button{border:0;background:none;border-radius:10px;padding:10px 18px;font-weight:600;font-size:15px;color:var(--mute);cursor:pointer}
+.bill button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,30,20,.1)}
+.bill .save{color:var(--green);font-size:13px;margin-left:6px}
+.plans{display:grid;grid-template-columns:1fr 1.08fr;gap:20px;max-width:940px;margin:34px auto 0;align-items:stretch}
+.plan{border-radius:28px;padding:36px;background:var(--cream);display:flex;flex-direction:column;text-align:left;position:relative}
+.plan h3{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.plan .for{color:var(--mute);font-size:16px;margin-top:6px;line-height:1.4}
+.plan .price{display:flex;align-items:baseline;gap:6px;margin:26px 0 4px}
+.plan .price b{font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.plan .price span{font-size:17px;color:var(--mute);font-weight:500}
+.plan .note{font-size:14px;color:var(--mute);min-height:20px}
+.plan ul{list-style:none;margin:24px 0 30px;display:grid;gap:12px;font-size:16px;line-height:1.35}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;margin-top:1px;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.plan .btn{margin-top:auto;justify-content:space-between}
+.plan.hot{background:var(--night);color:#fff}
+.plan.hot h3{color:var(--mint)}.plan.hot .for,.plan.hot .price span,.plan.hot .note{color:rgba(255,255,255,.62)}
+.plan.hot li::before{background-color:var(--bright)}
+.plan.hot .btn{background:var(--leaf)}
+.plan .pop{position:absolute;top:-13px;right:28px;background:var(--bright);color:var(--night);font-weight:700;font-size:13px;border-radius:999px;padding:6px 12px;letter-spacing:.03em}
+.plan .was{text-decoration:line-through;opacity:.6;margin-right:4px}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:940px;margin:20px auto 0}
+.promise div{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;text-align:left;font-size:15.5px;line-height:1.4;color:var(--mute)}
+.promise b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:3px}
+@media (max-width:960px){.plans,.promise{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -151,6 +182,7 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
   <div class="links">
     <a href="#how">How it works</a>
     <a href="#why">For restaurants</a>
+    <a href="#pricing">Pricing</a>
     <a href="/sausalido-cafe" target="_blank" rel="noopener">Live demo</a>
   </div>
   <div class="nb">
@@ -204,21 +236,67 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
       <p class="sub">Foodol is a flat subscription. No commission, no per-order fees. Every dollar a guest spends stays with you, and Foodol helps them spend a little more.</p>
     </div>
     <div class="why">
-      <div class="card rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 38l10-12 8 7 14-17"/><path d="M30 16h10v10"/></svg><p>Combos sized for the table lift<br><b>your average order</b></p></div>
+      <div class="card rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 38l10-12 8 7 14-17"/><path d="M30 16h10v10"/></svg><p>Combos picked for each guest lift<br><b>your average order</b></p></div>
       <div class="card rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="36" height="26" rx="4"/><path d="M7 13l17 13 17-13"/></svg><p>Build <b>your own guest list</b><br>with every redeemed code</p></div>
       <div class="card rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h28M10 24h28M10 34h28"/><circle cx="18" cy="14" r="3.5" fill="#fff"/><circle cx="30" cy="24" r="3.5" fill="#fff"/><circle cx="22" cy="34" r="3.5" fill="#fff"/></svg><p>Edit menu, prices and<br><b>free item anytime</b></p></div>
       <div class="card rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h24v36l-4-3-4 3-4-3-4 3-4-3-4 3z"/><path d="M18 16h12M18 23h12M18 30h7"/></svg><p>See <b>every Foodol order</b><br>and redeemed code</p></div>
     </div>
   </div></section>
 
+
+  <section class="s" id="pricing"><div class="wrap center">
+    <div class="rv">
+      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6"/></svg>Pricing</div>
+      <h2>Simple pricing. No commission.</h2>
+      <p class="sub">One flat monthly price. We set everything up for you, and you keep every dollar your guests spend.</p>
+      <div class="found"><span class="tag">Founding offer</span><span>First 10 restaurants: <b>$0 setup</b> (normally $499) · <b>first month free</b> · price locked for a year</span></div>
+      <div class="bill" id="bill" role="group" aria-label="Billing"><button type="button" class="on" data-b="m">Monthly</button><button type="button" data-b="y">Yearly<span class="save">2 months free</span></button></div>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>Foodol</h3>
+        <p class="for">The combo picker for restaurants that already have a website.</p>
+        <div class="price"><b data-m="$99" data-y="$83">$99</b><span>/ month</span></div>
+        <div class="note" data-m="Billed monthly, cancel anytime" data-y="$990 billed yearly">Billed monthly, cancel anytime</div>
+        <ul>
+          <li>Personal combo picks from your real menu</li>
+          <li>Free-item reward that brings guests back</li>
+          <li>Pickup ordering with Square or Clover</li>
+          <li>Table QR stands, plus your Google and Instagram link</li>
+          <li>Owner portal: edit menu, prices and free item</li>
+        </ul>
+        <a class="btn on-light" href="#start" data-plan="Foodol">Get your free demo <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="plan hot rv">
+        <span class="pop">MOST POPULAR</span>
+        <h3>Foodol + Website</h3>
+        <p class="for">Everything in Foodol, plus a full restaurant website built and run for you.</p>
+        <div class="price"><b data-m="$199" data-y="$166">$199</b><span>/ month</span></div>
+        <div class="note" data-m="Billed monthly, cancel anytime" data-y="$1,990 billed yearly">Billed monthly, cancel anytime</div>
+        <ul>
+          <li>Everything in Foodol</li>
+          <li>A fast, mobile website with your photos, menu, hours and map</li>
+          <li>Set up for Google Search and Maps</li>
+          <li>Menu changes and updates done for you</li>
+          <li>Your own domain, hosting and SSL included</li>
+        </ul>
+        <a class="btn" href="#start" data-plan="Foodol + Website">Get your free demo <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+    <div class="promise">
+      <div class="rv"><b>10-order guarantee</b>If Foodol doesn’t bring you at least 10 orders in your first 30 days, you don’t pay.</div>
+      <div class="rv"><b>No commission, ever</b>A flat price. No per-order fees on top.</div>
+      <div class="rv"><b>Done for you</b>We build your demo with your real menu before you pay a cent.</div>
+    </div>
+  </div></section>
   <section class="s"><div class="wrap">
     <div class="trial rv">
       <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GsbRE1t9hIx7tjNcLo5jEaZ8ao/fe5e036c-785b-4e97-b270-c3a52036389d.svg" alt="Foodol">
       <div>
-        <h2>Try it for one week, free</h2>
-        <p>We set up your menu, print your QR stickers and get you live. You only pay if you decide to keep it. Already on Foodol? <a href="/portal">Log in to your portal</a>.</p>
+        <h2>Your first month is free</h2>
+        <p>We build your demo with your real menu, set up your QR stands and get you live. If Foodol doesn’t bring you 10 orders in 30 days, you don’t pay. Already on Foodol? <a href="/portal">Log in to your portal</a>.</p>
       </div>
-      <a class="btn" href="#start">Start free trial <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="btn" href="#start">Get your free demo <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div></section>
 
@@ -226,7 +304,7 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
     <div class="rv">
       <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg>Get started</div>
       <h2>Bring Foodol to your restaurant</h2>
-      <p class="sub">Tell us a bit about your place and we’ll reach out within a day to set up your free trial.</p>
+      <p class="sub">Tell us a bit about your place and we’ll build your free demo and reach out within a day.</p>
     </div>
     <form class="form rv" id="lead">
       <div class="g">
@@ -234,10 +312,11 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
         <input class="in" name="restaurant" placeholder="Restaurant name" required maxlength="80">
         <input class="in" name="email" type="email" placeholder="Email" required maxlength="120">
         <input class="in" name="phone" type="tel" placeholder="Phone (optional)" maxlength="30">
-        <input class="in full" name="city" placeholder="City" maxlength="60">
+        <input class="in" name="city" placeholder="City" maxlength="60">
+        <select class="in" name="plan" aria-label="Plan"><option>Foodol + Website</option><option>Foodol</option><option>Not sure yet</option></select>
         <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       </div>
-      <button class="btn on-light" type="submit">Start my free trial <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <button class="btn on-light" type="submit">Get my free demo <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
       <div class="msg" id="msg"></div>
       <p style="font-size:13px;color:var(--mute);margin-top:10px">By sending this, you agree that Foodol can contact you about your trial. See our <a href="/privacy" style="color:inherit">Privacy Policy</a>.</p>
     </form>
@@ -248,7 +327,7 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
   <div class="fbig"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GsbRE1t9hIx7tjNcLo5jEaZ8ao/fe5e036c-785b-4e97-b270-c3a52036389d.svg" alt="">Let Foodol pick.</div>
   <div class="fcols">
     <div><h4>Foodol</h4><a href="#how">How it works</a><a href="#why">For restaurants</a><a href="/sausalido-cafe" target="_blank" rel="noopener">Live demo</a></div>
-    <div><h4>Restaurants</h4><a href="#start">Start a free trial</a><a href="/portal">Restaurant login</a></div>
+    <div><h4>Restaurants</h4><a href="#start">Get a free demo</a><a href="#pricing">Pricing</a><a href="/portal">Restaurant login</a></div>
     <div><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/restaurant-terms">Restaurant Agreement</a><a href="/contact">Contact us</a></div>
   </div>
   <div class="fbase">© 2026 Foodol</div>
@@ -260,6 +339,12 @@ const onScroll = () => nav.classList.toggle('sc', scrollY > 30);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+document.getElementById('bill').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.dataset.b;
+  document.querySelectorAll('#bill button').forEach((x) => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#pricing [data-m]').forEach((el) => { el.textContent = el.dataset[k]; });
+};
+document.querySelectorAll('#pricing [data-plan]').forEach((a) => a.addEventListener('click', () => { const s = document.querySelector('#lead select[name=plan]'); if (s) s.value = a.dataset.plan; }));
 document.getElementById('lead').onsubmit = async (e) => {
   e.preventDefault();
   const f = e.target, m = document.getElementById('msg'), b = f.querySelector('button');

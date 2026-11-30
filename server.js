@@ -644,7 +644,7 @@ http.createServer(async (req, res) => {
     if (tooMany(req)) return send(res, 429, { error: 'Too many tries. Wait a few minutes.' });
     const b = await readBody(req);
     if (b.website) return send(res, 200, { ok: true }); // bot trap
-    const lead = { at: new Date().toISOString(), name: clean(b.name, 60).trim(), restaurant: clean(b.restaurant, 80).trim(), email: cleanEmail(b.email), phone: clean(b.phone, 30).trim(), city: clean(b.city, 60).trim() };
+    const lead = { at: new Date().toISOString(), name: clean(b.name, 60).trim(), restaurant: clean(b.restaurant, 80).trim(), email: cleanEmail(b.email), phone: clean(b.phone, 30).trim(), city: clean(b.city, 60).trim(), plan: clean(b.plan, 30).trim() || undefined };
     if (!lead.name || !lead.restaurant) return send(res, 400, { error: 'Please add your name and restaurant.' });
     if (!lead.email) return send(res, 400, { error: 'That email doesn’t look right.' });
     fs.appendFileSync(LEADS_LOG, JSON.stringify(lead) + '\n');
