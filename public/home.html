@@ -350,7 +350,7 @@ body.pp #pricing{padding-top:130px}
 <script>
 if (location.pathname.replace(/\/+$/, '') === '/pricing') { document.body.classList.add('pp'); document.title = 'Pricing · Foodol'; }
 const nav = document.getElementById('nav');
-const onScroll = () => nav.classList.toggle('sc', scrollY > 30);
+const onScroll = () => nav.classList.toggle('sc', document.body.classList.contains('pp') || scrollY > 30);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
