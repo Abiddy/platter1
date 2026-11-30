@@ -174,6 +174,19 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
 .promise div{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;text-align:left;font-size:15.5px;line-height:1.4;color:var(--mute)}
 .promise b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:3px}
 @media (max-width:960px){.plans,.promise{grid-template-columns:1fr}}
+
+.phone img.shot{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;display:block;background:#fff}
+nav .bar{height:58px;border-radius:16px;gap:22px;padding:0 8px 0 16px}
+.logo{font-size:20px;gap:6px}.logo img{height:30px}
+nav .links a{font-size:15px}
+.chip{padding:9px 12px;font-size:15px;border-radius:10px}
+nav .btn.sm{font-size:15px;padding:5px 5px 5px 12px;border-radius:12px}
+nav .btn.sm .ar{width:28px;height:28px}
+.mlink{display:none;color:#fff;font-weight:600;font-size:15px;padding:9px 10px}
+@media (max-width:960px){.mlink{display:inline-flex;align-items:center}}
+body.pp .hero,body.pp .strip,body.pp #how,body.pp #why,body.pp .trialsec{display:none}
+body.pp .sheet{margin-top:0;border-radius:0}
+body.pp #pricing{padding-top:130px}
 </style>
 </head>
 <body>
@@ -182,10 +195,11 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
   <div class="links">
     <a href="#how">How it works</a>
     <a href="#why">For restaurants</a>
-    <a href="#pricing">Pricing</a>
+    <a href="/pricing">Pricing</a>
     <a href="/sausalido-cafe" target="_blank" rel="noopener">Live demo</a>
   </div>
   <div class="nb">
+    <a class="mlink" href="/pricing">Pricing</a>
     <a class="chip" href="/portal">Log in</a>
     <a class="btn sm" href="#start">Get Foodol <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
@@ -193,7 +207,7 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
 
 <header class="hero"><div class="hpanel"><div class="wrap hgrid">
   <div class="htext">
-    <span class="kick"><i></i>Now live at Sausalido Cafe, Torrance</span>
+    <span class="kick"><i></i>Now live at Crepe Heaven &amp; Sausalido Cafe</span>
     <h1>Your menu, picked for every guest</h1>
     <p class="lead">Guests scan a QR code at the table. Foodol builds the perfect combo from your menu in seconds, and a free item for bigger orders gets them to add a little more.</p>
     <div class="ctas">
@@ -202,9 +216,9 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
     </div>
   </div>
   <div class="stage">
-    <div class="phone"><div class="notch"></div><iframe src="/sausalido-cafe?src=home" title="Foodol live demo" loading="lazy"></iframe></div>
-    <div class="float f1">🍜 Combo for 2 · <b>$31.48</b></div>
-    <div class="float f2">🧋 <span>FREE</span> Iced tea unlocked</div>
+    <div class="phone"><div class="notch"></div><img class="shot" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GsbRE1t9hIx7tjNcLo5jEaZ8ao/46631aa7-afe0-40f2-9bb8-15242222cacc.png" width="780" height="1580" alt="Foodol picking a combo at Crepe Heaven: Nutella crepe, latte and cannelé for $26.97, with a free item to claim"></div>
+    <div class="float f1">🥞 Combo picked · <b>$26.97</b></div>
+    <div class="float f2">☕ <span>FREE</span> Latte unlocked</div>
   </div>
 </div></div></header>
 
@@ -289,7 +303,7 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
       <div class="rv"><b>Done for you</b>We build your demo with your real menu before you pay a cent.</div>
     </div>
   </div></section>
-  <section class="s"><div class="wrap">
+  <section class="s trialsec"><div class="wrap">
     <div class="trial rv">
       <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GsbRE1t9hIx7tjNcLo5jEaZ8ao/fe5e036c-785b-4e97-b270-c3a52036389d.svg" alt="Foodol">
       <div>
@@ -327,13 +341,14 @@ footer{background:var(--night);color:rgba(255,255,255,.62);padding:110px 0 50px}
   <div class="fbig"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GsbRE1t9hIx7tjNcLo5jEaZ8ao/fe5e036c-785b-4e97-b270-c3a52036389d.svg" alt="">Let Foodol pick.</div>
   <div class="fcols">
     <div><h4>Foodol</h4><a href="#how">How it works</a><a href="#why">For restaurants</a><a href="/sausalido-cafe" target="_blank" rel="noopener">Live demo</a></div>
-    <div><h4>Restaurants</h4><a href="#start">Get a free demo</a><a href="#pricing">Pricing</a><a href="/portal">Restaurant login</a></div>
+    <div><h4>Restaurants</h4><a href="#start">Get a free demo</a><a href="/pricing">Pricing</a><a href="/portal">Restaurant login</a></div>
     <div><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/restaurant-terms">Restaurant Agreement</a><a href="/contact">Contact us</a></div>
   </div>
   <div class="fbase">© 2026 Foodol</div>
 </div></footer>
 
 <script>
+if (location.pathname.replace(/\/+$/, '') === '/pricing') { document.body.classList.add('pp'); document.title = 'Pricing · Foodol'; }
 const nav = document.getElementById('nav');
 const onScroll = () => nav.classList.toggle('sc', scrollY > 30);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();

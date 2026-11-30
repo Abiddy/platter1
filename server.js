@@ -924,6 +924,7 @@ try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'a
     if (url.searchParams.has('src') || p === '/index.html') return redirect(res, '/' + go(FIRST) + url.search);
     return send(res, 200, file('home.html'), MIME['.html']);
   }
+  if (p === '/pricing') return send(res, 200, file('home.html'), MIME['.html']);
 
   // Guest app for a restaurant: foodol.app/<slug>. Old link names forward to the new one.
   if (/^\/[a-z0-9-]+$/.test(p) && aliases[p.slice(1)]) return redirect(res, '/' + go(p.slice(1)) + url.search);
