@@ -619,6 +619,8 @@ const KINDS = FoodolCombos.KINDS;
 
 const S = {party:1, craves:new Set(), combos:[], idx:0, order:null, cart:{}};
 const $ = (id) => document.getElementById(id);
+// if a dish photo ever fails to load (e.g. the restaurant changed it), hide it instead of showing a broken image
+document.addEventListener('error', (e) => { const t = e.target; if (t && t.tagName === 'IMG' && /^https?:/.test(t.src) && !/cloudfront/.test(t.src)) t.style.visibility = 'hidden'; }, true);
 const money = (v) => '$' + v.toFixed(2);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src = new URLSearchParams(location.search).get('src') || '';

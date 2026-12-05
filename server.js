@@ -113,7 +113,9 @@ function freeNameFor(rest, freeId) {
 // Item tags guests can filter or lean on: halal/vegetarian are strict filters, the rest are preferences.
 const TAGS = ['halal', 'vegetarian', 'seafood', 'spicy', 'savory', 'breakfast', 'lunch'];
 // a dish photo: our own /img folder or our CDN
-const okImg = (v) => /^\/img\/[a-z0-9-]+\/[a-z0-9._-]+\.(jpe?g|png|webp)$/.test(String(v || '')) || /^https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\/[\w\/.-]+$/.test(String(v || ''));
+const okImg = (v) => /^\/img\/[a-z0-9-]+\/[a-z0-9._-]+\.(jpe?g|png|webp)$/.test(String(v || '')) || /^https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\/[\w\/.-]+$/.test(String(v || ''))
+  // a restaurant's own Square Online photos (resized by their CDN)
+  || /^https:\/\/\d+\.cdn\d+\.editmysite\.com\/uploads\/[\w\/.-]+\.(jpe?g|png|webp)(\?[\w=&]+)?$/i.test(String(v || ''));
 function cleanMenu(b) {
   const f = b.free || {};
   const cravings = cleanCravings(b.cravings);
