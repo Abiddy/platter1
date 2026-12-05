@@ -107,6 +107,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #hello .bottom{flex:none;gap:6px}
 #hello .btn{padding:clamp(13px,2.2dvh,18px);font-size:clamp(17px,2.4dvh,19px)}
 #hello .btn2{padding:clamp(12px,2dvh,16px);margin-top:0!important}
+#hello .bottom{gap:clamp(10px,1.6dvh,14px)}
+#hello .btn.hb{display:flex;align-items:center;justify-content:center;gap:9px}
+#hello .btn.alt{background:var(--green-soft);color:var(--green-d);box-shadow:0 6px 0 #cbe6d5}
+#hello .btn.alt:active{box-shadow:0 2px 0 #cbe6d5}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
 .sub{font-size:17px;line-height:1.45;color:var(--ink2);max-width:330px}
@@ -422,14 +426,14 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
       <img class="hero" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3GsbRE1t9hIx7tjNcLo5jEaZ8ao/ef5762c4-ec59-4f1f-8adf-2f9ef89aa771.svg" width="1180" height="1395" alt="Foodol waving hello">
       <div class="freebig" id="freeBig">
         <h1 class="fline">Get a <span class="fg">FREE</span> item when you order a <span class="fg">Foodol&nbsp;Combo</span></h1>
-        <p class="fsub">Tell me what you’re craving and I’ll pick the best combo for you.</p>
+        <p class="fsub">Pick your own from the menu, or tell me what you’re craving and I’ll pick the best combo for you.</p>
         <div class="fchip"><span class="fimg" id="freeImg"></span><span><b class="xname2"></b><small>on orders <span class="fmin">$20</span>+</small></span></div>
       </div>
       <div class="nofree"><h1 class="fline">I’ll pick the <span class="fg">best combo</span> for you</h1><p class="fsub">Tell me what you’re craving. It takes 10 seconds.</p></div>
     </div>
     <div class="bottom">
-      <button class="btn" data-go="who">Let me pick for you</button>
-      <button class="ownlink" data-go="build">or pick my own</button>
+      <button class="btn hb" data-go="build"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Pick my own</button>
+      <button class="btn hb alt" data-go="who"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8L19 21l-.8-2-2-.8 2-.8z"/></svg>Let me pick for you</button>
       <p class="legal"><a href="/terms" target="_blank" rel="noopener">Terms</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
     </div>
   </section>
