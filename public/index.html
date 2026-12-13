@@ -1205,7 +1205,7 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
       el.innerHTML = `<div class="ph" style="${p.img ? `background-image:url('${esc(p.img)}')` : ''}">${p.img ? '' : emo(p.cr[0])}<span class="dk-st y">YUM</span><span class="dk-st n">NOPE</span></div>
         <div class="bd"><h2>${esc(p.name)}</h2><div class="its">${esc(itemsLine(p))}</div><div class="ft"><span class="tt">${money(p.total)}</span><span class="gf">${gift}</span></div></div>`;
       el.style.zIndex = 10 - k; el.style.transform = `translateY(${k * 10}px) scale(${1 - k * .04})`; if (k === 2) el.style.opacity = .5;
-      if (k === 0) { el.classList.add('top'); drag(el, p); seen.add(p.id); }
+      if (k === 0) { el.classList.add('dk-top'); drag(el, p); seen.add(p.id); }
       W.prepend(el);
     });
   }
@@ -1218,7 +1218,7 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
       else { el.style.transform = ''; y.style.opacity = n.style.opacity = 0; if (Math.abs(dx) < 6 && Math.abs(dy) < 6) match(p, false); } };
   }
   function swipe(dir){
-    const top = W.querySelector('.dk-card.top'); if (!top || at >= deck.length) return;
+    const top = W.querySelector('.dk-card.dk-top'); if (!top || at >= deck.length) return;
     const p = deck[at]; Fx.tap(dir > 0 ? [10, 30, 14] : 8);
     top.style.transition = 'transform .38s ease-in,opacity .38s'; top.style.transform = `translate(${dir * 480}px,30px) rotate(${dir * 22}deg)`; top.style.opacity = 0;
     top.querySelector(dir > 0 ? '.y' : '.n').style.opacity = 1;
