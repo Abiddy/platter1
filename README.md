@@ -9,6 +9,18 @@ Foodol lives on a QR code at the restaurant. Guests answer two quick questions (
 - `server.js`: serves the app, creates one-time combo codes, handles redeem, owner stats at `/owner?key=OWNER_KEY`
 - Orders are stored in `DATA_DIR/orders.jsonl` (a Railway volume at `/data`)
 
+## TypeScript
+The server (`server.ts`, `legal.ts`) and the combo engine (`public/combos.ts`) are written in strict TypeScript.
+`tsc` compiles them in place to `server.js`, `legal.js` and `public/combos.js`. Those generated files are committed
+on purpose, so a deploy that only runs `npm start` keeps working without a build step. After editing a `.ts` file:
+
+    npm run compile      # regenerate the .js files (named `compile`, not `build`, so a host never runs it by accident)
+    npm run typecheck  # types only, no output
+    npm test           # combo engine + server tests (node:test, no extra dependencies)
+
+TypeScript and `@types/node` are dev dependencies only; production still has zero runtime dependencies.
+Never edit the generated `.js` files by hand.
+
 ## Run locally
     npm start   # http://localhost:3000, owner stats at /owner?key=dev
 

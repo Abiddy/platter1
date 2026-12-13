@@ -1,11 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.UPDATED = exports.VERSION = exports.docs = void 0;
 // Foodol legal documents. Written to match exactly how the app works today.
 // When Foodol starts handling data in a new way, update the text AND bump VERSION
 // (restaurants are asked to accept the Restaurant Agreement again when VERSION changes).
 const VERSION = '2026-11-20';
+exports.VERSION = VERSION;
 const UPDATED = 'November 20, 2026';
-
+exports.UPDATED = UPDATED;
 const CONTACT = 'our contact page at <a href="/contact">foodol.app/contact</a>';
-
 const privacy = `
 <p class="lead">Foodol helps you pick what to order at participating restaurants. This policy explains what information Foodol collects, why, who sees it, and the choices you have. We wrote it in plain language on purpose.</p>
 
@@ -90,7 +93,6 @@ const privacy = `
 <h2 id="contact">Contact us</h2>
 <p>Questions or requests about your information: ${CONTACT}.</p>
 `;
-
 const terms = `
 <p class="lead">These terms apply when you use Foodol, including foodol.app and the Foodol page of any restaurant. By using Foodol, you agree to them. If you don’t agree, please don’t use Foodol.</p>
 
@@ -142,7 +144,6 @@ const terms = `
 <h2 id="contact">Contact</h2>
 <p>Questions about these terms: ${CONTACT}.</p>
 `;
-
 const restaurant = `
 <p class="lead">This agreement is between Foodol and the restaurant that uses Foodol (“you”). It applies when you create or use a Foodol restaurant account, including during a free trial. You accept it by ticking “I agree” in your Foodol portal or by signing an order form that refers to it.</p>
 
@@ -216,12 +217,8 @@ const restaurant = `
 <h2 id="contact">Contact</h2>
 <p>Questions about this agreement: ${CONTACT}.</p>
 `;
-
-module.exports = {
-  VERSION, UPDATED,
-  docs: {
+exports.docs = {
     privacy: { path: '/privacy', title: 'Privacy Policy', html: privacy },
     terms: { path: '/terms', title: 'Terms of Use', html: terms },
     restaurant: { path: '/restaurant-terms', title: 'Restaurant Agreement', html: restaurant },
-  },
 };
