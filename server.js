@@ -145,6 +145,7 @@ function cleanMenu(b) {
   if (cravings) menu.cravings = cravings;
   const lib = cleanLibrary(b.library, new Set(items.map((i) => i.id)), CRAVES);
   if (lib.length) menu.library = lib;
+  if (b.decks) menu.decks = true; // guests land on swipeable combo decks
   return menu;
 }
 // Combo library: single-person plates written once (AI + owner review), scored live by combos.js.
@@ -422,7 +423,7 @@ function menuFromRows(rows, keep, key) {
     cravings = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([sname]) => ({ id: slugify(sname).slice(0, 20), label: sname.slice(0, 24), emoji: '🍽️' }));
   }
   const library = (keep.library || []).map((pl) => ({ ...pl, items: pl.items.map((x) => ({ ...x, id: idMap.get(x.id) || x.id })) }));
-  return cleanMenu({ free: keep.free || { on: true, name: 'Iced tea', min: 20, grace: 0.5 }, popular, cravings, items, library });
+  return cleanMenu({ free: keep.free || { on: true, name: 'Iced tea', min: 20, grace: 0.5 }, popular, cravings, items, library, decks: keep.decks });
 }
 // Build the Square order for a Foodol cart. Prices always come from Square's catalog, never the browser.
 async function sqOrderFor(rest, lines, extra, freeId) {
@@ -932,7 +933,7 @@ try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'a
   if (/^\/[a-z0-9-]+$/.test(p) && aliases[p.slice(1)]) return redirect(res, '/' + go(p.slice(1)) + url.search);
   const rest = /^\/[a-z0-9-]+$/.test(p) ? findR(p.slice(1)) : null;
   if (rest) {
-    const live = { restaurant: { slug: rest.slug, name: rest.name, addr: rest.addr || '' }, free: rest.menu.free, popular: rest.menu.popular, cravings: cravingsOf(rest.menu),
+    const live = { restaurant: { slug: rest.slug, name: rest.name, addr: rest.addr || '' }, free: rest.menu.free, popular: rest.menu.popular, cravings: cravingsOf(rest.menu), decks: !!rest.menu.decks,
       ...(rest.menu.library ? { library: rest.menu.library.filter((pl) => pl.on !== false), stats: Object.fromEntries(Object.entries(libStats(rest.slug)).map(([k, v]) => [k, [v[0], v[1]]])) } : {}),
       pay: rest.square && rest.square.appId ? { provider: 'square', appId: rest.square.appId, locationId: rest.square.locationId, sandbox: rest.square.env !== 'production' }
         : rest.clover && rest.clover.ecomPublic && rest.clover.ecomPrivate ? { provider: 'clover', publicKey: rest.clover.ecomPublic, merchantId: rest.clover.mid, sandbox: rest.clover.env !== 'production' } : null, items: rest.menu.items.filter((i) => i.on !== false && i.p > 0) };
