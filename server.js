@@ -737,6 +737,17 @@ http.createServer(async (req, res) => {
       }
     }
     // Connect a restaurant's Square account (access token stays on the server)
+    // pull opening hours from the restaurant's Square location and keep them for the guest page
+    const sqh = p.match(/^\/api\/admin\/restaurants\/([a-z0-9-]+)\/square-hours$/);
+    if (sqh && req.method === 'POST') {
+      const r = findR(sqh[1]); if (!r || !r.square) return send(res, 404, { error: 'no Square connection' });
+      try {
+        const loc = (await sq(r, `/v2/locations/${encodeURIComponent(r.square.locationId)}`)).location || {};
+        const periods = ((loc.business_hours || {}).periods || []).map((x) => ({ d: String(x.day_of_week || '').slice(0, 3), o: String(x.start_local_time || '').slice(0, 5), c: String(x.end_local_time || '').slice(0, 5) })).filter((x) => /^(MON|TUE|WED|THU|FRI|SAT|SUN)$/.test(x.d) && /^\d\d:\d\d$/.test(x.o) && /^\d\d:\d\d$/.test(x.c));
+        r.hours = periods; if (!r.phone && loc.phone_number) r.phone = clean(loc.phone_number, 30); saveRestaurants();
+        return send(res, 200, { hours: periods, phone: r.phone || '' });
+      } catch (e) { return send(res, 502, { error: e.message }); }
+    }
     // read-only: what descriptions does the Square catalog hold for this restaurant?
     const sqd = p.match(/^\/api\/admin\/restaurants\/([a-z0-9-]+)\/square-desc$/);
     if (sqd && req.method === 'GET') {
@@ -942,7 +953,7 @@ try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'a
   if (/^\/[a-z0-9-]+$/.test(p) && aliases[p.slice(1)]) return redirect(res, '/' + go(p.slice(1)) + url.search);
   const rest = /^\/[a-z0-9-]+$/.test(p) ? findR(p.slice(1)) : null;
   if (rest) {
-    const live = { restaurant: { slug: rest.slug, name: rest.name, addr: rest.addr || '' }, free: rest.menu.free, popular: rest.menu.popular, cravings: cravingsOf(rest.menu), decks: !!rest.menu.decks,
+    const live = { restaurant: { slug: rest.slug, name: rest.name, addr: rest.addr || '', hours: Array.isArray(rest.hours) ? rest.hours : [], phone: rest.phone || '' }, free: rest.menu.free, popular: rest.menu.popular, cravings: cravingsOf(rest.menu), decks: !!rest.menu.decks,
       ...(rest.menu.library ? { library: rest.menu.library.filter((pl) => pl.on !== false), stats: Object.fromEntries(Object.entries(libStats(rest.slug)).map(([k, v]) => [k, [v[0], v[1]]])) } : {}),
       pay: rest.square && rest.square.appId ? { provider: 'square', appId: rest.square.appId, locationId: rest.square.locationId, sandbox: rest.square.env !== 'production' }
         : rest.clover && rest.clover.ecomPublic && rest.clover.ecomPrivate ? { provider: 'clover', publicKey: rest.clover.ecomPublic, merchantId: rest.clover.mid, sandbox: rest.clover.env !== 'production' } : null, items: rest.menu.items.filter((i) => i.on !== false && i.p > 0) };

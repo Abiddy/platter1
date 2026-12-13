@@ -414,12 +414,22 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
 /* combo decks (landing) */
 #decks{padding:14px 18px calc(12px + env(safe-area-inset-bottom));display:none;flex-direction:column;height:100dvh;overflow:hidden}
 #decks.on{display:flex}
-.dk-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dk-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dk-rest{display:flex;align-items:center;gap:5px;min-width:0;color:var(--muted);text-align:left}
+.dk-rest b{font-size:19px !important;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-rest svg{flex:none}
+.dk-inn{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.dk-irow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35;border-top:1px solid var(--line)}
+.dk-irow svg{flex:none;color:var(--green-d);margin-top:1px}.dk-irow span{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.dk-hrs{border-top:1px solid var(--line);padding-top:8px}
+.dk-hrs div{display:flex;justify-content:space-between;font-size:15px;padding:5px 0;color:var(--muted)}
+.dk-hrs div.now{color:var(--ink);font-weight:700}
+.dk-hrs .st{font-size:13.5px;font-weight:700;margin:2px 0 4px;color:var(--green-d)}.dk-hrs .st.cl{color:#c0473d}
 .dk-rest b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .dk-addr{display:block;font-size:12.5px;color:var(--muted);text-decoration:none;margin-top:2px;max-width:58vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk-free{flex:none;font-size:12px;font-weight:700;color:var(--green-d);background:var(--green-soft);border-radius:999px;padding:6px 10px;white-space:nowrap;margin-top:2px}
-.dk-acts{display:flex;gap:8px;margin-top:12px}
-.dk-acts button{flex:1;font-size:14px;font-weight:700;padding:9px 10px;border-radius:999px;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.dk-acts{display:flex;gap:6px;flex:none}
+.dk-acts button{font-size:13px;font-weight:700;padding:7px 11px;white-space:nowrap;border-radius:999px;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .dk-acts button:first-child{background:var(--ink);color:#fff;box-shadow:none}
 .dk-bar{display:flex;align-items:center;gap:6px;margin:12px -18px 0 0}
 .dk-moods{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.dk-moods::-webkit-scrollbar{display:none}
@@ -524,10 +534,9 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
   <!-- 2-4. the question form: one scrolling page, answered questions stay above -->
   <section class="screen" id="decks">
     <div class="dk-hd">
-      <div class="dk-rest"><b class="rName">Crepe Heaven</b><a class="dk-addr" id="dkAddr" target="_blank" rel="noopener" hidden></a></div>
-      <span class="dk-free" id="dkFree" hidden></span>
+      <button class="dk-rest" id="dkInfoT" aria-label="Restaurant info"><b class="rName">Crepe Heaven</b><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.01"/></svg></button>
+      <div class="dk-acts"><button data-go="build">Pick my own</button><button data-go="who">Let Foodol pick</button></div>
     </div>
-    <div class="dk-acts"><button data-go="build">Pick my own</button><button data-go="who">Let Foodol pick</button></div>
     <div class="dk-bar"><div class="dk-moods" id="dkMoods"></div><button class="dk-lk" id="dkLikesT" aria-label="Your liked combos"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.5 1.1 5.2 3 1.7-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><b id="dkLikesN">0</b></button><button class="dk-lt" id="dkListT" aria-label="Show as a list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div>
     <div class="dk-wrap" id="dkWrap"><div class="dk-list" id="dkList"></div></div>
     <div class="dk-ctl" id="dkCtl">
@@ -628,6 +637,15 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
   <button class="dk-keep" id="dkKeep">Keep swiping</button>
 </div></div>
 <div class="dk-conf" id="dkConf" aria-hidden="true"></div>
+<div class="dk-is" id="dkInfo" role="dialog" aria-modal="true" aria-labelledby="dkInfoN"><div class="dk-isc">
+  <div class="dk-grab"></div>
+  <div class="dk-ib"><h3 id="dkInfoN" class="dk-inn"></h3>
+    <a class="dk-irow" id="dkInfoA" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span></span></a>
+    <a class="dk-irow" id="dkInfoP"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span></span></a>
+    <div class="dk-hrs" id="dkInfoH"></div>
+  </div>
+  <button class="dk-ic" data-x>Close</button>
+</div></div>
 <div class="dk-is" id="dkIs" role="dialog" aria-modal="true" aria-labelledby="dkIn"><div class="dk-isc" id="dkIsc">
   <div class="dk-grab"></div>
   <div class="dk-iph" id="dkIph"></div>
@@ -1230,8 +1248,21 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
   function likeCount(bump){ const b = $('dkLikesT'); $('dkLikesN').textContent = likes.length; b.classList.toggle('has', likes.length > 0); if (bump) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } }
   function addLike(p){ likes = [p.id, ...likes.filter((x) => x !== p.id)]; saveLikes(); likeCount(true); }
   $('dkMoods').innerHTML = [['all', 'All']].concat(moods).map(([k, l]) => `<button data-m="${esc(k)}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
-  if (FREE.on) { $('dkFree').hidden = false; $('dkFree').textContent = `FREE ${PICK ? 'item' : FREE_EXTRA} · $${+FREE.min || 0}+`; }
-  if (REST.addr) { const a = $('dkAddr'); a.hidden = false; a.textContent = REST.addr; a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(REST.name + ', ' + REST.addr); }
+  { // restaurant info card: address, phone, hours
+    $('dkInfoN').textContent = REST.name;
+    const a = $('dkInfoA'); a.hidden = !REST.addr; a.querySelector('span').textContent = REST.addr || ''; a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(REST.name + ', ' + (REST.addr || ''));
+    const ph = $('dkInfoP'); ph.hidden = !REST.phone; ph.querySelector('span').textContent = REST.phone || ''; ph.href = 'tel:' + String(REST.phone || '').replace(/[^\d+]/g, '');
+    const H = Array.isArray(REST.hours) ? REST.hours : [], DAYS = ['SUN','MON','TUE','WED','THU','FRI','SAT'], NAMES = {SUN:'Sunday',MON:'Monday',TUE:'Tuesday',WED:'Wednesday',THU:'Thursday',FRI:'Friday',SAT:'Saturday'};
+    const t12 = (hm) => { let [h, m] = hm.split(':').map(Number); const ap = h >= 12 && h < 24 ? 'pm' : 'am'; h = h % 12 || 12; return h + (m ? ':' + String(m).padStart(2, '0') : '') + ' ' + ap; };
+    const now = new Date(), today = DAYS[now.getDay()], mins = now.getHours() * 60 + now.getMinutes(), toM = (hm) => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+    if (H.length) {
+      const open = H.some((x) => x.d === today && mins >= toM(x.o) && mins < toM(x.c));
+      $('dkInfoH').innerHTML = `<p class="st ${open ? '' : 'cl'}">${open ? 'Open now' : 'Closed now'}</p>` + ['MON','TUE','WED','THU','FRI','SAT','SUN'].map((d) => {
+        const ps = H.filter((x) => x.d === d); return `<div class="${d === today ? 'now' : ''}"><span>${NAMES[d]}</span><span>${ps.length ? ps.map((x) => t12(x.o) + ' – ' + t12(x.c)).join(', ') : 'Closed'}</span></div>`; }).join('');
+    } else $('dkInfoH').hidden = true;
+    $('dkInfoT').onclick = () => { $('dkInfo').classList.add('on'); Fx.tap(8); };
+    $('dkInfo').addEventListener('click', (e) => { if (e.target === $('dkInfo') || e.target.closest('[data-x]')) $('dkInfo').classList.remove('on'); });
+  }
   const itemsLine = (p) => p.lines.map((l) => (l.q > 1 ? l.q + '× ' : '') + fullName(l.i)).join(' + ');
   const gift = FREE.on ? `🎁 + Free ${esc(PICK ? 'item' : FREE_EXTRA)}` : '';
   function load(){ deck = plates.filter((p) => mood === 'all' || p.cr.includes(mood)); at = 0; hist = []; $('dkUn').disabled = true; render(); renderList(); }
