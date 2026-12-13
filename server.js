@@ -737,6 +737,15 @@ http.createServer(async (req, res) => {
       }
     }
     // Connect a restaurant's Square account (access token stays on the server)
+    // read-only: what descriptions does the Square catalog hold for this restaurant?
+    const sqd = p.match(/^\/api\/admin\/restaurants\/([a-z0-9-]+)\/square-desc$/);
+    if (sqd && req.method === 'GET') {
+      const r = findR(sqd[1]); if (!r || !r.square) return send(res, 404, { error: 'no Square connection' });
+      try {
+        const items = (await sqCatalog(r)).filter((o) => o.type === 'ITEM' && !o.is_deleted).map((o) => ({ n: o.item_data.name, d: (o.item_data.description_plaintext || o.item_data.description || '').trim() }));
+        return send(res, 200, { total: items.length, withDesc: items.filter((i) => i.d).length, items });
+      } catch (e) { return send(res, 502, { error: e.message }); }
+    }
     const sqm = p.match(/^\/api\/admin\/restaurants\/([a-z0-9-]+)\/square(\/import)?$/);
     if (sqm) {
       const r = findR(sqm[1]); if (!r) return send(res, 404, { error: 'not found' });
