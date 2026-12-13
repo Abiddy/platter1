@@ -427,6 +427,13 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
 .dk-moods button.on{color:var(--ink);background:var(--soft,#f1f4f2);font-weight:700}
 .dk-lt{flex:none;width:36px;height:32px;display:grid;place-items:center;color:var(--muted);margin-right:12px;border-radius:10px}
 .dk-lt.on{color:var(--ink);background:#f1f4f2}
+.dk-lk{flex:none;display:flex;align-items:center;gap:4px;height:32px;padding:0 9px;border-radius:999px;color:var(--muted);font-size:13.5px}
+.dk-lk.has{color:var(--green-d);background:var(--green-soft)}.dk-lk.on{color:#fff;background:var(--green)}
+.dk-lk.bump{animation:dkBump .45s}
+@keyframes dkBump{40%{transform:scale(1.3)}}
+.dk-lh{font-size:13px;font-weight:700;color:var(--muted);padding:2px 2px 0}
+.dk-empty{text-align:center;color:var(--muted);font-size:14.5px;padding:40px 20px;line-height:1.45}
+.dk-row .x{width:30px;height:30px;flex:none;display:grid;place-items:center;color:var(--muted);border-radius:50%;margin-left:2px}
 .dk-wrap{flex:1;min-height:0;position:relative;margin-top:10px}
 .dk-card{position:absolute;inset:0 0 6px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(20,40,29,.13),0 0 0 1px rgba(20,40,29,.05);display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .dk-card .ph{position:relative;flex:1;min-height:0;background:#f1f4f2 center/cover no-repeat;display:grid;place-items:center;font-size:64px}
@@ -501,7 +508,7 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
       <span class="dk-free" id="dkFree" hidden></span>
     </div>
     <div class="dk-acts"><button data-go="build">Pick my own</button><button data-go="who">Let Foodol pick</button></div>
-    <div class="dk-bar"><div class="dk-moods" id="dkMoods"></div><button class="dk-lt" id="dkListT" aria-label="Show as a list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div>
+    <div class="dk-bar"><div class="dk-moods" id="dkMoods"></div><button class="dk-lk" id="dkLikesT" aria-label="Your liked combos"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.5 1.1 5.2 3 1.7-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><b id="dkLikesN">0</b></button><button class="dk-lt" id="dkListT" aria-label="Show as a list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div>
     <div class="dk-wrap" id="dkWrap"><div class="dk-list" id="dkList"></div></div>
     <div class="dk-ctl" id="dkCtl">
       <button class="dk-no" id="dkNo" aria-label="Skip this combo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1186,7 +1193,12 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
   window.__deckOn = true;
   const emo = (k) => { const c = CRAVE.find((x) => x[0] === k); return c && c[4] || '🍽️'; };
   const moods = CRAVE.filter(([k]) => k !== 'surprise' && plates.filter((p) => p.cr.includes(k)).length >= 2).map(([k, l]) => [k, l]);
-  const W = $('dkWrap'); let mood = 'all', deck = [], at = 0, listOn = false, seen = new Set(), cur = null;
+  const W = $('dkWrap'); let mood = 'all', deck = [], at = 0, listOn = false, seen = new Set(), cur = null, view = 'deck';
+  const LK = 'foodolLikes:' + REST.slug; let likes = [];
+  try { likes = JSON.parse(localStorage.getItem(LK) || '[]').filter((id) => plates.some((p) => p.id === id)); } catch {}
+  const saveLikes = () => { try { localStorage.setItem(LK, JSON.stringify(likes)); } catch {} };
+  function likeCount(bump){ const b = $('dkLikesT'); $('dkLikesN').textContent = likes.length; b.classList.toggle('has', likes.length > 0); if (bump) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } }
+  function addLike(p){ likes = [p.id, ...likes.filter((x) => x !== p.id)]; saveLikes(); likeCount(true); }
   $('dkMoods').innerHTML = [['all', 'All']].concat(moods).map(([k, l]) => `<button data-m="${esc(k)}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
   if (FREE.on) { $('dkFree').hidden = false; $('dkFree').textContent = `FREE ${PICK ? 'item' : FREE_EXTRA} · $${+FREE.min || 0}+`; }
   if (REST.addr) { const a = $('dkAddr'); a.hidden = false; a.textContent = REST.addr; a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(REST.name + ', ' + REST.addr); }
@@ -1206,6 +1218,7 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
         <div class="bd"><h2>${esc(p.name)}</h2><div class="its">${esc(itemsLine(p))}</div><div class="ft"><span class="tt">${money(p.total)}</span><span class="gf">${gift}</span></div></div>`;
       el.style.zIndex = 10 - k; el.style.transform = `translateY(${k * 10}px) scale(${1 - k * .04})`; if (k === 2) el.style.opacity = .5;
       if (k === 0) { el.classList.add('dk-top'); drag(el, p); seen.add(p.id); }
+      if (listOn) el.style.display = 'none';
       W.prepend(el);
     });
   }
@@ -1222,7 +1235,7 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
     const p = deck[at]; Fx.tap(dir > 0 ? [10, 30, 14] : 8);
     top.style.transition = 'transform .38s ease-in,opacity .38s'; top.style.transform = `translate(${dir * 480}px,30px) rotate(${dir * 22}deg)`; top.style.opacity = 0;
     top.querySelector(dir > 0 ? '.y' : '.n').style.opacity = 1;
-    at++; setTimeout(render, 240); if (dir > 0) setTimeout(() => match(p, true), 300);
+    at++; setTimeout(render, 240); if (dir > 0) { addLike(p); setTimeout(() => match(p, true), 300); }
   }
   function match(p, party){
     cur = p;
@@ -1245,10 +1258,26 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
     placeOrder($('dkGo'), 'Order this combo', {kind: 'deck', title: p.name, party: 1, lib: [p.id], items: p.lines.map((l) => ({id: l.i.id, n: fullName(l.i), q: l.q, p: l.i.p}))});
   };
   $('dkYes').onclick = () => swipe(1); $('dkNo').onclick = () => swipe(-1);
-  $('dkMoods').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; mood = b.dataset.m; $('dkMoods').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); load(); };
-  function renderList(){ $('dkList').innerHTML = deck.map((p, i) => `<button class="dk-row" data-i="${i}"><span class="im" style="${p.img ? `background-image:url('${esc(p.img)}')` : ''}">${p.img ? '' : emo(p.cr[0])}</span><span><b>${esc(p.name)}</b><small>${esc(itemsLine(p))}</small></span><span class="p">${money(p.total)}</span></button>`).join(''); }
-  $('dkList').onclick = (e) => { const r = e.target.closest('.dk-row'); if (r) match(deck[+r.dataset.i], false); };
-  $('dkListT').onclick = () => { listOn = !listOn; $('dkList').classList.toggle('on', listOn); $('dkListT').classList.toggle('on', listOn); W.querySelectorAll('.dk-card').forEach((c) => c.style.display = listOn ? 'none' : ''); $('dkCtl').style.visibility = listOn ? 'hidden' : ''; };
+  $('dkMoods').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; mood = b.dataset.m; $('dkMoods').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); if (view === 'likes') setView('deck'); load(); };
+  const listShown = () => view === 'likes' ? likes.map((id) => plates.find((p) => p.id === id)).filter(Boolean) : deck;
+  function renderList(){
+    const L = listShown(), lk = view === 'likes';
+    $('dkList').innerHTML = (lk ? (L.length ? `<div class="dk-lh">Your likes · tap one to order</div>` : `<div class="dk-empty">Swipe right on combos you like and they’ll show up here.</div>`) : '')
+      + L.map((p) => `<div class="dk-row" role="button" tabindex="0" data-id="${esc(p.id)}"><span class="im" style="${p.img ? `background-image:url('${esc(p.img)}')` : ''}">${p.img ? '' : emo(p.cr[0])}</span><span><b>${esc(p.name)}</b><small>${esc(itemsLine(p))}</small></span><span class="p">${money(p.total)}</span>${lk ? `<button class="x" data-rm="${esc(p.id)}" aria-label="Remove from likes">✕</button>` : ''}</div>`).join('');
+  }
+  $('dkList').onclick = (e) => {
+    const rm = e.target.closest('[data-rm]'); if (rm) { likes = likes.filter((x) => x !== rm.dataset.rm); saveLikes(); likeCount(); renderList(); return; }
+    const r = e.target.closest('.dk-row'); if (r) match(plates.find((p) => p.id === r.dataset.id), false);
+  };
+  function setView(v){
+    view = v; listOn = v !== 'deck';
+    $('dkList').classList.toggle('on', listOn); $('dkListT').classList.toggle('on', v === 'all'); $('dkLikesT').classList.toggle('on', v === 'likes');
+    W.querySelectorAll('.dk-card').forEach((c) => c.style.display = listOn ? 'none' : ''); $('dkCtl').style.visibility = listOn ? 'hidden' : '';
+    renderList(); $('dkList').scrollTop = 0;
+  }
+  $('dkListT').onclick = () => setView(view === 'all' ? 'deck' : 'all');
+  $('dkLikesT').onclick = () => setView(view === 'likes' ? 'deck' : 'likes');
+  likeCount();
   // tell Foodol which combos guests looked at, so it learns what gets picked
   addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && seen.size) { try { navigator.sendBeacon('/api/shown', new Blob([JSON.stringify({r: REST.slug, lib: [...seen]})], {type: 'application/json'})); } catch {} seen = new Set(); } });
   load();
