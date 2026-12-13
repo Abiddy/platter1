@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Preview · Foodol combo decks · Crepe Heaven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#3dbb6e;--green-d:#2a9a56;--green-soft:#e8f6ee;--ink:#14281d;--ink2:#3a4d42;--muted:#6f8078;--line:#e6ece8;--bg:#f6f8f6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:#fff;overflow:hidden;display:flex;justify-content:center}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.app{width:100%;max-width:440px;height:100dvh;display:flex;flex-direction:column;padding:14px 18px calc(12px + env(safe-area-inset-bottom))}
+/* header */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rest b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.rest small{font-size:12.5px;color:var(--muted);font-weight:500}
+.freep{flex:none;font-size:12.5px;font-weight:700;color:var(--green-d);background:var(--green-soft);border-radius:999px;padding:7px 11px;white-space:nowrap}
+.freep i{font-style:normal;font-weight:800;color:var(--green)}
+/* two buttons */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.acts button{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:15px;padding:12px 8px;border-radius:14px}
+.acts .own{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d)}
+.acts .pick{background:var(--green-soft);color:var(--green-d);box-shadow:0 4px 0 #cbe6d5}
+.acts button:active{transform:translateY(3px);box-shadow:none}
+/* moods */
+.moods{display:flex;gap:7px;overflow-x:auto;margin:14px -18px 0;padding:2px 18px 4px;scrollbar-width:none}.moods::-webkit-scrollbar{display:none}
+.moods button{flex:none;font-size:14px;font-weight:700;color:var(--ink2);background:var(--bg);border-radius:999px;padding:8px 13px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.moods button.on{background:var(--ink);color:#fff;box-shadow:none}
+/* deck */
+.deckwrap{flex:1;min-height:0;position:relative;margin-top:12px}
+.card{position:absolute;inset:0 0 8px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(20,40,29,.16),0 0 0 1px rgba(20,40,29,.05);display:flex;flex-direction:column;touch-action:none;user-select:none;will-change:transform;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.card .ph{position:relative;flex:1;min-height:0;background:#eee center/cover no-repeat}
+.card .ph::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(10,22,15,.78))}
+.card .mood{position:absolute;top:14px;left:14px;z-index:2;font-size:12.5px;font-weight:800;letter-spacing:.02em;background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:6px 11px}
+.card .cnt{position:absolute;top:14px;right:14px;z-index:2;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.35);border-radius:999px;padding:5px 9px}
+.card .ttl{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;color:#fff}
+.card .ttl h2{font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.card .ttl p{font-size:14px;opacity:.92;margin-top:4px}
+.card .body{padding:12px 16px 14px}
+.card .its{display:flex;flex-direction:column;gap:8px}
+.card .it{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.card .it img{width:36px;height:36px;border-radius:10px;object-fit:cover;flex:none}
+.card .it span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .it em{font-style:normal;color:var(--muted);font-weight:500}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.card .tot{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.card .gift{font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 10px;background:var(--green-soft);color:var(--green-d);text-align:right}
+.card .gift.nudge{background:#fff6e0;color:#8a5a00}
+.stamp{position:absolute;top:58px;z-index:3;font-size:30px;font-weight:800;letter-spacing:.06em;padding:4px 12px;border:4px solid;border-radius:12px;opacity:0;transform:rotate(-14deg)}
+.stamp.yum{left:18px;color:#3dbb6e;border-color:#3dbb6e;background:rgba(255,255,255,.85)}
+.stamp.nope{right:18px;color:#e2574c;border-color:#e2574c;background:rgba(255,255,255,.85);transform:rotate(14deg)}
+/* controls */
+.ctl{display:flex;align-items:center;justify-content:center;gap:22px;padding-top:6px}
+.ctl button{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 6px 18px rgba(20,40,29,.13),0 0 0 1px var(--line)}
+.ctl .no{color:#e2574c}.ctl .yes{width:72px;height:72px;background:var(--green);color:#fff;box-shadow:0 6px 0 var(--green-d),0 10px 22px rgba(42,154,86,.35)}
+.ctl .back{width:46px;height:46px;color:var(--muted)}
+.ctl button:active{transform:scale(.92)}
+.sub{text-align:center;font-size:13.5px;color:var(--muted);margin-top:9px}
+.sub button{color:var(--green-d);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* list view */
+.list{position:absolute;inset:0;overflow-y:auto;display:none;flex-direction:column;gap:10px;padding-bottom:12px}
+.list.on{display:flex}
+.row{display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--line);text-align:left}
+.row img{width:70px;height:70px;border-radius:14px;object-fit:cover;flex:none}
+.row b{display:block;font-size:16px}.row small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.3}
+.row .p{margin-left:auto;font-weight:800;font-size:16px}
+/* match */
+.match{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(14,40,25,.72);backdrop-filter:blur(6px);padding:24px}
+.match.on{display:flex;animation:fade .25s}
+.mbox{width:100%;max-width:380px;background:#fff;border-radius:30px;padding:26px 22px 20px;text-align:center;position:relative;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.mbox .duo{display:flex;justify-content:center;align-items:center;margin:4px 0 14px}
+.mbox .duo img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.mbox .duo img+img{margin-left:-22px}
+.mbox .duo .heart{position:absolute;margin-top:76px;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.mbox h3{font-size:32px;font-weight:800;letter-spacing:-.03em;color:var(--green-d)}
+.mbox p{font-size:15.5px;color:var(--ink2);margin-top:6px;line-height:1.4}
+.mbox .go{display:block;width:100%;margin-top:18px;background:var(--green);color:#fff;font-weight:800;font-size:18px;padding:16px;border-radius:16px;box-shadow:0 5px 0 var(--green-d)}
+.mbox .go small{display:block;font-size:13px;font-weight:600;opacity:.9}
+.mbox .keep{margin-top:12px;font-weight:700;color:var(--muted);padding:6px}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:21}
+.conf i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.note{position:fixed;bottom:0;right:0;background:#14281d;color:#fff;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:8px 0 0 0;z-index:30;opacity:.7}
+</style>
+</head>
+<body>
+<div class="note">Preview only · not live yet</div>
+<div class="app">
+  <div class="hd">
+    <div class="rest"><b>Crepe Heaven</b><small>Lawndale · pickup</small></div>
+    <div class="freep"><i>FREE</i> coffee or cookies $25+</div>
+  </div>
+  <div class="acts">
+    <button class="own"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Pick my own</button>
+    <button class="pick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/></svg>Let Foodol pick</button>
+  </div>
+  <div class="moods" id="moods"></div>
+  <div class="deckwrap" id="wrap"><div class="list" id="list"></div></div>
+  <div class="ctl" id="ctl">
+    <button class="back" id="undo" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    <button class="no" id="no" aria-label="Skip"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="yes" id="yes" aria-label="I want this"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.5 1.1 5.2 3 1.7-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
+  </div>
+  <div class="sub" id="sub">Swipe right if it looks good · <button id="toList">See all as a list</button></div>
+</div>
+<div class="match" id="match"><div class="mbox">
+  <div class="duo" id="duo"></div>
+  <h3>It’s a match!</h3>
+  <p id="mtext"></p>
+  <button class="go" id="mgo"></button>
+  <button class="keep" id="mkeep">Keep swiping</button>
+</div></div>
+<div class="conf" id="conf"></div>
+<script>
+const I = (n,p,f) => ({n,p,img:'/img/crepe-heaven/'+f+'.jpg'});
+const M = {
+  NS:I('Nutella & Strawberry Crepe',15.99,'strawberrynutella'), NSB:I('Nutella, Strawberry & Banana Crepe',17.99,'strawberry-banana'),
+  AD:I('Apple Delight Crepe',15.99,'appledelight'), NE:I('Nutella & Espresso Crepe',15.99,'nutellaespresso'),
+  BD:I('Berry Delight Crepe',16.99,'bananastrawberry-blueberry'), NBB:I('Nutella, Banana & Berries Crepe',17.99,'img-5704-3'),
+  JC:I('Jam Crepe',14.99,'jamcrepe'), SLS:I('Strawberry, Lemon & Sugar Crepe',14.99,'sugarlemon'),
+  CHE:I('Cheese, Ham & Egg Crepe',17.99,'ham-egg'), FES:I('Fried Egg Sandwich',10.99,'eggsandwich'),
+  WAF:I('Waffle',10.99,'waffle'), MP:I('Mini Pancakes',10.99,'minipancake'), CR:I('Croissant',4.99,'croissant'),
+  CAN:I('Cannelé',3.99,'cannele'), BB:I('Banana Bread',4.00,'banannabread'), MC:I('Mini Cookies (3)',1.99,'cookies'),
+  ACAI:I('Açaí Bowl',11.99,'acaibowl'), SM:I('Berry Smoothie',6.99,'smoothie'), OJ:I('Fresh Orange Juice',5.99,'freshsqueezedorangejuice'),
+  LAT:I('Latte',4.99,'latte'), ESP:I('Espresso',3.50,'espresso'), SHK:I('Shakerato',4.00,'shakerato'),
+  ECP:I('Espresso con Panna',3.99,'espressoconpanna'), ICS:I('Ice Cream Sandwich',9.99,'icecreamsandwich')
+};
+const MOODS = [['sweet','🍓 Sweet tooth'],['fruity','🫐 Fresh & fruity'],['savory','🥚 Savory'],['coffee','☕ Coffee break'],['treat','🍦 Treat yourself'],['light','🌿 Light bite']];
+const C = (m,name,line,ids) => ({m,name,line,items:ids.map(k=>M[k])});
+const COMBOS = [
+ C('sweet','The Nutella Classic','The one everyone orders',['NS','LAT']), C('sweet','Strawberry Sunrise','Fruit, Nutella and fresh OJ',['NSB','OJ']),
+ C('sweet','Double Shot Sweet','Nutella meets espresso',['NE','ESP']), C('sweet','Jam & Latte','Simple, cozy, perfect',['JC','LAT']),
+ C('sweet','Lemon Zing','Bright and not too sweet',['SLS','OJ']),
+ C('fruity','Berry Blast','Berries on berries',['BD','SM']), C('fruity','Açaí Morning','Bowl and fresh-squeezed OJ',['ACAI','OJ']),
+ C('fruity','Berry Royale','Our most loaded fruit crepe',['NBB','SM']), C('fruity','Purple Power','Açaí and a berry smoothie',['ACAI','SM']),
+ C('fruity','Apple Orchard','Warm apple, cold OJ',['AD','OJ']),
+ C('savory','The Brunch Plate','Savory crepe and OJ',['CHE','OJ']), C('savory','Savory & Steamy','Cheese, egg and a hot latte',['CHE','LAT']),
+ C('savory','Egg-cellent Start','A quick breakfast win',['FES','OJ']), C('savory','Sandwich Break','Egg sandwich and a latte',['FES','LAT']),
+ C('savory','The Full French','Crepe, croissant, espresso',['CHE','CR','ESP']),
+ C('coffee','Latte & Croissant','The Paris classic',['LAT','CR']), C('coffee','Espresso & Cannelé','Small, strong, perfect',['ESP','CAN']),
+ C('coffee','Shakerato Moment','Iced espresso and banana bread',['SHK','BB']), C('coffee','Cream & Cookies','Espresso con panna and cookies',['ECP','MC']),
+ C('coffee','Banana Bread Break','Latte and a thick slice',['LAT','BB']),
+ C('treat','Affogato Vibes','Ice cream sandwich and espresso',['ICS','ESP']), C('treat','Waffle Weekend','Waffle and a latte',['WAF','LAT']),
+ C('treat','Mini Pancake Party','Bite-size and fun',['MP','SM']), C('treat','Go Big Sweet','A crepe and an ice cream sandwich',['NSB','ICS']),
+ C('treat','Waffle à la Mode','Waffle plus ice cream',['WAF','ICS']),
+ C('light','Smoothie & Croissant','Light and fresh',['SM','CR']), C('light','Juice & Bread','Fresh OJ and banana bread',['OJ','BB']),
+ C('light','Cookie & Latte','A little pick-me-up',['MC','LAT']), C('light','Lemon Light','Lemon crepe and espresso',['SLS','ESP']),
+ C('light','Petit Déj','Croissant and fresh OJ',['CR','OJ'])
+];
+const FREE_MIN = 25, money = (n) => '$' + n.toFixed(2);
+const total = (c) => c.items.reduce((s,i)=>s+i.p,0);
+const moodLabel = (m) => MOODS.find(x=>x[0]===m)[1];
+let mood = 'all', deck = [], idx = 0, hist = [];
+const $ = (id) => document.getElementById(id), wrap = $('wrap');
+$('moods').innerHTML = [['all','✨ All 30']].concat(MOODS).map(([k,l]) => `<button data-m="${k}" class="${k==='all'?'on':''}">${l}</button>`).join('');
+$('moods').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; mood = b.dataset.m; $('moods').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); load(); };
+function load(){ deck = COMBOS.filter(c => mood==='all' || c.m===mood); if (mood==='all') deck = deck.slice().sort((a,b)=>COMBOS.indexOf(a)%5 - COMBOS.indexOf(b)%5 || COMBOS.indexOf(a)-COMBOS.indexOf(b)); idx = 0; hist = []; render(); renderList(); }
+function cardHtml(c,i){
+  const t = total(c), gift = t >= FREE_MIN ? '<div class="gift">+ FREE coffee<br>or cookies</div>' : `<div class="gift nudge">Add ${money(FREE_MIN - t)}<br>for a FREE item</div>`;
+  return `<div class="ph" style="background-image:url('${c.items[0].img}')"><span class="mood">${moodLabel(c.m)}</span><span class="cnt">${i+1} / ${deck.length}</span><div class="stamp yum">YUM</div><div class="stamp nope">NOPE</div><div class="ttl"><h2>${c.name}</h2><p>${c.line}</p></div></div>
+  <div class="body"><div class="its">${c.items.map(it=>`<div class="it"><img src="${it.img}" alt=""><span>${it.n}</span><em>${money(it.p)}</em></div>`).join('')}</div>
+  <div class="foot"><div class="tot">${money(t)}</div>${gift}</div></div>`;
+}
+function render(){
+  wrap.querySelectorAll('.card').forEach(n=>n.remove());
+  if (idx >= deck.length) { const d=document.createElement('div'); d.className='card'; d.style.cssText='display:grid;place-items:center;text-align:center;padding:30px'; d.innerHTML='<div><div style="font-size:44px">🎉</div><h2 style="font-size:24px;margin-top:8px">You’ve seen them all!</h2><p style="color:var(--muted);margin-top:6px">Try another mood, or let Foodol pick one for you.</p></div>'; wrap.prepend(d); return; }
+  deck.slice(idx, idx+3).forEach((c,k) => {
+    const el = document.createElement('div'); el.className='card'; el.innerHTML = cardHtml(c, idx+k);
+    el.style.zIndex = 10-k; el.style.transform = `translateY(${k*12}px) scale(${1-k*.045})`; if (k===2) el.style.opacity=.6;
+    if (k===0) { el.classList.add('top'); drag(el); } wrap.prepend(el);
+  });
+}
+function drag(el){
+  let x0=0,y0=0,dx=0,dy=0,on=false; const yum=el.querySelector('.yum'), nope=el.querySelector('.nope');
+  el.onpointerdown=(e)=>{on=true;x0=e.clientX;y0=e.clientY;el.setPointerCapture(e.pointerId);el.style.transition='none'};
+  el.onpointermove=(e)=>{if(!on)return;dx=e.clientX-x0;dy=e.clientY-y0;el.style.transform=`translate(${dx}px,${dy*.3}px) rotate(${dx/14}deg)`;yum.style.opacity=Math.max(0,dx/90);nope.style.opacity=Math.max(0,-dx/90)};
+  el.onpointerup=()=>{if(!on)return;on=false;el.style.transition='';if(dx>100)swipe(1);else if(dx<-100)swipe(-1);else{el.style.transform='';yum.style.opacity=0;nope.style.opacity=0;if(Math.abs(dx)<6&&Math.abs(dy)<6)openMatch(deck[idx])}dx=dy=0};
+}
+function swipe(dir){
+  const top = wrap.querySelector('.card.top'); if (!top || idx>=deck.length) return;
+  const c = deck[idx]; top.style.transition='transform .4s ease-in,opacity .4s'; top.style.transform=`translate(${dir*520}px,40px) rotate(${dir*24}deg)`; top.style.opacity=0;
+  top.querySelector(dir>0?'.yum':'.nope').style.opacity=1;
+  hist.push(idx); idx++; setTimeout(render, 260);
+  if (dir>0) setTimeout(()=>openMatch(c), 330);
+}
+function openMatch(c){
+  const t=total(c);
+  $('duo').innerHTML = `<img src="${c.items[0].img}" alt=""><img src="${(c.items[1]||c.items[0]).img}" alt=""><span class="heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.5 1.1 5.2 3 1.7-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></span>`;
+  $('mtext').innerHTML = `You and <b>${c.name}</b> are perfect together.`;
+  $('mgo').innerHTML = `Order this combo · ${money(t)}<small>${t>=FREE_MIN?'Includes a FREE coffee or cookies 🎁':'Add '+money(FREE_MIN-t)+' more for a FREE item'}</small>`;
+  $('match').classList.add('on'); confetti();
+}
+function confetti(){ const cols=['#3dbb6e','#ffd166','#ff8fab','#7bdff2','#2a9a56']; $('conf').innerHTML = Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.random()*5|0]};animation-delay:${Math.random()*.4}s;animation-duration:${1.2+Math.random()}s"></i>`).join(''); setTimeout(()=>$('conf').innerHTML='',2600); }
+$('mkeep').onclick = () => $('match').classList.remove('on');
+$('mgo').onclick = () => { $('match').classList.remove('on'); alert('In the real app this opens the order page with this combo.'); };
+$('yes').onclick = () => swipe(1); $('no').onclick = () => swipe(-1);
+$('undo').onclick = () => { if (hist.length) { idx = hist.pop(); render(); } };
+function renderList(){ $('list').innerHTML = deck.map((c,i)=>`<button class="row" data-i="${i}"><img src="${c.items[0].img}" alt=""><div><b>${c.name}</b><small>${c.items.map(x=>x.n).join(' + ')}</small></div><span class="p">${money(total(c))}</span></button>`).join(''); }
+$('list').onclick = (e) => { const r=e.target.closest('.row'); if (r) openMatch(deck[+r.dataset.i]); };
+let listOn=false;
+$('toList').onclick = () => { listOn=!listOn; $('list').classList.toggle('on',listOn); wrap.querySelectorAll('.card').forEach(c=>c.style.display=listOn?'none':''); $('ctl').style.display=listOn?'none':''; $('toList').textContent = listOn?'Back to swiping':'See all as a list'; };
+load();
+</script>
+</body>
+</html>
