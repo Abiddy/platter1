@@ -1176,9 +1176,10 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
     if (lines.some((l) => !l.i || freeIds.has(l.i.id) || (freeName && l.i.n.trim().toLowerCase() === freeName))) continue;
     const total = lines.reduce((t, l) => t + l.i.p * l.q, 0);
     if (FREE.on && total < floor) continue; // every card earns the free item
-    const ph = (lines.find((l) => l.i.k === 'main' && l.i.img) || lines.find((l) => l.i.img) || {}).i;
+    const top = lines.reduce((m, l) => (l.i.p > m.i.p ? l : m), lines[0]).i;
+    const ph = top.img ? top : (lines.filter((l) => l.i.img).sort((x, y) => y.i.p - x.i.p)[0] || {}).i;
     const st = stats[pl.id] || [0, 0];
-    plates.push({id: pl.id, name: String(pl.n || '').replace(/^./, (c) => c.toUpperCase()), lines, total, cr: pl.cr || [], img: ph ? ph.img : '', score: (ph ? 100 : 0) + (+pl.w || 0) * 10 + ((+st[1] || 0) + 1) / ((+st[0] || 0) + 4) * 40});
+    plates.push({id: pl.id, name: String(pl.n || '').replace(/^./, (c) => c.toUpperCase()), lines, total, cr: pl.cr || [], img: ph ? ph.img : '', score: (top.img ? 100 : ph ? 40 : 0) + (+pl.w || 0) * 10 + ((+st[1] || 0) + 1) / ((+st[0] || 0) + 4) * 40});
   }
   if (plates.length < 6) return;
   plates.sort((a, b) => b.score - a.score);
