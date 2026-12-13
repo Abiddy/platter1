@@ -467,6 +467,7 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
 .dk-st.n{right:18px;color:#e2574c;border-color:#e2574c;transform:rotate(12deg)}
 .dk-ctl{display:flex;justify-content:center;gap:26px;padding-top:10px}
 .dk-ctl button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 4px 14px rgba(20,40,29,.12),0 0 0 1px var(--line)}
+.dk-ctl{align-items:center}.dk-ctl .dk-un{width:42px;height:42px;color:#d29a17;box-shadow:0 3px 10px rgba(20,40,29,.1),0 0 0 1px var(--line)}.dk-ctl .dk-un:disabled{opacity:.35}
 .dk-ctl .dk-no{color:#e2574c}.dk-ctl .dk-yes{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d),0 8px 18px rgba(42,154,86,.3)}
 .dk-ctl button:active{transform:scale(.92)}
 .dk-list{position:absolute;inset:0;overflow-y:auto;display:none;flex-direction:column;gap:8px;padding-bottom:10px}
@@ -530,6 +531,7 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
     <div class="dk-bar"><div class="dk-moods" id="dkMoods"></div><button class="dk-lk" id="dkLikesT" aria-label="Your liked combos"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.5 1.1 5.2 3 1.7-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><b id="dkLikesN">0</b></button><button class="dk-lt" id="dkListT" aria-label="Show as a list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div>
     <div class="dk-wrap" id="dkWrap"><div class="dk-list" id="dkList"></div></div>
     <div class="dk-ctl" id="dkCtl">
+      <button class="dk-un" id="dkUn" aria-label="Undo last swipe" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button>
       <button class="dk-no" id="dkNo" aria-label="Skip this combo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <button class="dk-yes" id="dkYes" aria-label="I want this combo"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.5 1.1 5.2 3 1.7-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
     </div>
@@ -1221,7 +1223,7 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
   window.__deckOn = true;
   const emo = (k) => { const c = CRAVE.find((x) => x[0] === k); return c && c[4] || '🍽️'; };
   const moods = CRAVE.filter(([k]) => k !== 'surprise' && plates.filter((p) => p.cr.includes(k)).length >= 2).map(([k, l]) => [k, l]);
-  const W = $('dkWrap'); let mood = 'all', deck = [], at = 0, listOn = false, seen = new Set(), cur = null, view = 'deck';
+  const W = $('dkWrap'); let hist = [], mood = 'all', deck = [], at = 0, listOn = false, seen = new Set(), cur = null, view = 'deck';
   const LK = 'foodolLikes:' + REST.slug; let likes = [];
   try { likes = JSON.parse(localStorage.getItem(LK) || '[]').filter((id) => plates.some((p) => p.id === id)); } catch {}
   const saveLikes = () => { try { localStorage.setItem(LK, JSON.stringify(likes)); } catch {} };
@@ -1232,13 +1234,13 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
   if (REST.addr) { const a = $('dkAddr'); a.hidden = false; a.textContent = REST.addr; a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(REST.name + ', ' + REST.addr); }
   const itemsLine = (p) => p.lines.map((l) => (l.q > 1 ? l.q + '× ' : '') + fullName(l.i)).join(' + ');
   const gift = FREE.on ? `🎁 + Free ${esc(PICK ? 'item' : FREE_EXTRA)}` : '';
-  function load(){ deck = plates.filter((p) => mood === 'all' || p.cr.includes(mood)); at = 0; render(); renderList(); }
+  function load(){ deck = plates.filter((p) => mood === 'all' || p.cr.includes(mood)); at = 0; hist = []; $('dkUn').disabled = true; render(); renderList(); }
   function render(){
     W.querySelectorAll('.dk-card').forEach((n) => n.remove());
     if (at >= deck.length) {
       const d = document.createElement('div'); d.className = 'dk-card'; d.style.cssText = 'display:grid;place-items:center;text-align:center;padding:28px';
       d.innerHTML = `<div><div style="font-size:42px">🎉</div><h2 style="margin-top:8px">That’s all of them!</h2><p class="its" style="-webkit-line-clamp:3">Try another mood, pick your own, or let Foodol pick for you.</p><button class="btn" style="margin-top:16px" id="dkAgain">Start over</button></div>`;
-      W.prepend(d); $('dkAgain').onclick = () => { at = 0; render(); }; return;
+      W.prepend(d); $('dkAgain').onclick = () => { at = 0; hist = []; $('dkUn').disabled = true; render(); }; return;
     }
     deck.slice(at, at + 3).forEach((p, k) => {
       const el = document.createElement('div'); el.className = 'dk-card';
@@ -1263,6 +1265,7 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
     const p = deck[at]; Fx.tap(dir > 0 ? [10, 30, 14] : 8);
     top.style.transition = 'transform .38s ease-in,opacity .38s'; top.style.transform = `translate(${dir * 480}px,30px) rotate(${dir * 22}deg)`; top.style.opacity = 0;
     top.querySelector(dir > 0 ? '.y' : '.n').style.opacity = 1;
+    hist.push({id: p.id, liked: dir > 0 && !likes.includes(p.id)}); $('dkUn').disabled = false;
     at++; setTimeout(render, 240); if (dir > 0) { addLike(p); setTimeout(() => match(p, true), 300); }
   }
   function match(p, party){
@@ -1295,6 +1298,12 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
   $('dkGo').onclick = () => {
     const p = cur; if (!p) return; $('dkMatch').classList.remove('on');
     placeOrder($('dkGo'), 'Order this combo', {kind: 'deck', title: p.name, party: 1, lib: [p.id], items: p.lines.map((l) => ({id: l.i.id, n: fullName(l.i), q: l.q, p: l.i.p}))});
+  };
+  $('dkUn').onclick = () => {
+    const h = hist.pop(); if (!h || at === 0) return;
+    at--; if (h.liked) { likes = likes.filter((x) => x !== h.id); saveLikes(); likeCount(); }
+    $('dkUn').disabled = !hist.length; Fx.tap(8); render();
+    const c = W.querySelector('.dk-card.dk-top'); if (c) c.animate([{transform: 'translateX(-60px) rotate(-6deg)', opacity: .4}, {transform: 'none', opacity: 1}], {duration: 260, easing: 'ease-out'});
   };
   $('dkYes').onclick = () => swipe(1); $('dkNo').onclick = () => swipe(-1);
   $('dkMoods').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; mood = b.dataset.m; $('dkMoods').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); if (view === 'likes') setView('deck'); load(); };
