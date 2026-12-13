@@ -94,7 +94,7 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 <div class="app">
   <div class="hd">
     <div class="rest"><b>Crepe Heaven</b><small>Lawndale · pickup</small></div>
-    <div class="freep"><i>FREE</i> coffee or cookies $25+</div>
+    <div class="freep"><i>FREE</i> coffee or cookies $20+</div>
   </div>
   <div class="acts">
     <button class="own"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Pick my own</button>
@@ -131,29 +131,29 @@ const M = {
   LAT:I('Latte',4.99,'latte'), ESP:I('Espresso',3.50,'espresso'), SHK:I('Shakerato',4.00,'shakerato'),
   ECP:I('Espresso con Panna',3.99,'espressoconpanna'), ICS:I('Ice Cream Sandwich',9.99,'icecreamsandwich')
 };
-const MOODS = [['sweet','🍓 Sweet tooth'],['fruity','🫐 Fresh & fruity'],['savory','🥚 Savory'],['coffee','☕ Coffee break'],['treat','🍦 Treat yourself'],['light','🌿 Light bite']];
+const MOODS = [['sweet','🍓 Sweet tooth'],['fruity','🫐 Fresh & fruity'],['savory','🥚 Savory'],['pair','☕ Free coffee pairing'],['treat','🍦 Treat yourself'],['light','🌿 Light bite']];
 const C = (m,name,line,ids) => ({m,name,line,items:ids.map(k=>M[k])});
 const COMBOS = [
- C('sweet','The Nutella Classic','The one everyone orders',['NS','LAT']), C('sweet','Strawberry Sunrise','Fruit, Nutella and fresh OJ',['NSB','OJ']),
- C('sweet','Double Shot Sweet','Nutella meets espresso',['NE','ESP']), C('sweet','Jam & Latte','Simple, cozy, perfect',['JC','LAT']),
- C('sweet','Lemon Zing','Bright and not too sweet',['SLS','OJ']),
- C('fruity','Berry Blast','Berries on berries',['BD','SM']), C('fruity','Açaí Morning','Bowl and fresh-squeezed OJ',['ACAI','OJ']),
- C('fruity','Berry Royale','Our most loaded fruit crepe',['NBB','SM']), C('fruity','Purple Power','Açaí and a berry smoothie',['ACAI','SM']),
- C('fruity','Apple Orchard','Warm apple, cold OJ',['AD','OJ']),
- C('savory','The Brunch Plate','Savory crepe and OJ',['CHE','OJ']), C('savory','Savory & Steamy','Cheese, egg and a hot latte',['CHE','LAT']),
- C('savory','Egg-cellent Start','A quick breakfast win',['FES','OJ']), C('savory','Sandwich Break','Egg sandwich and a latte',['FES','LAT']),
- C('savory','The Full French','Crepe, croissant, espresso',['CHE','CR','ESP']),
- C('coffee','Latte & Croissant','The Paris classic',['LAT','CR']), C('coffee','Espresso & Cannelé','Small, strong, perfect',['ESP','CAN']),
- C('coffee','Shakerato Moment','Iced espresso and banana bread',['SHK','BB']), C('coffee','Cream & Cookies','Espresso con panna and cookies',['ECP','MC']),
- C('coffee','Banana Bread Break','Latte and a thick slice',['LAT','BB']),
- C('treat','Affogato Vibes','Ice cream sandwich and espresso',['ICS','ESP']), C('treat','Waffle Weekend','Waffle and a latte',['WAF','LAT']),
- C('treat','Mini Pancake Party','Bite-size and fun',['MP','SM']), C('treat','Go Big Sweet','A crepe and an ice cream sandwich',['NSB','ICS']),
- C('treat','Waffle à la Mode','Waffle plus ice cream',['WAF','ICS']),
- C('light','Smoothie & Croissant','Light and fresh',['SM','CR']), C('light','Juice & Bread','Fresh OJ and banana bread',['OJ','BB']),
- C('light','Cookie & Latte','A little pick-me-up',['MC','LAT']), C('light','Lemon Light','Lemon crepe and espresso',['SLS','ESP']),
- C('light','Petit Déj','Croissant and fresh OJ',['CR','OJ'])
+ C('sweet','The Nutella Classic','Nutella crepe and fresh OJ',['NS','OJ']), C('sweet','Strawberry Sunrise','Loaded crepe and a berry smoothie',['NSB','SM']),
+ C('sweet','Nutella Rush','Nutella espresso crepe and OJ',['NE','OJ']), C('sweet','Jam Session','Jam crepe and fresh OJ',['JC','OJ']),
+ C('sweet','Lemon Zing','Bright, fresh, not too sweet',['SLS','SM']),
+ C('fruity','Berry Blast','Berries on berries',['BD','SM']), C('fruity','Açaí Morning','Açaí bowl, croissant and OJ',['ACAI','CR','OJ']),
+ C('fruity','Berry Royale','Our most loaded fruit crepe',['NBB','OJ']), C('fruity','Purple Power','Açaí, banana bread and a smoothie',['ACAI','BB','SM']),
+ C('fruity','Apple Orchard','Warm apple crepe, cold OJ',['AD','OJ']),
+ C('savory','The Brunch Plate','Savory crepe and fresh OJ',['CHE','OJ']), C('savory','Savory & Fresh','Egg crepe and a berry smoothie',['CHE','SM']),
+ C('savory','Egg-cellent Start','Egg sandwich, croissant and OJ',['FES','CR','OJ']), C('savory','Sandwich & Smoothie','Egg sandwich, banana bread and a smoothie',['FES','BB','SM']),
+ C('savory','The Full French','Savory crepe and a croissant',['CHE','CR']),
+ C('pair','Crepe & Croissant','Your coffee is on us',['NS','CR']), C('pair','Nutella Espresso Duo','Your coffee is on us',['NE','CR']),
+ C('pair','Bakery Sampler','Jam crepe, croissant and cannelé',['JC','CR','CAN']), C('pair','Savory & Sweet Bite','Egg crepe and a cannelé',['CHE','CAN']),
+ C('pair','Apple & Butter','Apple crepe and a croissant',['AD','CR']),
+ C('treat','Waffle à la Mode','Waffle plus ice cream',['WAF','ICS']), C('treat','Mini Pancake Party','Mini pancakes and ice cream',['MP','ICS']),
+ C('treat','Go Big Sweet','A big crepe and an ice cream sandwich',['NSB','ICS']), C('treat','Waffle Weekend','Waffle, banana bread and a smoothie',['WAF','BB','SM']),
+ C('treat','Berry Sundae','Berry crepe and ice cream',['BD','ICS']),
+ C('light','Lemon Light','Lemon crepe and fresh OJ',['SLS','OJ']), C('light','Jam & Smoothie','Jam crepe and a berry smoothie',['JC','SM']),
+ C('light','Petit Brunch','Mini pancakes, cannelé and OJ',['MP','CAN','OJ']), C('light','Apple Fresh','Apple crepe and a smoothie',['AD','SM']),
+ C('light','Quick Egg & Juice','Egg sandwich, cannelé and OJ',['FES','CAN','OJ'])
 ];
-const FREE_MIN = 25, money = (n) => '$' + n.toFixed(2);
+const FREE_MIN = 20, money = (n) => '$' + n.toFixed(2);
 const total = (c) => c.items.reduce((s,i)=>s+i.p,0);
 const moodLabel = (m) => MOODS.find(x=>x[0]===m)[1];
 let mood = 'all', deck = [], idx = 0, hist = [];
@@ -162,7 +162,7 @@ $('moods').innerHTML = [['all','✨ All 30']].concat(MOODS).map(([k,l]) => `<but
 $('moods').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; mood = b.dataset.m; $('moods').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); load(); };
 function load(){ deck = COMBOS.filter(c => mood==='all' || c.m===mood); if (mood==='all') deck = deck.slice().sort((a,b)=>COMBOS.indexOf(a)%5 - COMBOS.indexOf(b)%5 || COMBOS.indexOf(a)-COMBOS.indexOf(b)); idx = 0; hist = []; render(); renderList(); }
 function cardHtml(c,i){
-  const t = total(c), gift = t >= FREE_MIN ? '<div class="gift">+ FREE coffee<br>or cookies</div>' : `<div class="gift nudge">Add ${money(FREE_MIN - t)}<br>for a FREE item</div>`;
+  const t = total(c), gift = t >= FREE_MIN ? '<div class="gift">+ FREE coffee<br>or cookies 🎁</div>' : `<div class="gift nudge">Add ${money(FREE_MIN - t)}<br>for a FREE item</div>`;
   return `<div class="ph" style="background-image:url('${c.items[0].img}')"><span class="mood">${moodLabel(c.m)}</span><span class="cnt">${i+1} / ${deck.length}</span><div class="stamp yum">YUM</div><div class="stamp nope">NOPE</div><div class="ttl"><h2>${c.name}</h2><p>${c.line}</p></div></div>
   <div class="body"><div class="its">${c.items.map(it=>`<div class="it"><img src="${it.img}" alt=""><span>${it.n}</span><em>${money(it.p)}</em></div>`).join('')}</div>
   <div class="foot"><div class="tot">${money(t)}</div>${gift}</div></div>`;
@@ -193,7 +193,7 @@ function openMatch(c){
   const t=total(c);
   $('duo').innerHTML = `<img src="${c.items[0].img}" alt=""><img src="${(c.items[1]||c.items[0]).img}" alt=""><span class="heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.5 1.1 5.2 3 1.7-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></span>`;
   $('mtext').innerHTML = `You and <b>${c.name}</b> are perfect together.`;
-  $('mgo').innerHTML = `Order this combo · ${money(t)}<small>${t>=FREE_MIN?'Includes a FREE coffee or cookies 🎁':'Add '+money(FREE_MIN-t)+' more for a FREE item'}</small>`;
+  $('mgo').innerHTML = `Order this combo · ${money(t)}<small>${t>=FREE_MIN?'Plus a FREE coffee or cookies of your choice 🎁':'Add '+money(FREE_MIN-t)+' more for a FREE item'}</small>`;
   $('match').classList.add('on'); confetti();
 }
 function confetti(){ const cols=['#3dbb6e','#ffd166','#ff8fab','#7bdff2','#2a9a56']; $('conf').innerHTML = Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.random()*5|0]};animation-delay:${Math.random()*.4}s;animation-duration:${1.2+Math.random()}s"></i>`).join(''); setTimeout(()=>$('conf').innerHTML='',2600); }

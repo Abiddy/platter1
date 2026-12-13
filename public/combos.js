@@ -314,8 +314,9 @@
     if (!opts.library || !opts.library.length) return res;
     const n = Math.max(1, Math.min(20, +party || 1));
     const freeName = String(opts.freeName || '').trim().toLowerCase();
+    const freeIds = new Set(opts.freeIds || []); // items guests can pick for free never go in a paid combo
     const prefs = (opts.prefs || []).filter(Boolean);
-    const live = items.filter((i) => i.on !== false && i.p > 0 && (!freeName || i.n.trim().toLowerCase() !== freeName) && prefs.every((p) => !STRICT[p] || STRICT[p](i)));
+    const live = items.filter((i) => i.on !== false && i.p > 0 && !freeIds.has(i.id) && (!freeName || i.n.trim().toLowerCase() !== freeName) && prefs.every((p) => !STRICT[p] || STRICT[p](i)));
     const popular = opts.popular && opts.popular.length ? opts.popular : live.filter((i) => (+i.pop || 0) >= 5).map((i) => i.id);
     const craves = craveList && craveList.length ? craveList : ['surprise'];
     const lib = fromLibrary(live, n, craves, freeMin ? freeMin - (opts.grace ?? 0.5) : 0, opts, scorer(popular), prefs, prefs.filter((p) => !STRICT[p]));
@@ -328,8 +329,9 @@
   function buildRules(items, party, craveList, freeMin, opts = {}) {
     const n = Math.max(1, Math.min(20, +party || 1));
     const freeName = String(opts.freeName || '').trim().toLowerCase();
+    const freeIds = new Set(opts.freeIds || []);
     const prefs = (opts.prefs || []).filter(Boolean);
-    const live = items.filter((i) => i.on !== false && i.p > 0 && (!freeName || i.n.trim().toLowerCase() !== freeName) // never sell the free item
+    const live = items.filter((i) => i.on !== false && i.p > 0 && !freeIds.has(i.id) && (!freeName || i.n.trim().toLowerCase() !== freeName) // never sell the free item
       && prefs.every((p) => !STRICT[p] || STRICT[p](i)));
     const popular = opts.popular && opts.popular.length ? opts.popular
       : live.filter((i) => (+i.pop || 0) >= 5).map((i) => i.id); // older menus: top-rated items stand in

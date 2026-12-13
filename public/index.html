@@ -723,7 +723,7 @@ function quote(c){
   return `“Never had the ${esc(top)}? Today's the day. Trust me.”`;
 }
 function buildPicks(){
-  const OPT = {popular: MENU.popular, grace: FREE.grace, freeName: FREE.on ? FREE.name : '', prefs: [...S.prefs], library: MENU.library, stats: MENU.stats, seed: SEED};
+  const OPT = {popular: MENU.popular, grace: FREE.grace, freeName: FREE.on ? FREE.name : '', freeIds: FREE.on && Array.isArray(FREE.opts) ? FREE.opts : [], prefs: [...S.prefs], library: MENU.library, stats: MENU.stats, seed: SEED};
   S.combos = FoodolCombos.build(ITEMS, S.party, [...S.craves], FREE.on ? +FREE.min : 0, OPT);
   if (!S.combos.length) S.combos = FoodolCombos.build(ITEMS, S.party, ['surprise'], FREE.on ? +FREE.min : 0, OPT);
   // tell Foodol which library combos this guest saw, so it learns what gets picked

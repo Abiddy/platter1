@@ -585,7 +585,7 @@ function renderCombos(){
   $('party').querySelectorAll('button').forEach((b) => b.classList.toggle('on', +b.dataset.n === pv.party));
   $('crave').querySelectorAll('button').forEach((b) => b.classList.toggle('on', pv.craves.has(b.dataset.k)));
   const items = M.items.filter((i) => i.on !== false && +i.p > 0);
-  const cs = FoodolCombos.build(items, pv.party, [...pv.craves], M.free.on ? +M.free.min : 0, {popular: M.popular, grace: M.free.grace, freeName: M.free.on ? M.free.name : '', library: M.library, stats: Object.fromEntries(Object.entries(D.libStats || {}).map(([k, v]) => [k, [v[0], v[1]]]))});
+  const cs = FoodolCombos.build(items, pv.party, [...pv.craves], M.free.on ? +M.free.min : 0, {popular: M.popular, grace: M.free.grace, freeName: M.free.on ? M.free.name : '', freeIds: M.free.on && Array.isArray(M.free.opts) ? M.free.opts : [], library: M.library, stats: Object.fromEntries(Object.entries(D.libStats || {}).map(([k, v]) => [k, [v[0], v[1]]]))});
   renderLib();
   $('combos').innerHTML = cs.length ? cs.map((c) => { const K = FoodolCombos.KINDS[c.how], ok = FoodolCombos.qualifies(c.total, M.free);
     return `<div class="cb ${K.cls}"><span class="bd">${K.badge}</span><h4>${K.title}</h4><div class="its">${c.lines.map((l) => `<div class="it"><span class="q">${l.q}×</span><span class="n">${esc(l.i.n)}</span><span>${money(l.i.p * l.q)}</span></div>`).join('')}${ok ? `<div class="it free"><span class="q">1×</span><span class="n">${esc(M.free.name)}</span><span>FREE</span></div>` : ''}</div>
