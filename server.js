@@ -542,6 +542,32 @@ http.createServer(async (req, res) => {
   const p = url.pathname.replace(/\/+$/, '') || '/';
 
   /* guest API */
+  // Public feed for the FoodDecks iPhone app: every live restaurant's combos, ready to swipe.
+  if (p === '/api/decks' && req.method === 'GET') {
+    const abs = (u) => !u ? '' : /^https?:/.test(u) ? u : 'https://www.foodol.app' + u;
+    const GEO = { 'crepe-heaven': [33.8887, -118.3534], 'southern-spice': [33.8889, -118.3533], 'sausalido-cafe': [33.8921, -118.3296] };
+    const rests = [], combos = [];
+    for (const r of restaurants) {
+      const m = r.menu; if (!m || !Array.isArray(m.items)) continue;
+      const live = m.items.filter((i) => i.on !== false && i.p > 0); if (live.filter((i) => i.k !== 'drink').length < 2) continue;
+      const by = new Map(live.map((i) => [i.id, i])); const f = m.free || {};
+      const freeIds = new Set(f.on && Array.isArray(f.opts) ? f.opts : []); const floor = f.on ? (+f.min || 0) - (+f.grace || 0) : 0;
+      rests.push({ slug: r.slug, name: r.name, addr: r.addr || '', lat: (GEO[r.slug] || [])[0] ?? null, lng: (GEO[r.slug] || [])[1] ?? null, url: 'https://www.foodol.app/' + r.slug, free: f.on ? { name: f.name || 'free item', min: +f.min || 0 } : null });
+      let n = 0;
+      for (const pl of (m.library || [])) {
+        if (pl.on === false || n >= 30) continue;
+        const lines = pl.items.map((x) => ({ i: by.get(x.id), q: +x.q || 1 }));
+        if (lines.some((l) => !l.i || freeIds.has(l.i.id))) continue;
+        const total = Math.round(lines.reduce((t, l) => t + l.i.p * l.q, 0) * 100) / 100;
+        if (f.on && total < floor) continue;
+        combos.push({ id: r.slug + ':' + pl.id, slug: r.slug, name: String(pl.n || '').replace(/^./, (c) => c.toUpperCase()), moods: pl.cr || [], total,
+          items: lines.map((l) => ({ id: l.i.id, name: l.i.n, price: l.i.p, qty: l.q, desc: l.i.d || '', img: abs(l.i.img), kind: l.i.k || '' })) });
+        n++;
+      }
+    }
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    return send(res, 200, { restaurants: rests, combos, at: new Date().toISOString() });
+  }
   if (p === '/api/shown' && req.method === 'POST') {
     const b = await readBody(req); const rest = findR(clean(b.r, 40));
     if (!rest || !rest.menu.library) return send(res, 204, '');
