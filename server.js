@@ -537,9 +537,14 @@ const PROVIDERS = {
 const posOf = (rest) => (rest && rest.square ? 'square' : rest && rest.clover ? 'clover' : null);
 
 /* ---------- server ---------- */
+const FD = require('./fd')({ DATA_DIR, send, readBody, isAdmin, writeJSON, getRestaurants: () => restaurants });
+
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname.replace(/\/+$/, '') || '/';
+
+  // FoodDecks iPhone app + its admin page
+  if ((p.startsWith('/api/fd/') || p === '/admin/fooddecks' || p.startsWith('/api/admin/fd')) && await FD(req, res, p, url)) return;
 
   /* guest API */
   // Public feed for the FoodDecks iPhone app: every live restaurant's combos, ready to swipe.
@@ -1000,7 +1005,7 @@ try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'a
 
   // static files
   const f = path.normalize(path.join(PUBLIC, p));
-  if (!f.startsWith(PUBLIC + path.sep) || /\/(index|admin|portal|home)\.html$/.test(f)) return send(res, 404, simplePage('Not found', '<p>That page doesn’t exist. <a href="/">Go to Foodol</a></p>'), 'text/html; charset=utf-8');
+  if (!f.startsWith(PUBLIC + path.sep) || /\/(index|admin|portal|home|fooddecks)\.html$/.test(f)) return send(res, 404, simplePage('Not found', '<p>That page doesn’t exist. <a href="/">Go to Foodol</a></p>'), 'text/html; charset=utf-8');
   fs.readFile(f, (err, data) => {
     if (err) return send(res, 404, simplePage('Not found', '<p>That page doesn’t exist. <a href="/">Go to Foodol</a></p>'), 'text/html; charset=utf-8');
     res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': p.startsWith('/img/') ? 'public, max-age=86400' : 'public, max-age=300' });

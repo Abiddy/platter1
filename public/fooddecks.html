@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FoodDecks admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e0d;--card:#1a1c1a;--chip:#1d1f1d;--chip2:#262826;--line:#262826;--tx:#f4f4f1;--mut:#a3a39e;--g:#6DF0A2;--grad:linear-gradient(210deg,#6DF0A2 0%,#22C55E 36%,#13843F 100%);--red:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Urbanist,system-ui,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--g)}
+.hide{display:none!important}
+.in{width:100%;background:var(--chip);border:1px solid var(--chip2);border-radius:12px;padding:10px 12px;outline:none}
+.in:focus{border-color:#22C55E}
+textarea.in{resize:vertical;min-height:64px}
+.btn{background:var(--grad);color:#04140a;font-weight:800;border-radius:999px;padding:10px 18px}
+.btn2{background:var(--chip2);font-weight:700;border-radius:999px;padding:8px 14px;font-size:14px}
+.btn2.red{color:var(--red)}
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lcard{background:var(--card);border-radius:28px;padding:36px;width:100%;max-width:360px;text-align:center}
+.lcard h1{font-size:24px;margin-bottom:16px}
+.err{color:var(--red);font-size:14px;min-height:18px;margin-top:8px}
+header{position:sticky;top:0;z-index:5;background:rgba(13,14,13,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hin{max-width:1200px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px}
+.brand i{width:26px;height:26px;border-radius:8px;background:var(--grad);display:inline-block}
+nav.tabs{display:flex;gap:6px;margin-left:12px}
+nav.tabs button{padding:8px 14px;border-radius:999px;font-weight:700;color:var(--mut)}
+nav.tabs button.on{background:rgba(34,197,94,.18);color:var(--g)}
+.sp{flex:1}
+main{max-width:1200px;margin:0 auto;padding:24px 22px 80px}
+h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.sub{color:var(--mut);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 400px;gap:24px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:22px;padding:18px}
+.lbl{font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px;display:block}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;max-height:420px;overflow:auto;padding:2px}
+.mi{background:var(--chip);border-radius:14px;overflow:hidden;text-align:left;border:2px solid transparent}
+.mi.on{border-color:#22C55E}
+.mi img,.mi .ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#222}
+.mi .ph{display:grid;place-items:center;color:var(--mut);font-size:12px}
+.mi div{padding:7px 9px;font-size:13px;font-weight:600;line-height:1.2}
+.mi b{display:block;color:var(--g);font-size:12px;margin-top:2px}
+.chosen{display:flex;flex-direction:column;gap:8px}
+.ch{display:flex;gap:8px;align-items:center;background:var(--chip);border-radius:12px;padding:6px}
+.ch img,.ch .em{width:40px;height:40px;border-radius:9px;object-fit:cover;flex:none;display:grid;place-items:center;background:#222;font-size:20px}
+.ch .n{flex:1;font-weight:600;font-size:14px}
+.ch input{width:80px}
+/* phone preview, same as the app */
+.phone{background:#0d0e0d;border:1px solid var(--line);border-radius:28px;padding:16px 0 16px 14px;position:sticky;top:80px}
+.post{display:flex;gap:10px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.pc{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ph1{display:flex;align-items:center;gap:6px;white-space:nowrap;padding-right:12px;font-size:13px;color:#7d7d78}
+.ph1 b{color:var(--tx);font-size:15px}
+.city{color:var(--g);background:#13261a;border-radius:999px;padding:3px 9px;font-weight:700;font-size:12px}
+.cap{font-size:16px;line-height:1.35;padding-right:14px}
+.strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tile{flex:none;position:relative;width:180px;height:230px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2a2d2a,#161816);display:grid;place-items:center;font-size:48px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));display:flex;justify-content:space-between;align-items:flex-end;gap:6px;font-size:13px;font-weight:700;color:#fff;text-align:left}
+.tile span i{font-style:normal;background:#fff;color:#0b0b0b;border-radius:999px;padding:3px 8px;font-weight:800;flex:none}
+.partner{margin-right:14px;display:flex;gap:6px;align-items:center;padding:8px 11px;border-radius:13px;background:#10241a;border:1px solid #1d4a30;font-size:13px;color:#b9d8c4}
+.partner b{color:var(--g)}
+.act{display:flex;align-items:center;gap:16px;padding-right:14px;color:var(--mut);font-weight:600}
+.order{margin-left:auto;border-radius:999px;padding:9px 15px;font-weight:800;font-size:14px}
+.order.p{background:var(--grad);color:#04140a}.order.d{background:var(--chip2);color:var(--tx)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:middle}
+th{color:var(--mut);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.thumbs{display:flex;gap:4px}.thumbs img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.badge{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:#10241a;color:var(--g)}
+.badge.off{background:var(--chip2);color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--tx);color:#0b0b0b;font-weight:700;padding:10px 18px;border-radius:999px;transition:.25s}
+#toast.on{transform:translateX(-50%)}
+.sw{display:flex;align-items:center;gap:8px;font-weight:700}
+.sw input{width:18px;height:18px;accent-color:#22C55E}
+</style>
+</head>
+<body>
+<div id="login" class="hide"><form class="lcard" id="lf"><h1>FoodDecks admin</h1><input class="in" id="pw" type="password" placeholder="Admin password" autocomplete="current-password"><button class="btn" style="width:100%;margin-top:12px">Log in</button><div class="err" id="lerr"></div></form></div>
+<div id="app" class="hide">
+  <header><div class="hin">
+    <div class="brand"><i></i>FoodDecks</div>
+    <nav class="tabs"><button data-t="post" class="on">New post</button><button data-t="posts">Posts</button><button data-t="places">Restaurants</button><button data-t="comments">Comments</button><button data-t="passes">Passes</button></nav>
+    <span class="sp"></span><a class="btn2" href="/admin" style="text-decoration:none;color:var(--tx)">Foodol admin</a>
+  </div></header>
+  <main>
+    <section id="t-post">
+      <h2 id="pTitle">New post</h2><p class="sub">Pick a restaurant, tap the items in the combo, write a line. It shows up in the app right away.</p>
+      <div class="grid2">
+        <div class="card">
+          <label class="lbl">Restaurant</label>
+          <select class="in" id="pPlace"></select>
+          <div id="menuWrap"><label class="lbl">Tap items from their menu</label><input class="in" id="mSearch" placeholder="Search the menu" style="margin-bottom:10px"><div class="menu" id="menu"></div></div>
+          <label class="lbl">Or add an item by hand</label>
+          <div class="row"><input class="in" id="xN" placeholder="Pad Thai"><input class="in" id="xP" placeholder="14.50" inputmode="decimal" style="max-width:100px"><input class="in" id="xE" placeholder="🍜" style="max-width:70px"><button class="btn2" id="xAdd" type="button" style="flex:none">Add</button></div>
+          <label class="lbl">In this combo</label>
+          <div class="chosen" id="chosen"></div>
+          <label class="lbl">Caption</label>
+          <textarea class="in" id="pCap" maxlength="200" placeholder="Breakfast for two under $30."></textarea>
+          <div class="row" style="margin-top:16px"><span class="sw"><input type="checkbox" id="pOn" checked> Live in the app</span><button class="btn2" id="pCancel" type="button" style="flex:none" hidden>Cancel edit</button><button class="btn" id="pSave" type="button" style="flex:none">Publish</button></div>
+        </div>
+        <div><label class="lbl" style="margin-top:0">How it looks in the app</label><div class="phone" id="preview"></div></div>
+      </div>
+    </section>
+    <section id="t-posts" class="hide"><h2>Posts</h2><p class="sub">Newest first. Edit, hide or delete.</p><div class="card"><table id="postsT"></table></div></section>
+    <section id="t-places" class="hide">
+      <h2>Restaurants</h2><p class="sub">Partners give a free item with a pickup pass. Everyone else gets an “Order on DoorDash” button.</p>
+      <div class="grid2">
+        <div class="card"><table id="placesT"></table></div>
+        <div class="card">
+          <h3 id="fTitle" style="font-size:18px">Add a restaurant</h3>
+          <input type="hidden" id="fId">
+          <label class="lbl">Name</label><input class="in" id="fName" placeholder="Siam Garden">
+          <div class="row"><div><label class="lbl">City</label><input class="in" id="fCity" placeholder="Torrance"></div><div><label class="lbl">Avatar color</label><input class="in" id="fColor" type="color" value="#3f4a42" style="height:44px;padding:4px"></div></div>
+          <label class="lbl">Address</label><input class="in" id="fAddr">
+          <div class="row"><div><label class="lbl">Latitude</label><input class="in" id="fLat" inputmode="decimal"></div><div><label class="lbl">Longitude</label><input class="in" id="fLng" inputmode="decimal"></div></div>
+          <label class="lbl">Foodol menu (lets you pick items with photos)</label><select class="in" id="fSlug"></select>
+          <label class="lbl">DoorDash link</label><input class="in" id="fDD" placeholder="https://www.doordash.com/store/...">
+          <label class="lbl" style="margin-top:16px"><span class="sw"><input type="checkbox" id="fPartner"> FoodDecks Partner</span></label>
+          <div id="fFreeRow"><label class="lbl">Free item with a pickup pass</label><input class="in" id="fFree" placeholder="Latte"></div>
+          <div class="row" style="margin-top:16px"><span class="sw"><input type="checkbox" id="fOn" checked> Show in the app</span><button class="btn2" id="fNew" type="button" style="flex:none">New</button><button class="btn" id="fSave" type="button" style="flex:none">Save</button></div>
+        </div>
+      </div>
+    </section>
+    <section id="t-comments" class="hide"><h2>Comments</h2><p class="sub">Delete anything that shouldn’t be there.</p><div class="card"><table id="commT"></table></div></section>
+    <section id="t-passes" class="hide"><h2>Pickup passes</h2><p class="sub">The last 100 passes people opened at partners.</p><div class="card"><table id="passT"></table></div></section>
+  </main>
+</div>
+<div id="toast"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $$ = (v) => '$' + (+v || 0).toFixed(2);
+const toast = (t) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); };
+const api = (u, b, m = 'POST') => fetch(u, {method: m, headers: {'Content-Type':'application/json'}, body: b ? JSON.stringify(b) : undefined});
+const ago = (iso) => { const m = (Date.now() - new Date(iso)) / 6e4; return m < 60 ? Math.max(1, Math.round(m)) + 'm' : m < 1440 ? Math.round(m / 60) + 'h' : Math.round(m / 1440) + 'd'; };
+const initials = (n) => String(n).split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+let D = null, draft = { id: null, place: '', items: [], caption: '', on: true };
+
+$('lf').onsubmit = async (e) => { e.preventDefault(); const r = await api('/api/admin/login', {password: $('pw').value}); if (!r.ok) { $('lerr').textContent = r.status === 401 ? 'Wrong password.' : 'Too many tries. Wait a few minutes.'; return; } $('pw').value = ''; load(); };
+document.querySelectorAll('nav.tabs button').forEach((b) => b.onclick = () => tab(b.dataset.t));
+function tab(t){ document.querySelectorAll('nav.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === t)); document.querySelectorAll('main>section').forEach((s) => s.classList.toggle('hide', s.id !== 't-' + t)); }
+
+async function load(){
+  const r = await fetch('/api/admin/fd');
+  if (r.status === 401) { $('app').classList.add('hide'); $('login').classList.remove('hide'); return; }
+  D = await r.json(); $('login').classList.add('hide'); $('app').classList.remove('hide');
+  if (!draft.place && D.places[0]) draft.place = D.places[0].id;
+  renderAll();
+}
+const place = (id) => D.places.find((p) => p.id === id);
+const menuOf = (pl) => pl && pl.slug ? (D.menus.find((m) => m.slug === pl.slug) || {items: []}).items : [];
+
+function renderAll(){ renderComposer(); renderPosts(); renderPlaces(); renderComments(); renderPasses(); }
+
+/* ---- composer ---- */
+function renderComposer(){
+  $('pPlace').innerHTML = D.places.map((p) => `<option value="${esc(p.id)}" ${p.id === draft.place ? 'selected' : ''}>${esc(p.name)}${p.partner ? ' · Partner' : ''}</option>`).join('') || '<option value="">Add a restaurant first</option>';
+  const pl = place(draft.place), menu = menuOf(pl), q = $('mSearch').value.toLowerCase();
+  $('menuWrap').classList.toggle('hide', !menu.length);
+  const picked = new Set(draft.items.map((i) => i.ref).filter(Boolean));
+  $('menu').innerHTML = menu.filter((i) => !q || i.n.toLowerCase().includes(q)).map((i) => `<button class="mi ${picked.has(i.id) ? 'on' : ''}" data-id="${esc(i.id)}" type="button">${i.img ? `<img src="${esc(i.img)}" alt="" loading="lazy">` : '<span class="ph">no photo</span>'}<div>${esc(i.n)}<b>${$$(i.p)}</b></div></button>`).join('');
+  $('menu').querySelectorAll('.mi').forEach((b) => b.onclick = () => {
+    const it = menu.find((i) => i.id === b.dataset.id); const at = draft.items.findIndex((x) => x.ref === it.id);
+    if (at >= 0) draft.items.splice(at, 1); else draft.items.push({ref: it.id, n: it.n, p: it.p, img: it.img, emoji: ''});
+    renderComposer();
+  });
+  $('chosen').innerHTML = draft.items.map((i, k) => `<div class="ch">${i.img ? `<img src="${esc(i.img)}" alt="">` : `<span class="em">${esc(i.emoji || '🍽️')}</span>`}<span class="n">${esc(i.n)}</span><input class="in" data-k="${k}" value="${(+i.p).toFixed(2)}" inputmode="decimal"><button class="btn2 red" data-x="${k}" type="button">✕</button></div>`).join('') || '<span style="color:var(--mut);font-size:14px">Nothing yet.</span>';
+  $('chosen').querySelectorAll('input').forEach((e) => e.oninput = () => { draft.items[e.dataset.k].p = +e.value || 0; renderPreview(); });
+  $('chosen').querySelectorAll('[data-x]').forEach((e) => e.onclick = () => { draft.items.splice(+e.dataset.x, 1); renderComposer(); });
+  $('pCap').value = draft.caption; $('pOn').checked = draft.on;
+  $('pTitle').textContent = draft.id ? 'Edit post' : 'New post'; $('pSave').textContent = draft.id ? 'Save' : 'Publish'; $('pCancel').hidden = !draft.id;
+  renderPreview();
+}
+function renderPreview(){
+  const pl = place(draft.place); if (!pl) { $('preview').innerHTML = ''; return; }
+  const total = draft.items.reduce((t, i) => t + (+i.p || 0), 0);
+  $('preview').innerHTML = `<div class="post"><span class="av" style="background:${esc(pl.color || '#3f4a42')}">${esc(initials(pl.name))}</span><div class="pc">
+    <div class="ph1"><b>${esc(pl.name)}</b>${pl.partner ? '<span title="FoodDecks Partner" style="color:#22C55E">✔︎</span>' : ''}${pl.city ? `<span class="city">${esc(pl.city)}</span>` : ''}· now</div>
+    <div class="cap">${esc(draft.caption || 'Your caption')} <b style="color:var(--g)">${$$(total)}</b></div>
+    <div class="strip">${draft.items.map((i) => `<div class="tile">${i.img ? `<img src="${esc(i.img)}" alt="">` : esc(i.emoji || '🍽️')}<span>${esc(i.n)}<i>${$$(i.p)}</i></span></div>`).join('') || '<div class="tile" style="font-size:14px;color:var(--mut)">Pick items</div>'}</div>
+    ${pl.partner ? `<div class="partner"><b>FoodDecks Partner</b> · Free ${esc(pl.free || 'item')} with this combo</div>` : ''}
+    <div class="act">♡ 0 &nbsp; 💬 0 ${pl.partner ? `<span class="order p">Pick up · free ${esc((pl.free || 'item').toLowerCase())}</span>` : '<span class="order d">Order on DoorDash ↗</span>'}</div>
+  </div></div>`;
+}
+$('pPlace').onchange = () => { draft.place = $('pPlace').value; draft.items = draft.items.filter((i) => !i.ref); renderComposer(); };
+$('mSearch').oninput = renderComposer;
+$('pCap').oninput = () => { draft.caption = $('pCap').value; renderPreview(); };
+$('pOn').onchange = () => { draft.on = $('pOn').checked; };
+$('xAdd').onclick = () => { const n = $('xN').value.trim(); if (!n) return; draft.items.push({ref: '', n, p: +$('xP').value || 0, img: '', emoji: $('xE').value.trim()}); $('xN').value = $('xP').value = $('xE').value = ''; renderComposer(); };
+$('pCancel').onclick = () => { draft = { id: null, place: draft.place, items: [], caption: '', on: true }; renderComposer(); };
+$('pSave').onclick = async () => {
+  const r = await api('/api/admin/fd/posts', draft); const j = await r.json();
+  if (!r.ok) return toast(j.error || 'Could not save');
+  toast(draft.id ? 'Saved' : 'Posted to the feed'); draft = { id: null, place: draft.place, items: [], caption: '', on: true }; await load(); tab('posts');
+};
+
+/* ---- posts ---- */
+function renderPosts(){
+  const ps = [...D.posts].sort((a, b) => b.at.localeCompare(a.at));
+  $('postsT').innerHTML = '<tr><th></th><th>Post</th><th>Restaurant</th><th>Total</th><th>♡</th><th>💬</th><th></th></tr>' + ps.map((p) => { const pl = place(p.place) || {name: '?'}; const t = p.items.reduce((s, i) => s + (+i.p || 0), 0);
+    return `<tr><td><div class="thumbs">${p.items.slice(0, 3).map((i) => i.img ? `<img src="${esc(i.img)}" alt="">` : `<span>${esc(i.emoji || '🍽️')}</span>`).join('')}</div></td><td>${esc(p.caption)}<br><span style="color:var(--mut);font-size:12px">${ago(p.at)} ago · ${p.items.map((i) => esc(i.n)).join(', ')}</span></td><td>${esc(pl.name)}</td><td>${$$(t)}</td><td>${p.likes}</td><td>${p.comments}</td>
+    <td style="white-space:nowrap"><span class="badge ${p.on === false ? 'off' : ''}">${p.on === false ? 'Hidden' : 'Live'}</span> <button class="btn2" data-e="${p.id}">Edit</button> <button class="btn2 red" data-d="${p.id}">Delete</button></td></tr>`; }).join('');
+  $('postsT').querySelectorAll('[data-e]').forEach((b) => b.onclick = () => { const p = D.posts.find((x) => x.id === b.dataset.e); draft = { id: p.id, place: p.place, items: p.items.map((i) => ({...i})), caption: p.caption, on: p.on !== false }; tab('post'); renderComposer(); });
+  $('postsT').querySelectorAll('[data-d]').forEach((b) => b.onclick = async () => { if (!confirm('Delete this post, its likes and comments?')) return; await api('/api/admin/fd/posts/' + b.dataset.d, null, 'DELETE'); toast('Deleted'); load(); });
+}
+
+/* ---- restaurants ---- */
+function renderPlaces(){
+  $('placesT').innerHTML = '<tr><th>Restaurant</th><th>Type</th><th>Posts</th><th></th></tr>' + D.places.map((p) => `<tr><td><b>${esc(p.name)}</b><br><span style="color:var(--mut);font-size:12px">${esc(p.city || '')}${p.slug ? ' · Foodol menu' : ''}</span></td><td>${p.partner ? `<span class="badge">Partner · free ${esc(p.free)}</span>` : '<span class="badge off">DoorDash</span>'}${p.on === false ? ' <span class="badge off">Hidden</span>' : ''}</td><td>${D.posts.filter((x) => x.place === p.id).length}</td><td style="white-space:nowrap"><button class="btn2" data-e="${esc(p.id)}">Edit</button> <button class="btn2" data-n="${esc(p.id)}">Post</button></td></tr>`).join('');
+  $('placesT').querySelectorAll('[data-e]').forEach((b) => b.onclick = () => fillPlace(place(b.dataset.e)));
+  $('placesT').querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { draft = { id: null, place: b.dataset.n, items: [], caption: '', on: true }; tab('post'); renderComposer(); });
+  $('fSlug').innerHTML = '<option value="">None</option>' + D.menus.map((m) => `<option value="${esc(m.slug)}">${esc(m.name)} (${m.items.length} items)</option>`).join('');
+}
+function fillPlace(p){
+  p = p || {}; $('fTitle').textContent = p.id ? 'Edit ' + p.name : 'Add a restaurant';
+  $('fId').value = p.id || ''; $('fName').value = p.name || ''; $('fCity').value = p.city || ''; $('fAddr').value = p.addr || ''; $('fLat').value = p.lat ?? ''; $('fLng').value = p.lng ?? '';
+  $('fSlug').value = p.slug || ''; $('fDD').value = p.doordash || ''; $('fPartner').checked = !!p.partner; $('fFree').value = p.free || ''; $('fOn').checked = p.on !== false; $('fColor').value = p.color || '#3f4a42';
+  $('fFreeRow').classList.toggle('hide', !$('fPartner').checked);
+}
+$('fPartner').onchange = () => $('fFreeRow').classList.toggle('hide', !$('fPartner').checked);
+$('fNew').onclick = () => fillPlace(null);
+$('fSlug').onchange = () => { const m = D.menus.find((x) => x.slug === $('fSlug').value); if (m && !$('fName').value) $('fName').value = m.name; if (m && !$('fAddr').value) $('fAddr').value = m.addr; };
+$('fSave').onclick = async () => {
+  const b = { id: $('fId').value, name: $('fName').value, city: $('fCity').value, addr: $('fAddr').value, lat: $('fLat').value, lng: $('fLng').value, slug: $('fSlug').value, doordash: $('fDD').value.trim(), partner: $('fPartner').checked, free: $('fFree').value, on: $('fOn').checked, color: $('fColor').value };
+  if (b.doordash && !/^https:\/\/(www\.)?doordash\.com\//.test(b.doordash)) return toast('DoorDash link should start with https://www.doordash.com/');
+  if (b.partner && !b.free.trim()) return toast('What’s the free item?');
+  const r = await api('/api/admin/fd/places', b); const j = await r.json(); if (!r.ok) return toast(j.error || 'Could not save');
+  toast('Saved'); fillPlace(j); load();
+};
+
+/* ---- comments & passes ---- */
+function renderComments(){
+  $('commT').innerHTML = '<tr><th>When</th><th>Name</th><th>Comment</th><th>Post</th><th></th></tr>' + (D.comments.map((c) => { const p = D.posts.find((x) => x.id === c.post); return `<tr><td>${ago(c.at)}</td><td>${esc(c.name)}</td><td>${esc(c.text)}</td><td style="color:var(--mut)">${esc(p ? p.caption : '')}</td><td><button class="btn2 red" data-p="${c.post}" data-c="${c.id}">Delete</button></td></tr>`; }).join('') || '<tr><td colspan="5" style="color:var(--mut)">No comments yet.</td></tr>');
+  $('commT').querySelectorAll('[data-c]').forEach((b) => b.onclick = async () => { await api(`/api/admin/fd/comments/${b.dataset.p}/${b.dataset.c}`, null, 'DELETE'); toast('Deleted'); load(); });
+}
+function renderPasses(){
+  $('passT').innerHTML = '<tr><th>Code</th><th>Restaurant</th><th>Free item</th><th>Opened</th><th>Redeemed</th></tr>' + (D.passes.map((x) => `<tr><td><b>${x.code}</b></td><td>${esc((place(x.place) || {}).name || x.place)}</td><td>${esc(x.free)}</td><td>${ago(x.at)} ago</td><td>${x.redeemedAt ? `<span class="badge">${ago(x.redeemedAt)} ago</span>` : '<span class="badge off">Not yet</span>'}</td></tr>`).join('') || '<tr><td colspan="5" style="color:var(--mut)">No passes yet.</td></tr>');
+}
+load();
+</script>
+</body>
+</html>

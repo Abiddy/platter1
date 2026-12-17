@@ -1,0 +1,177 @@
+// FoodDecks (the iPhone app): places, admin-posted combo posts, likes, comments, pickup passes.
+// Data: DATA_DIR/fooddecks.json  { places:[], posts:[], likes:{postId:[device]}, comments:{postId:[...]}, passes:{code:{...}} }
+//
+// A place is a restaurant shown in the app. It can be linked to a Foodol restaurant (slug), which lets the
+// admin pick items (with photos) from its menu. Partners give a free item with a pickup pass; everyone else
+// gets an "Order on DoorDash" link.
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+module.exports = function makeFD(ctx) {
+  const { DATA_DIR, send, readBody, isAdmin, writeJSON, getRestaurants } = ctx;
+  const FILE = path.join(DATA_DIR, 'fooddecks.json');
+  const clean = (s, n = 80) => String(s ?? '').trim().slice(0, n);
+  const money = (v) => Math.max(0, Math.min(9999, Math.round((+v || 0) * 100) / 100));
+  const id = () => crypto.randomBytes(5).toString('hex');
+  const okDevice = (d) => /^[A-Za-z0-9-]{8,64}$/.test(String(d || ''));
+  const abs = (u) => !u ? '' : /^https?:/.test(u) ? u : 'https://www.foodol.app' + u;
+
+  let db = { places: [], posts: [], likes: {}, comments: {}, passes: {} };
+  try { if (fs.existsSync(FILE)) db = { ...db, ...JSON.parse(fs.readFileSync(FILE, 'utf8')) }; } catch (e) { console.error('fooddecks.json unreadable', e.message); }
+  const save = () => writeJSON(FILE, db);
+
+  // First run: seed Crepe Heaven as a partner with two posts from its saved combos, so the feed isn't empty.
+  if (!db.places.length) {
+    const ch = getRestaurants().find((r) => r.slug === 'crepe-heaven');
+    if (ch) {
+      const f = (ch.menu && ch.menu.free) || {};
+      db.places.push({ id: 'crepe-heaven', name: ch.name, city: 'Lawndale', addr: ch.addr || '', lat: 33.8887, lng: -118.3534,
+        slug: 'crepe-heaven', partner: true, free: f.on ? clean(f.name, 40) : 'Latte', doordash: '', color: '#16A34A', on: true });
+      const by = new Map((ch.menu.items || []).map((i) => [i.id, i]));
+      let n = 0;
+      for (const pl of (ch.menu.library || [])) {
+        const its = pl.items.map((x) => by.get(x.id)).filter(Boolean);
+        if (its.length < 2 || its.length !== pl.items.length || !its.every((i) => i.img)) continue;
+        db.posts.push({ id: id(), place: 'crepe-heaven', caption: String(pl.n || 'A good combo').replace(/^./, (c) => c.toUpperCase()),
+          items: its.map((i) => ({ ref: i.id, n: i.n, p: i.p, img: i.img })), at: new Date(Date.now() - n * 3600e3).toISOString(), on: true });
+        if (++n >= 2) break;
+      }
+      save();
+    }
+  }
+
+  const placeOut = (pl) => ({ id: pl.id, name: pl.name, city: pl.city, addr: pl.addr, lat: pl.lat, lng: pl.lng, partner: !!pl.partner,
+    free: pl.partner ? pl.free || '' : '', doordash: pl.doordash || ('https://www.doordash.com/search/store/' + encodeURIComponent(pl.name + ' ' + (pl.city || '')) + '/'),
+    color: pl.color || '#3f4a42', initials: pl.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() });
+  const postOut = (po, device) => {
+    const likes = db.likes[po.id] || [];
+    return { id: po.id, place: po.place, caption: po.caption, at: po.at,
+      items: po.items.map((i) => ({ name: i.n, price: i.p, img: abs(i.img), emoji: i.emoji || '' })),
+      total: Math.round(po.items.reduce((t, i) => t + (+i.p || 0), 0) * 100) / 100,
+      likes: likes.length, liked: device ? likes.includes(device) : false, comments: (db.comments[po.id] || []).length };
+  };
+  const findPost = (pid) => db.posts.find((x) => x.id === pid && x.on !== false);
+  const findPlace = (pid) => db.places.find((x) => x.id === pid);
+  const cors = (res) => res.setHeader('Access-Control-Allow-Origin', '*');
+  const lastComment = new Map();
+
+  return async function handle(req, res, p, url) {
+    /* ---------- public, used by the app ---------- */
+    if (p === '/api/fd/feed' && req.method === 'GET') {
+      cors(res);
+      const dev = okDevice(url.searchParams.get('device')) ? url.searchParams.get('device') : '';
+      const places = db.places.filter((x) => x.on !== false);
+      const live = new Set(places.map((x) => x.id));
+      const posts = db.posts.filter((x) => x.on !== false && live.has(x.place)).sort((a, b) => b.at.localeCompare(a.at)).map((x) => postOut(x, dev));
+      send(res, 200, { places: places.map(placeOut), posts, at: new Date().toISOString() }); return true;
+    }
+    let m = p.match(/^\/api\/fd\/posts\/([a-f0-9]+)\/(like|comments)$/);
+    if (m) {
+      cors(res);
+      const po = findPost(m[1]); if (!po) { send(res, 404, { error: 'post not found' }); return true; }
+      if (m[2] === 'like' && req.method === 'POST') {
+        const b = await readBody(req); if (!okDevice(b.device)) { send(res, 400, { error: 'device' }); return true; }
+        const set = new Set(db.likes[po.id] || []); b.on === false ? set.delete(b.device) : set.add(b.device);
+        db.likes[po.id] = [...set]; save(); send(res, 200, { likes: set.size, liked: set.has(b.device) }); return true;
+      }
+      if (m[2] === 'comments' && req.method === 'GET') {
+        send(res, 200, { comments: (db.comments[po.id] || []).map((c) => ({ id: c.id, name: c.name, text: c.text, at: c.at })) }); return true;
+      }
+      if (m[2] === 'comments' && req.method === 'POST') {
+        const b = await readBody(req), text = clean(b.text, 280), name = clean(b.name, 30) || 'Someone';
+        if (!okDevice(b.device) || !text) { send(res, 400, { error: 'Write something first.' }); return true; }
+        if (Date.now() - (lastComment.get(b.device) || 0) < 8000) { send(res, 429, { error: 'Slow down a little.' }); return true; }
+        lastComment.set(b.device, Date.now());
+        const c = { id: id(), name, text, device: b.device, at: new Date().toISOString() };
+        (db.comments[po.id] = db.comments[po.id] || []).push(c); save();
+        send(res, 200, { id: c.id, name, text, at: c.at }); return true;
+      }
+    }
+    // Pickup pass: partners only. One live pass per device per place; good for 2 hours; staff tap redeem once.
+    if (p === '/api/fd/pass' && req.method === 'POST') {
+      cors(res);
+      const b = await readBody(req), po = findPost(clean(b.post, 20)), pl = po && findPlace(po.place);
+      if (!okDevice(b.device)) { send(res, 400, { error: 'device' }); return true; }
+      if (!pl || !pl.partner) { send(res, 400, { error: 'This restaurant isn’t a FoodDecks Partner.' }); return true; }
+      const now = Date.now();
+      const day = new Date().toISOString().slice(0, 10);
+      const used = Object.values(db.passes).find((x) => x.device === b.device && x.place === pl.id && x.redeemedAt && x.redeemedAt.slice(0, 10) === day);
+      if (used) { send(res, 409, { error: 'You already got your free item here today.' }); return true; }
+      let pass = Object.values(db.passes).find((x) => x.device === b.device && x.place === pl.id && !x.redeemedAt && x.exp > now);
+      if (pass) pass.post = po.id;
+      else {
+        let code; do { code = String(crypto.randomInt(1000, 10000)); } while (db.passes[code] && db.passes[code].exp > now);
+        pass = db.passes[code] = { code, device: b.device, place: pl.id, post: po.id, free: pl.free, at: new Date().toISOString(), exp: now + 2 * 3600e3 };
+      }
+      for (const [k, v] of Object.entries(db.passes)) if (v.exp < now - 30 * 864e5) delete db.passes[k];
+      save(); send(res, 200, passOut(pass)); return true;
+    }
+    m = p.match(/^\/api\/fd\/pass\/(\d{4})(\/redeem)?$/);
+    if (m) {
+      cors(res);
+      const pass = db.passes[m[1]];
+      const dev = m[2] ? (await readBody(req)).device : url.searchParams.get('device');
+      if (!pass || pass.device !== dev) { send(res, 404, { error: 'Pass not found.' }); return true; }
+      if (m[2] && req.method === 'POST') {
+        if (pass.redeemedAt) { send(res, 409, { error: 'Already redeemed.', ...passOut(pass) }); return true; }
+        if (pass.exp < Date.now()) { send(res, 410, { error: 'This pass expired. Make a new one.' }); return true; }
+        pass.redeemedAt = new Date().toISOString(); save();
+      }
+      send(res, 200, passOut(pass)); return true;
+    }
+
+    /* ---------- admin ---------- */
+    if (p === '/admin/fooddecks') { send(res, 200, fs.readFileSync(path.join(__dirname, 'public', 'fooddecks.html'), 'utf8'), 'text/html; charset=utf-8'); return true; }
+    if (!p.startsWith('/api/admin/fd')) return false;
+    if (!isAdmin(req)) { send(res, 401, { error: 'login needed' }); return true; }
+    if (p === '/api/admin/fd' && req.method === 'GET') {
+      const menus = getRestaurants().map((r) => ({ slug: r.slug, name: r.name, addr: r.addr || '',
+        items: ((r.menu && r.menu.items) || []).filter((i) => i.p > 0).map((i) => ({ id: i.id, n: i.n, p: i.p, img: i.img || '' })) }));
+      const comments = [];
+      for (const [pid, list] of Object.entries(db.comments)) for (const c of list) comments.push({ post: pid, ...c, device: undefined });
+      comments.sort((a, b) => b.at.localeCompare(a.at));
+      const passes = Object.values(db.passes).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 100).map((x) => ({ code: x.code, place: x.place, free: x.free, at: x.at, redeemedAt: x.redeemedAt || null }));
+      send(res, 200, { places: db.places, posts: db.posts.map((x) => ({ ...x, likes: (db.likes[x.id] || []).length, comments: (db.comments[x.id] || []).length })), menus, comments: comments.slice(0, 200), passes });
+      return true;
+    }
+    if (p === '/api/admin/fd/places' && req.method === 'POST') {
+      const b = await readBody(req);
+      const name = clean(b.name, 60); if (!name) { send(res, 400, { error: 'Give it a name.' }); return true; }
+      let pl = b.id && findPlace(clean(b.id, 40));
+      if (!pl) { pl = { id: (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'place') + (findPlace(name.toLowerCase().replace(/[^a-z0-9]+/g, '-')) ? '-' + id().slice(0, 4) : ''), on: true }; db.places.push(pl); }
+      Object.assign(pl, { name, city: clean(b.city, 40), addr: clean(b.addr, 120), slug: clean(b.slug, 40), partner: !!b.partner, free: clean(b.free, 40),
+        doordash: /^https:\/\/(www\.)?doordash\.com\//.test(b.doordash || '') ? clean(b.doordash, 300) : '',
+        lat: b.lat === '' || b.lat == null ? null : +b.lat, lng: b.lng === '' || b.lng == null ? null : +b.lng, color: /^#[0-9a-fA-F]{6}$/.test(b.color || '') ? b.color : (pl.color || '#3f4a42'), on: b.on !== false });
+      save(); send(res, 200, pl); return true;
+    }
+    m = p.match(/^\/api\/admin\/fd\/places\/([a-z0-9-]+)$/);
+    if (m && req.method === 'DELETE') {
+      db.places = db.places.filter((x) => x.id !== m[1]); db.posts = db.posts.filter((x) => x.place !== m[1]); save(); send(res, 200, { ok: true }); return true;
+    }
+    if (p === '/api/admin/fd/posts' && req.method === 'POST') {
+      const b = await readBody(req), pl = findPlace(clean(b.place, 40));
+      if (!pl) { send(res, 400, { error: 'Pick a restaurant.' }); return true; }
+      const items = (Array.isArray(b.items) ? b.items : []).slice(0, 8).map((i) => ({ ref: clean(i.ref, 40), n: clean(i.n, 60), p: money(i.p), img: clean(i.img, 300), emoji: clean(i.emoji, 8) })).filter((i) => i.n);
+      if (items.length < 1) { send(res, 400, { error: 'Add at least one item.' }); return true; }
+      let po = b.id && db.posts.find((x) => x.id === b.id);
+      if (!po) { po = { id: id(), at: new Date().toISOString() }; db.posts.push(po); }
+      Object.assign(po, { place: pl.id, caption: clean(b.caption, 200), items, on: b.on !== false });
+      save(); send(res, 200, po); return true;
+    }
+    m = p.match(/^\/api\/admin\/fd\/posts\/([a-f0-9]+)$/);
+    if (m && req.method === 'DELETE') {
+      db.posts = db.posts.filter((x) => x.id !== m[1]); delete db.likes[m[1]]; delete db.comments[m[1]]; save(); send(res, 200, { ok: true }); return true;
+    }
+    m = p.match(/^\/api\/admin\/fd\/comments\/([a-f0-9]+)\/([a-f0-9]+)$/);
+    if (m && req.method === 'DELETE') {
+      db.comments[m[1]] = (db.comments[m[1]] || []).filter((c) => c.id !== m[2]); save(); send(res, 200, { ok: true }); return true;
+    }
+    send(res, 404, { error: 'not found' }); return true;
+  };
+
+  function passOut(x) {
+    const pl = findPlace(x.place), po = db.posts.find((y) => y.id === x.post);
+    return { code: x.code, place: pl ? placeOut(pl) : null, post: po ? postOut(po) : null, free: x.free, at: x.at, expiresAt: new Date(x.exp).toISOString(), redeemedAt: x.redeemedAt || null };
+  }
+};
