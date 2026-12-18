@@ -27,7 +27,7 @@ module.exports = function makeFD(ctx) {
     if (ch) {
       const f = (ch.menu && ch.menu.free) || {};
       db.places.push({ id: 'crepe-heaven', name: ch.name, city: 'Lawndale', addr: ch.addr || '', lat: 33.8887, lng: -118.3534,
-        slug: 'crepe-heaven', partner: true, free: f.on ? clean(f.name, 40) : 'Latte', doordash: '', color: '#16A34A', on: true });
+        slug: 'crepe-heaven', partner: true, free: f.on ? clean(f.name, 40) : 'Latte', min: 20, doordash: '', color: '#16A34A', on: true });
       const by = new Map((ch.menu.items || []).map((i) => [i.id, i]));
       let n = 0;
       for (const pl of (ch.menu.library || [])) {
@@ -41,7 +41,10 @@ module.exports = function makeFD(ctx) {
     }
   }
 
-  const placeOut = (pl) => ({ id: pl.id, name: pl.name, city: pl.city, addr: pl.addr, lat: pl.lat, lng: pl.lng, partner: !!pl.partner,
+  // Partner perk: one free item on your FIRST visit to each partner, with an order of `min` or more.
+  const perkUsed = (device, placeId) => !!device && Object.values(db.passes).some((x) => x.device === device && x.place === placeId && x.redeemedAt);
+  const placeOut = (pl, device) => ({ id: pl.id, name: pl.name, city: pl.city, addr: pl.addr, lat: pl.lat, lng: pl.lng, partner: !!pl.partner,
+    slug: pl.slug || '', min: pl.partner ? (pl.min ?? 20) : 0, perkUsed: pl.partner ? perkUsed(device, pl.id) : false,
     free: pl.partner ? pl.free || '' : '', doordash: pl.doordash || ('https://www.doordash.com/search/store/' + encodeURIComponent(pl.name + ' ' + (pl.city || '')) + '/'),
     color: pl.color || '#3f4a42', initials: pl.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() });
   const postOut = (po, device) => {
@@ -64,7 +67,7 @@ module.exports = function makeFD(ctx) {
       const places = db.places.filter((x) => x.on !== false);
       const live = new Set(places.map((x) => x.id));
       const posts = db.posts.filter((x) => x.on !== false && live.has(x.place)).sort((a, b) => b.at.localeCompare(a.at)).map((x) => postOut(x, dev));
-      send(res, 200, { places: places.map(placeOut), posts, at: new Date().toISOString() }); return true;
+      send(res, 200, { places: places.map((x) => placeOut(x, dev)), posts, at: new Date().toISOString() }); return true;
     }
     let m = p.match(/^\/api\/fd\/posts\/([a-f0-9]+)\/(like|comments)$/);
     if (m) {
@@ -95,14 +98,12 @@ module.exports = function makeFD(ctx) {
       if (!okDevice(b.device)) { send(res, 400, { error: 'device' }); return true; }
       if (!pl || !pl.partner) { send(res, 400, { error: 'This restaurant isn’t a FoodDecks Partner.' }); return true; }
       const now = Date.now();
-      const day = new Date().toISOString().slice(0, 10);
-      const used = Object.values(db.passes).find((x) => x.device === b.device && x.place === pl.id && x.redeemedAt && x.redeemedAt.slice(0, 10) === day);
-      if (used) { send(res, 409, { error: 'You already got your free item here today.' }); return true; }
+      if (perkUsed(b.device, pl.id)) { send(res, 409, { error: 'You already used your first-visit perk at ' + pl.name + '.' }); return true; }
       let pass = Object.values(db.passes).find((x) => x.device === b.device && x.place === pl.id && !x.redeemedAt && x.exp > now);
       if (pass) pass.post = po.id;
       else {
         let code; do { code = String(crypto.randomInt(1000, 10000)); } while (db.passes[code] && db.passes[code].exp > now);
-        pass = db.passes[code] = { code, device: b.device, place: pl.id, post: po.id, free: pl.free, at: new Date().toISOString(), exp: now + 2 * 3600e3 };
+        pass = db.passes[code] = { code, device: b.device, place: pl.id, post: po.id, free: pl.free, min: pl.min ?? 20, at: new Date().toISOString(), exp: now + 2 * 3600e3 };
       }
       for (const [k, v] of Object.entries(db.passes)) if (v.exp < now - 30 * 864e5) delete db.passes[k];
       save(); send(res, 200, passOut(pass)); return true;
@@ -140,7 +141,7 @@ module.exports = function makeFD(ctx) {
       const name = clean(b.name, 60); if (!name) { send(res, 400, { error: 'Give it a name.' }); return true; }
       let pl = b.id && findPlace(clean(b.id, 40));
       if (!pl) { pl = { id: (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'place') + (findPlace(name.toLowerCase().replace(/[^a-z0-9]+/g, '-')) ? '-' + id().slice(0, 4) : ''), on: true }; db.places.push(pl); }
-      Object.assign(pl, { name, city: clean(b.city, 40), addr: clean(b.addr, 120), slug: clean(b.slug, 40), partner: !!b.partner, free: clean(b.free, 40),
+      Object.assign(pl, { name, city: clean(b.city, 40), addr: clean(b.addr, 120), slug: clean(b.slug, 40), partner: !!b.partner, free: clean(b.free, 40), min: Math.max(0, Math.min(200, Math.round(+b.min || 0))) || 20,
         doordash: /^https:\/\/(www\.)?doordash\.com\//.test(b.doordash || '') ? clean(b.doordash, 300) : '',
         lat: b.lat === '' || b.lat == null ? null : +b.lat, lng: b.lng === '' || b.lng == null ? null : +b.lng, color: /^#[0-9a-fA-F]{6}$/.test(b.color || '') ? b.color : (pl.color || '#3f4a42'), on: b.on !== false });
       save(); send(res, 200, pl); return true;
@@ -172,6 +173,6 @@ module.exports = function makeFD(ctx) {
 
   function passOut(x) {
     const pl = findPlace(x.place), po = db.posts.find((y) => y.id === x.post);
-    return { code: x.code, place: pl ? placeOut(pl) : null, post: po ? postOut(po) : null, free: x.free, at: x.at, expiresAt: new Date(x.exp).toISOString(), redeemedAt: x.redeemedAt || null };
+    return { code: x.code, min: x.min ?? 20, place: pl ? placeOut(pl, x.device) : null, post: po ? postOut(po) : null, free: x.free, at: x.at, expiresAt: new Date(x.exp).toISOString(), redeemedAt: x.redeemedAt || null };
   }
 };

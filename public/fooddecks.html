@@ -127,7 +127,7 @@ th{color:var(--mut);font-weight:700;font-size:12px;text-transform:uppercase;lett
           <label class="lbl">Foodol menu (lets you pick items with photos)</label><select class="in" id="fSlug"></select>
           <label class="lbl">DoorDash link</label><input class="in" id="fDD" placeholder="https://www.doordash.com/store/...">
           <label class="lbl" style="margin-top:16px"><span class="sw"><input type="checkbox" id="fPartner"> FoodDecks Partner</span></label>
-          <div id="fFreeRow"><label class="lbl">Free item with a pickup pass</label><input class="in" id="fFree" placeholder="Latte"></div>
+          <div id="fFreeRow"><div class="row"><div><label class="lbl">Free item (first visit only)</label><input class="in" id="fFree" placeholder="Latte"></div><div style="max-width:130px"><label class="lbl">Minimum order $</label><input class="in" id="fMin" inputmode="numeric" placeholder="20"></div></div></div>
           <div class="row" style="margin-top:16px"><span class="sw"><input type="checkbox" id="fOn" checked> Show in the app</span><button class="btn2" id="fNew" type="button" style="flex:none">New</button><button class="btn" id="fSave" type="button" style="flex:none">Save</button></div>
         </div>
       </div>
@@ -189,7 +189,7 @@ function renderPreview(){
     <div class="ph1"><b>${esc(pl.name)}</b>${pl.partner ? '<span title="FoodDecks Partner" style="color:#22C55E">✔︎</span>' : ''}${pl.city ? `<span class="city">${esc(pl.city)}</span>` : ''}· now</div>
     <div class="cap">${esc(draft.caption || 'Your caption')} <b style="color:var(--g)">${$$(total)}</b></div>
     <div class="strip">${draft.items.map((i) => `<div class="tile">${i.img ? `<img src="${esc(i.img)}" alt="">` : esc(i.emoji || '🍽️')}<span>${esc(i.n)}<i>${$$(i.p)}</i></span></div>`).join('') || '<div class="tile" style="font-size:14px;color:var(--mut)">Pick items</div>'}</div>
-    ${pl.partner ? `<div class="partner"><b>FoodDecks Partner</b> · Free ${esc(pl.free || 'item')} with this combo</div>` : ''}
+    ${pl.partner ? `<div class="partner"><b>FoodDecks Partner</b> · Free ${esc(pl.free || 'item')} on your first visit · $${pl.min ?? 20}+</div>` : ''}
     <div class="act">♡ 0 &nbsp; 💬 0 ${pl.partner ? `<span class="order p">Pick up · free ${esc((pl.free || 'item').toLowerCase())}</span>` : '<span class="order d">Order on DoorDash ↗</span>'}</div>
   </div></div>`;
 }
@@ -217,7 +217,7 @@ function renderPosts(){
 
 /* ---- restaurants ---- */
 function renderPlaces(){
-  $('placesT').innerHTML = '<tr><th>Restaurant</th><th>Type</th><th>Posts</th><th></th></tr>' + D.places.map((p) => `<tr><td><b>${esc(p.name)}</b><br><span style="color:var(--mut);font-size:12px">${esc(p.city || '')}${p.slug ? ' · Foodol menu' : ''}</span></td><td>${p.partner ? `<span class="badge">Partner · free ${esc(p.free)}</span>` : '<span class="badge off">DoorDash</span>'}${p.on === false ? ' <span class="badge off">Hidden</span>' : ''}</td><td>${D.posts.filter((x) => x.place === p.id).length}</td><td style="white-space:nowrap"><button class="btn2" data-e="${esc(p.id)}">Edit</button> <button class="btn2" data-n="${esc(p.id)}">Post</button></td></tr>`).join('');
+  $('placesT').innerHTML = '<tr><th>Restaurant</th><th>Type</th><th>Posts</th><th></th></tr>' + D.places.map((p) => `<tr><td><b>${esc(p.name)}</b><br><span style="color:var(--mut);font-size:12px">${esc(p.city || '')}${p.slug ? ' · Foodol menu' : ''}</span></td><td>${p.partner ? `<span class="badge">Partner · free ${esc(p.free)} · $${p.min ?? 20}+</span>` : '<span class="badge off">DoorDash</span>'}${p.on === false ? ' <span class="badge off">Hidden</span>' : ''}</td><td>${D.posts.filter((x) => x.place === p.id).length}</td><td style="white-space:nowrap"><button class="btn2" data-e="${esc(p.id)}">Edit</button> <button class="btn2" data-n="${esc(p.id)}">Post</button></td></tr>`).join('');
   $('placesT').querySelectorAll('[data-e]').forEach((b) => b.onclick = () => fillPlace(place(b.dataset.e)));
   $('placesT').querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { draft = { id: null, place: b.dataset.n, items: [], caption: '', on: true }; tab('post'); renderComposer(); });
   $('fSlug').innerHTML = '<option value="">None</option>' + D.menus.map((m) => `<option value="${esc(m.slug)}">${esc(m.name)} (${m.items.length} items)</option>`).join('');
@@ -225,14 +225,14 @@ function renderPlaces(){
 function fillPlace(p){
   p = p || {}; $('fTitle').textContent = p.id ? 'Edit ' + p.name : 'Add a restaurant';
   $('fId').value = p.id || ''; $('fName').value = p.name || ''; $('fCity').value = p.city || ''; $('fAddr').value = p.addr || ''; $('fLat').value = p.lat ?? ''; $('fLng').value = p.lng ?? '';
-  $('fSlug').value = p.slug || ''; $('fDD').value = p.doordash || ''; $('fPartner').checked = !!p.partner; $('fFree').value = p.free || ''; $('fOn').checked = p.on !== false; $('fColor').value = p.color || '#3f4a42';
+  $('fSlug').value = p.slug || ''; $('fDD').value = p.doordash || ''; $('fPartner').checked = !!p.partner; $('fFree').value = p.free || ''; $('fMin').value = p.min ?? 20; $('fOn').checked = p.on !== false; $('fColor').value = p.color || '#3f4a42';
   $('fFreeRow').classList.toggle('hide', !$('fPartner').checked);
 }
 $('fPartner').onchange = () => $('fFreeRow').classList.toggle('hide', !$('fPartner').checked);
 $('fNew').onclick = () => fillPlace(null);
 $('fSlug').onchange = () => { const m = D.menus.find((x) => x.slug === $('fSlug').value); if (m && !$('fName').value) $('fName').value = m.name; if (m && !$('fAddr').value) $('fAddr').value = m.addr; };
 $('fSave').onclick = async () => {
-  const b = { id: $('fId').value, name: $('fName').value, city: $('fCity').value, addr: $('fAddr').value, lat: $('fLat').value, lng: $('fLng').value, slug: $('fSlug').value, doordash: $('fDD').value.trim(), partner: $('fPartner').checked, free: $('fFree').value, on: $('fOn').checked, color: $('fColor').value };
+  const b = { id: $('fId').value, name: $('fName').value, city: $('fCity').value, addr: $('fAddr').value, lat: $('fLat').value, lng: $('fLng').value, slug: $('fSlug').value, doordash: $('fDD').value.trim(), partner: $('fPartner').checked, free: $('fFree').value, min: $('fMin').value, on: $('fOn').checked, color: $('fColor').value };
   if (b.doordash && !/^https:\/\/(www\.)?doordash\.com\//.test(b.doordash)) return toast('DoorDash link should start with https://www.doordash.com/');
   if (b.partner && !b.free.trim()) return toast('What’s the free item?');
   const r = await api('/api/admin/fd/places', b); const j = await r.json(); if (!r.ok) return toast(j.error || 'Could not save');
