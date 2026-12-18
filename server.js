@@ -181,6 +181,17 @@ if (fs.existsSync(REST_FILE)) {
   writeJSON(REST_FILE, restaurants);
 }
 const saveRestaurants = () => writeJSON(REST_FILE, restaurants);
+// One-time: add hand-picked combos (library-extras.json) to a restaurant's library if they aren't there yet.
+try {
+  const extras = JSON.parse(fs.readFileSync(path.join(__dirname, 'library-extras.json'), 'utf8'));
+  let changed = false;
+  for (const [slug, list] of Object.entries(extras)) {
+    const r = restaurants.find((x) => x.slug === slug); if (!r || !r.menu || !Array.isArray(r.menu.library)) continue;
+    const have = new Set(r.menu.library.map((pl) => pl.id)), ids = new Set((r.menu.items || []).map((i) => i.id));
+    for (const pl of list) if (!have.has(pl.id) && pl.items.every((x) => ids.has(x.id))) { r.menu.library.push(pl); changed = true; }
+  }
+  if (changed) writeJSON(REST_FILE, restaurants);
+} catch (e) { if (e.code !== 'ENOENT') console.error('library-extras', e.message); }
 const findR = (slug) => { const s2 = go(slug); return restaurants.find((r) => r.slug === s2); };
 
 /* ---------- orders ---------- */

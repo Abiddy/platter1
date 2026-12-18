@@ -1252,26 +1252,6 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
   const emo = (k) => { const c = CRAVE.find((x) => x[0] === k); return c && c[4] || '🍽️'; };
   const moods = CRAVE.filter(([k]) => k !== 'surprise' && plates.filter((p) => p.cr.includes(k)).length >= 2).map(([k, l]) => [k, l]);
   let mood = 'all', view = 'all', cur = null, seen = new Set();
-  // Top up to ~48 combos: a popular dish + a drink or side, over the free-item minimum, not already in the library
-  { const have = new Set(plates.map((p) => p.lines.map((l) => l.i.id).sort().join('|')));
-    const notFree = (i) => !freeIds.has(i.id) && !(freeName && i.n.trim().toLowerCase() === freeName);
-    const mains = ITEMS.filter((i) => i.k === 'main' && i.img && notFree(i)).sort((a, b) => (+b.pop || 0) - (+a.pop || 0) || b.p - a.p);
-    const adds = ITEMS.filter((i) => (i.k === 'drink' || i.k === 'side') && notFree(i)).sort((a, b) => (+b.pop || 0) - (+a.pop || 0));
-    let round = 0;
-    while (plates.length < 48 && round < 6) {
-      for (const m of mains) {
-        if (plates.length >= 48) break;
-        const pool = adds.filter((a) => !m.c || !a.c || true);
-        const a = pool[(mains.indexOf(m) + round * 3) % (pool.length || 1)]; if (!a) break;
-        const lines = [{i: m, q: 1}, {i: a, q: 1}];
-        let total = m.p + a.p;
-        if (FREE.on && total < floor) { const b = pool.find((x) => x !== a && x.k !== a.k && total + x.p >= floor) || pool.find((x) => x !== a && total + x.p >= floor); if (!b) continue; lines.push({i: b, q: 1}); total += b.p; }
-        const key = lines.map((l) => l.i.id).sort().join('|'); if (have.has(key)) continue; have.add(key);
-        plates.push({id: 'x' + plates.length, gen: true, name: m.n + ' + ' + lines.slice(1).map((l) => l.i.n.toLowerCase()).join(' + '), lines, total, cr: m.c || [], img: m.img, score: 0});
-      }
-      round++;
-    }
-  }
   const G = $('dkGrid');
   const LK = 'foodolLikes:' + REST.slug; let likes = [];
   try { likes = JSON.parse(localStorage.getItem(LK) || '[]').filter((id) => plates.some((p) => p.id === id)); } catch {}
