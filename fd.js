@@ -136,6 +136,39 @@ module.exports = function makeFD(ctx) {
       send(res, 200, { places: db.places, posts: db.posts.map((x) => ({ ...x, likes: (db.likes[x.id] || []).length, comments: (db.comments[x.id] || []).length })), menus, comments: comments.slice(0, 200), passes });
       return true;
     }
+    // Find restaurants near an area with OpenStreetMap (Overpass API): free, no key, data under ODbL.
+    if (p === '/api/admin/fd/discover' && req.method === 'GET') {
+      const lat = +url.searchParams.get('lat'), lng = +url.searchParams.get('lng');
+      const radius = Math.max(300, Math.min(8000, +url.searchParams.get('r') || 3200));
+      const q = clean(url.searchParams.get('q'), 40).toLowerCase();
+      if (!isFinite(lat) || !isFinite(lng)) { send(res, 400, { error: 'Pick an area.' }); return true; }
+      const ql = `[out:json][timeout:25];nwr["amenity"~"^(restaurant|cafe|fast_food|ice_cream)$"]["name"](around:${radius},${lat},${lng});out center tags 400;`;
+      let data;
+      try {
+        const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'Foodol/1.0 (foodol.app)' }, body: 'data=' + encodeURIComponent(ql) });
+        if (!r.ok) throw new Error('overpass ' + r.status);
+        data = await r.json();
+      } catch (e) { console.error('discover', e.message); send(res, 502, { error: 'Map search is busy. Try again in a minute.' }); return true; }
+      const have = new Set(db.places.map((x) => x.osm).filter(Boolean));
+      const haveNames = new Set(db.places.map((x) => x.name.toLowerCase()));
+      const rad = (d) => d * Math.PI / 180;
+      const miles = (a, b) => { const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng); const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2; return 3958.8 * 2 * Math.asin(Math.sqrt(h)); };
+      const out = [];
+      for (const el of (data.elements || [])) {
+        const t = el.tags || {}, la = el.lat ?? (el.center && el.center.lat), lo = el.lon ?? (el.center && el.center.lon);
+        if (!t.name || la == null) continue;
+        const cuisine = String(t.cuisine || '').replace(/_/g, ' ').replace(/;/g, ', ');
+        if (q && !(t.name.toLowerCase().includes(q) || cuisine.toLowerCase().includes(q) || String(t.amenity).includes(q))) continue;
+        const osm = el.type[0] + el.id;
+        const addr = [[t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t['addr:city']].filter(Boolean).join(', ');
+        out.push({ osm, name: t.name, kind: t.amenity, cuisine, addr, city: t['addr:city'] || '', lat: la, lng: lo,
+          website: t.website || t['contact:website'] || '', phone: t.phone || t['contact:phone'] || '',
+          chain: !!(t.brand || t['brand:wikidata']), mi: Math.round(miles({ lat, lng }, { lat: la, lng: lo }) * 10) / 10,
+          added: have.has(osm) || haveNames.has(t.name.toLowerCase()) });
+      }
+      out.sort((a, b) => a.chain - b.chain || a.mi - b.mi);
+      send(res, 200, { results: out.slice(0, 300), count: out.length }); return true;
+    }
     if (p === '/api/admin/fd/places' && req.method === 'POST') {
       const b = await readBody(req);
       const name = clean(b.name, 60); if (!name) { send(res, 400, { error: 'Give it a name.' }); return true; }
@@ -143,7 +176,8 @@ module.exports = function makeFD(ctx) {
       if (!pl) { pl = { id: (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'place') + (findPlace(name.toLowerCase().replace(/[^a-z0-9]+/g, '-')) ? '-' + id().slice(0, 4) : ''), on: true }; db.places.push(pl); }
       Object.assign(pl, { name, city: clean(b.city, 40), addr: clean(b.addr, 120), slug: clean(b.slug, 40), partner: !!b.partner, free: clean(b.free, 40), min: Math.max(0, Math.min(200, Math.round(+b.min || 0))) || 20,
         doordash: /^https:\/\/(www\.)?doordash\.com\//.test(b.doordash || '') ? clean(b.doordash, 300) : '',
-        lat: b.lat === '' || b.lat == null ? null : +b.lat, lng: b.lng === '' || b.lng == null ? null : +b.lng, color: /^#[0-9a-fA-F]{6}$/.test(b.color || '') ? b.color : (pl.color || '#3f4a42'), on: b.on !== false });
+        lat: b.lat === '' || b.lat == null ? null : +b.lat, lng: b.lng === '' || b.lng == null ? null : +b.lng, color: /^#[0-9a-fA-F]{6}$/.test(b.color || '') ? b.color : (pl.color || '#3f4a42'), on: b.on !== false,
+        osm: clean(b.osm, 30) || pl.osm || '', website: /^https?:\/\//.test(b.website || '') ? clean(b.website, 300) : (pl.website || ''), cuisine: clean(b.cuisine, 60) || pl.cuisine || '', phone: clean(b.phone, 30) || pl.phone || '' });
       save(); send(res, 200, pl); return true;
     }
     m = p.match(/^\/api\/admin\/fd\/places\/([a-z0-9-]+)$/);

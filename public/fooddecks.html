@@ -115,6 +115,25 @@ th{color:var(--mut);font-weight:700;font-size:12px;text-transform:uppercase;lett
     <section id="t-posts" class="hide"><h2>Posts</h2><p class="sub">Newest first. Edit, hide or delete.</p><div class="card"><table id="postsT"></table></div></section>
     <section id="t-places" class="hide">
       <h2>Restaurants</h2><p class="sub">Partners give a free item with a pickup pass. Everyone else gets an “Order on DoorDash” button.</p>
+      <div class="card" style="margin-bottom:24px">
+        <h3 style="font-size:18px">Find restaurants nearby</h3>
+        <p class="sub" style="margin:4px 0 12px">From OpenStreetMap. Tick the ones you want and add them in one go. Chains are listed last.</p>
+        <div class="row" style="flex-wrap:wrap">
+          <select class="in" id="dArea" style="max-width:170px">
+            <option value="33.8872,-118.3526,Lawndale">Lawndale</option>
+            <option value="33.8358,-118.3406,Torrance">Torrance</option>
+            <option value="33.8883,-118.3090,Gardena">Gardena</option>
+            <option value="33.8622,-118.3995,Redondo Beach">Redondo Beach</option>
+            <option value="33.9164,-118.3526,Hawthorne">Hawthorne</option>
+          </select>
+          <select class="in" id="dRad" style="max-width:120px"><option value="1609">1 mile</option><option value="3219" selected>2 miles</option><option value="4828">3 miles</option></select>
+          <input class="in" id="dQ" placeholder="Name or cuisine, e.g. thai, tacos, cafe">
+          <button class="btn" id="dGo" type="button" style="flex:none">Search</button>
+        </div>
+        <div class="row" style="margin-top:10px"><span class="sw"><input type="checkbox" id="dNoChain" checked> Hide chains</span><span id="dCount" style="color:var(--mut);font-size:14px"></span><button class="btn" id="dAdd" type="button" style="flex:none" disabled>Add selected</button></div>
+        <div style="max-height:460px;overflow:auto;margin-top:10px"><table id="dT"></table></div>
+        <p style="color:var(--mut);font-size:12px;margin-top:8px">Restaurant data © OpenStreetMap contributors.</p>
+      </div>
       <div class="grid2">
         <div class="card"><table id="placesT"></table></div>
         <div class="card">
@@ -247,6 +266,39 @@ function renderComments(){
 function renderPasses(){
   $('passT').innerHTML = '<tr><th>Code</th><th>Restaurant</th><th>Free item</th><th>Opened</th><th>Redeemed</th></tr>' + (D.passes.map((x) => `<tr><td><b>${x.code}</b></td><td>${esc((place(x.place) || {}).name || x.place)}</td><td>${esc(x.free)}</td><td>${ago(x.at)} ago</td><td>${x.redeemedAt ? `<span class="badge">${ago(x.redeemedAt)} ago</span>` : '<span class="badge off">Not yet</span>'}</td></tr>`).join('') || '<tr><td colspan="5" style="color:var(--mut)">No passes yet.</td></tr>');
 }
+
+/* ---- find restaurants (OpenStreetMap) ---- */
+let found = [];
+const pick = new Set();
+async function discover(){
+  const [lat, lng, city] = $('dArea').value.split(',');
+  $('dGo').disabled = true; $('dCount').textContent = 'Searching…'; $('dT').innerHTML = '';
+  try {
+    const r = await fetch(`/api/admin/fd/discover?lat=${lat}&lng=${lng}&r=${$('dRad').value}&q=${encodeURIComponent($('dQ').value.trim())}`);
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Search failed');
+    found = j.results.map((x) => ({...x, city: x.city || city})); pick.clear(); renderFound();
+  } catch (e) { $('dCount').textContent = e.message; }
+  $('dGo').disabled = false;
+}
+function renderFound(){
+  const list = found.filter((x) => !$('dNoChain').checked || !x.chain);
+  $('dCount').textContent = `${list.length} found · ${pick.size} selected`;
+  $('dAdd').disabled = !pick.size; $('dAdd').textContent = pick.size ? `Add ${pick.size} selected` : 'Add selected';
+  $('dT').innerHTML = '<tr><th></th><th>Restaurant</th><th>Food</th><th>Distance</th><th>Website</th></tr>' + list.map((x) => `<tr><td>${x.added ? '<span class="badge">Added</span>' : `<input type="checkbox" data-o="${esc(x.osm)}" ${pick.has(x.osm) ? 'checked' : ''} style="width:18px;height:18px;accent-color:#22C55E">`}</td><td><b>${esc(x.name)}</b><br><span style="color:var(--mut);font-size:12px">${esc(x.addr || x.city)}</span></td><td style="font-size:13px">${esc(x.cuisine || x.kind.replace('_', ' '))}</td><td>${x.mi} mi</td><td>${x.website ? `<a href="${esc(x.website)}" target="_blank" rel="noopener">site</a>` : '<span style="color:var(--mut)">none</span>'}</td></tr>`).join('');
+  $('dT').querySelectorAll('[data-o]').forEach((c) => c.onchange = () => { c.checked ? pick.add(c.dataset.o) : pick.delete(c.dataset.o); renderFound(); });
+}
+$('dGo').onclick = discover; $('dQ').onkeydown = (e) => { if (e.key === 'Enter') discover(); };
+$('dNoChain').onchange = renderFound;
+$('dAdd').onclick = async () => {
+  const sel = found.filter((x) => pick.has(x.osm)); $('dAdd').disabled = true; let n = 0;
+  const colors = ['#16A34A', '#0f766e', '#7c3aed', '#c2410c', '#2563eb', '#be185d', '#4d7c0f', '#a16207'];
+  for (const x of sel) {
+    $('dAdd').textContent = `Adding ${++n} of ${sel.length}…`;
+    const r = await api('/api/admin/fd/places', {name: x.name, city: x.city, addr: x.addr, lat: x.lat, lng: x.lng, osm: x.osm, website: x.website, phone: x.phone, cuisine: x.cuisine, partner: false, on: true, color: colors[n % colors.length]});
+    if (r.ok) x.added = true;
+  }
+  pick.clear(); toast(`Added ${n} restaurant${n === 1 ? '' : 's'}`); await load(); renderFound();
+};
 load();
 </script>
 </body>
