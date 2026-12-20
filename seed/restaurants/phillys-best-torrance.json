@@ -1,0 +1,250 @@
+{
+ "slug": "phillys-best-torrance",
+ "name": "Philly's Best Cheesesteaks",
+ "addr": "24223 Crenshaw Blvd, Ste J",
+ "city": "Torrance, CA",
+ "website": "https://order.toasttab.com/online/phillys-best-torrance",
+ "doordash": "",
+ "cuisine": "Cheesesteaks · Hoagies",
+ "priceNote": "Prices from Philly's Best's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "cheesesteak",
+   "label": "Cheesesteaks",
+   "emoji": "🥩"
+  },
+  {
+   "id": "hoagie",
+   "label": "Hoagies",
+   "emoji": "🥖"
+  },
+  {
+   "id": "burger",
+   "label": "Burgers",
+   "emoji": "🍔"
+  }
+ ],
+ "items": [
+  {
+   "n": "Philly Classic Cheesesteak",
+   "p": 12.99,
+   "k": "main",
+   "c": [
+    "cheesesteak"
+   ],
+   "pop": 5,
+   "s": "Cheesesteaks"
+  },
+  {
+   "n": "Philly's Best Cheesesteak",
+   "p": 14.99,
+   "k": "main",
+   "c": [
+    "cheesesteak"
+   ],
+   "pop": 5,
+   "s": "Cheesesteaks"
+  },
+  {
+   "n": "Mushroom Cheesesteak",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "cheesesteak"
+   ],
+   "pop": 3,
+   "s": "Cheesesteaks"
+  },
+  {
+   "n": "Pizza Steak",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "cheesesteak"
+   ],
+   "pop": 3,
+   "s": "Cheesesteaks"
+  },
+  {
+   "n": "Buffalo Chicken Cheesesteak",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "cheesesteak"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ],
+   "s": "Specialties"
+  },
+  {
+   "n": "Philly Philly",
+   "p": 19.99,
+   "k": "main",
+   "c": [
+    "cheesesteak"
+   ],
+   "pop": 3,
+   "s": "Cheesesteaks"
+  },
+  {
+   "n": "Sharp Italian Hoagie",
+   "p": 14.99,
+   "k": "main",
+   "c": [
+    "hoagie"
+   ],
+   "pop": 4,
+   "s": "Hoagies"
+  },
+  {
+   "n": "Classic Italian Hoagie",
+   "p": 13.49,
+   "k": "main",
+   "c": [
+    "hoagie"
+   ],
+   "pop": 3,
+   "s": "Hoagies"
+  },
+  {
+   "n": "Turkey Hoagie",
+   "p": 13.49,
+   "k": "main",
+   "c": [
+    "hoagie"
+   ],
+   "pop": 3,
+   "s": "Hoagies"
+  },
+  {
+   "n": "Philly Meatball",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "hoagie"
+   ],
+   "pop": 3,
+   "s": "Specialties"
+  },
+  {
+   "n": "Chicken Parmesan",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "hoagie"
+   ],
+   "pop": 3,
+   "s": "Specialties"
+  },
+  {
+   "n": "Cheeseburger",
+   "p": 7.99,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 3,
+   "s": "Burgers"
+  },
+  {
+   "n": "Philly's Best Burger",
+   "p": 8.99,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 3,
+   "s": "Burgers"
+  },
+  {
+   "n": "French Fries",
+   "p": 4.99,
+   "k": "side",
+   "pop": 4,
+   "s": "Sides"
+  },
+  {
+   "n": "Cheese Fries",
+   "p": 5.99,
+   "k": "side",
+   "pop": 5,
+   "s": "Sides"
+  },
+  {
+   "n": "Onion Rings",
+   "p": 6.99,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "s": "Sides"
+  },
+  {
+   "n": "Cheesesteak Fries",
+   "p": 12.99,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "s": "Sides"
+  },
+  {
+   "n": "Herr's Chips",
+   "p": 1.89,
+   "k": "side",
+   "pop": 3,
+   "s": "Sides"
+  },
+  {
+   "n": "Chicken Tenders",
+   "p": 7.99,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "s": "Sides"
+  },
+  {
+   "n": "Tastykake Butterscotch Krimpet",
+   "p": 3.99,
+   "k": "dessert",
+   "pop": 3,
+   "s": "Tastykakes"
+  },
+  {
+   "n": "Tastykake Peanut Butter Kandy Kake",
+   "p": 3.99,
+   "k": "dessert",
+   "pop": 3,
+   "s": "Tastykakes"
+  },
+  {
+   "n": "Fountain Soda (22oz)",
+   "p": 3.99,
+   "k": "drink",
+   "pop": 4,
+   "s": "Drinks"
+  },
+  {
+   "n": "Birch Beer",
+   "p": 3.25,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  },
+  {
+   "n": "Hank's Black Cherry Soda",
+   "p": 3.25,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  },
+  {
+   "n": "Bottled Water",
+   "p": 2.49,
+   "k": "drink",
+   "pop": 2,
+   "s": "Drinks"
+  }
+ ]
+}

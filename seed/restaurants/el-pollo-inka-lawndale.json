@@ -1,0 +1,250 @@
+{
+ "slug": "el-pollo-inka-lawndale",
+ "name": "El Pollo Inka",
+ "addr": "15400 Hawthorne Blvd",
+ "city": "Lawndale, CA",
+ "lat": 33.890777,
+ "lng": -118.352085,
+ "website": "https://elpolloinkalawndale.com",
+ "doordash": "https://order.online/store/el-pollo-inka-lawndale-87808",
+ "cuisine": "Peruvian · Pollo a la brasa",
+ "priceNote": "Prices from El Pollo Inka's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "pollo",
+   "label": "Pollo a la brasa",
+   "emoji": "🍗"
+  },
+  {
+   "id": "saltado",
+   "label": "Saltados & chaufa",
+   "emoji": "🍳"
+  },
+  {
+   "id": "seafood",
+   "label": "Seafood",
+   "emoji": "🦐"
+  }
+ ],
+ "items": [
+  {
+   "n": "1/4 Pollo a la Brasa",
+   "p": 12.0,
+   "k": "main",
+   "c": [
+    "pollo"
+   ],
+   "pop": 5,
+   "s": "Pollo a la brasa"
+  },
+  {
+   "n": "1/2 Pollo a la Brasa",
+   "p": 17.0,
+   "k": "main",
+   "c": [
+    "pollo"
+   ],
+   "pop": 5,
+   "s": "Pollo a la brasa"
+  },
+  {
+   "n": "Lomo Saltado",
+   "p": 21.0,
+   "k": "main",
+   "c": [
+    "saltado"
+   ],
+   "pop": 5,
+   "s": "Beef"
+  },
+  {
+   "n": "Chaufa de Carne",
+   "p": 21.0,
+   "k": "main",
+   "c": [
+    "saltado"
+   ],
+   "pop": 3,
+   "s": "Beef"
+  },
+  {
+   "n": "Saltado de Pollo",
+   "p": 19.0,
+   "k": "main",
+   "c": [
+    "saltado"
+   ],
+   "pop": 4,
+   "s": "Chicken"
+  },
+  {
+   "n": "Chaufa de Pollo",
+   "p": 19.0,
+   "k": "main",
+   "c": [
+    "saltado"
+   ],
+   "pop": 4,
+   "s": "Chicken"
+  },
+  {
+   "n": "Aji de Gallina",
+   "p": 19.0,
+   "k": "main",
+   "c": [
+    "saltado"
+   ],
+   "pop": 4,
+   "s": "Chicken"
+  },
+  {
+   "n": "Tallarin Verde con 1/4 Pollo",
+   "p": 19.0,
+   "k": "main",
+   "c": [
+    "pollo"
+   ],
+   "pop": 3,
+   "s": "Chicken"
+  },
+  {
+   "n": "Saltado de Camarones",
+   "p": 23.0,
+   "k": "main",
+   "c": [
+    "seafood"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ],
+   "s": "Seafood"
+  },
+  {
+   "n": "Arroz con Mariscos",
+   "p": 22.0,
+   "k": "main",
+   "c": [
+    "seafood"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ],
+   "s": "Seafood"
+  },
+  {
+   "n": "Ceviche Pescado",
+   "p": 17.0,
+   "k": "main",
+   "c": [
+    "seafood"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ],
+   "s": "Ceviche"
+  },
+  {
+   "n": "Chaufa de Vegetal",
+   "p": 17.0,
+   "k": "main",
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Vegetarian"
+  },
+  {
+   "n": "Aguadito (small)",
+   "p": 8.0,
+   "k": "side",
+   "c": [
+    "pollo",
+    "saltado"
+   ],
+   "pop": 4,
+   "s": "Soups"
+  },
+  {
+   "n": "Papa a la Huancaina",
+   "p": 14.0,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Appetizers"
+  },
+  {
+   "n": "Platanos",
+   "p": 9.0,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "s": "Sides"
+  },
+  {
+   "n": "Yuca Fries",
+   "p": 9.0,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "s": "Sides"
+  },
+  {
+   "n": "French Fries",
+   "p": 9.0,
+   "k": "side",
+   "c": [
+    "pollo"
+   ],
+   "pop": 3,
+   "s": "Sides"
+  },
+  {
+   "n": "Cilantro Rice",
+   "p": 9.0,
+   "k": "side",
+   "c": [
+    "pollo"
+   ],
+   "pop": 3,
+   "s": "Sides"
+  },
+  {
+   "n": "Beans",
+   "p": 7.0,
+   "k": "side",
+   "c": [
+    "pollo"
+   ],
+   "pop": 2,
+   "s": "Sides"
+  },
+  {
+   "n": "Alfajor",
+   "p": 9.0,
+   "k": "dessert",
+   "pop": 4,
+   "s": "Desserts"
+  },
+  {
+   "n": "Flan",
+   "p": 9.0,
+   "k": "dessert",
+   "pop": 3,
+   "s": "Desserts"
+  },
+  {
+   "n": "Chicha Cheesecake",
+   "p": 10.5,
+   "k": "dessert",
+   "pop": 3,
+   "s": "Desserts"
+  }
+ ]
+}

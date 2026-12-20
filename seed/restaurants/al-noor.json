@@ -1,0 +1,377 @@
+{
+ "slug": "al-noor",
+ "name": "Al-Noor Halal Indian & Pakistani",
+ "addr": "15112 Inglewood Ave",
+ "city": "Lawndale, CA",
+ "website": "",
+ "doordash": "https://order.online/store/al-noor-halal-indian-pakistani-restaurant-lawndale-9124/",
+ "cuisine": "Pakistani · Indian · Halal",
+ "priceNote": "Prices from the restaurant's own online ordering page. Prices in store may be lower.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "curry",
+   "label": "Curries",
+   "emoji": "🍛"
+  },
+  {
+   "id": "bbq",
+   "label": "Tandoori & kabobs",
+   "emoji": "🍢"
+  },
+  {
+   "id": "biryani",
+   "label": "Biryani",
+   "emoji": "🍚"
+  },
+  {
+   "id": "veg",
+   "label": "Vegetarian",
+   "emoji": "🥬"
+  }
+ ],
+ "items": [
+  {
+   "n": "Chicken Tikka Masala",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 5,
+   "t": [
+    "halal"
+   ],
+   "s": "Curries"
+  },
+  {
+   "n": "Chicken Karahi",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 4,
+   "t": [
+    "halal",
+    "spicy"
+   ],
+   "s": "Curries"
+  },
+  {
+   "n": "Chicken Qorma",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "halal"
+   ],
+   "s": "Curries"
+  },
+  {
+   "n": "Lamb Karahi",
+   "p": 19.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 4,
+   "t": [
+    "halal",
+    "spicy"
+   ],
+   "s": "Curries"
+  },
+  {
+   "n": "Aaloo Qeema",
+   "p": 19.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "halal"
+   ],
+   "s": "Curries"
+  },
+  {
+   "n": "Nehari",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 4,
+   "t": [
+    "halal"
+   ],
+   "s": "Specialties"
+  },
+  {
+   "n": "Chicken Haleem",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "halal"
+   ],
+   "s": "Specialties"
+  },
+  {
+   "n": "Palak Paneer",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "needs": "carb",
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Vegetarian"
+  },
+  {
+   "n": "Chana Masala",
+   "p": 17.99,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Vegetarian"
+  },
+  {
+   "n": "Dal Tarka",
+   "p": 17.99,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Vegetarian"
+  },
+  {
+   "n": "Chicken Biryani",
+   "p": 17.99,
+   "k": "main",
+   "c": [
+    "biryani"
+   ],
+   "pop": 5,
+   "t": [
+    "halal"
+   ],
+   "s": "Biryani"
+  },
+  {
+   "n": "Goat Biryani",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "biryani"
+   ],
+   "pop": 4,
+   "t": [
+    "halal"
+   ],
+   "s": "Biryani"
+  },
+  {
+   "n": "Vegetable Biryani",
+   "p": 16.99,
+   "k": "main",
+   "c": [
+    "biryani",
+    "veg"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Biryani"
+  },
+  {
+   "n": "Seekh Kabob",
+   "p": 16.99,
+   "k": "main",
+   "c": [
+    "bbq"
+   ],
+   "pop": 4,
+   "t": [
+    "halal"
+   ],
+   "s": "Tandoori"
+  },
+  {
+   "n": "Chicken Tikka Kabab",
+   "p": 16.99,
+   "k": "main",
+   "c": [
+    "bbq"
+   ],
+   "pop": 4,
+   "t": [
+    "halal"
+   ],
+   "s": "Tandoori"
+  },
+  {
+   "n": "Chicken Reshmi Kabab",
+   "p": 16.99,
+   "k": "main",
+   "c": [
+    "bbq"
+   ],
+   "pop": 3,
+   "t": [
+    "halal"
+   ],
+   "s": "Tandoori"
+  },
+  {
+   "n": "Tandoori Mix Plate",
+   "p": 20.99,
+   "k": "main",
+   "c": [
+    "bbq"
+   ],
+   "pop": 4,
+   "t": [
+    "halal"
+   ],
+   "s": "Tandoori"
+  },
+  {
+   "n": "Naan",
+   "p": 2.75,
+   "k": "side",
+   "carb": true,
+   "s": "Breads"
+  },
+  {
+   "n": "Garlic Naan",
+   "p": 3.75,
+   "k": "side",
+   "carb": true,
+   "share": true,
+   "pop": 5,
+   "s": "Breads"
+  },
+  {
+   "n": "Butter Naan",
+   "p": 3.25,
+   "k": "side",
+   "carb": true,
+   "pop": 3,
+   "s": "Breads"
+  },
+  {
+   "n": "Half Rice",
+   "p": 3.99,
+   "k": "side",
+   "c": [
+    "curry",
+    "veg",
+    "bbq"
+   ],
+   "carb": true,
+   "pop": 3,
+   "s": "Rice"
+  },
+  {
+   "n": "Samosas (2)",
+   "p": 7.99,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Appetizers"
+  },
+  {
+   "n": "Pakoras (6)",
+   "p": 6.99,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Appetizers"
+  },
+  {
+   "n": "Raita",
+   "p": 4.75,
+   "k": "side",
+   "pop": 3,
+   "s": "Appetizers"
+  },
+  {
+   "n": "Gulab Jamun",
+   "p": 7.99,
+   "k": "dessert",
+   "pop": 4,
+   "s": "Desserts"
+  },
+  {
+   "n": "Kheer",
+   "p": 7.99,
+   "k": "dessert",
+   "pop": 3,
+   "s": "Desserts"
+  },
+  {
+   "n": "Mango Lassi",
+   "p": 7.5,
+   "k": "drink",
+   "pop": 5,
+   "s": "Drinks"
+  },
+  {
+   "n": "Sweet Lassi",
+   "p": 6.5,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  },
+  {
+   "n": "Chai Tea",
+   "p": 2.99,
+   "k": "drink",
+   "pop": 4,
+   "s": "Drinks"
+  },
+  {
+   "n": "Soda",
+   "p": 2.25,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  }
+ ]
+}

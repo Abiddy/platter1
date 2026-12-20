@@ -47,6 +47,7 @@ function build(items, opts = {}) {
   const used = new Map();
   const seen = new Set();
   const seenPairs = new Set();
+  const seenFood = new Set();
   const out = [];
   const count = (i) => used.get(i) || 0;
   const free = (i, kind) => count(i) < cap[kind];
@@ -72,9 +73,10 @@ function build(items, opts = {}) {
     const t = total(lines), tier = tierOf(t, two);
     if (!tier) return false;
     const k = key(lines);
-    if (seen.has(k)) return false;
+    const fk = key(lines.filter((l) => l.i.k !== 'drink'));
+    if (seen.has(k) || seenFood.has(fk)) return false;
     for (const l of lines) if (!free(l.i, l.i.k)) return false;
-    seen.add(k);
+    seen.add(k); seenFood.add(fk);
     for (const l of lines) used.set(l.i, count(l.i) + 1);
     const m = lines.find((l) => l.i.k === 'main').i;
     out.push({ tier, total: t, two, lines, main: m });
@@ -104,6 +106,9 @@ function build(items, opts = {}) {
       if (extra[0] && extra[1] && dr[0]) tries.push([...base, L(extra[0]), L(extra[1]), L(dr[0])]);
       if (dr[0]) tries.push([...base, L(dr[0])]);                                 // main (+ carb) + drink
       if (extra[0]) tries.push([...base, L(extra[0])]);                           // main + side
+      if (ds[0]) tries.push([...base, L(ds[0])]);                                 // main + dessert
+      if (!dr.length && extra[0] && ds[0]) tries.push([...base, L(extra[0]), L(ds[0])]); // no drinks on the menu
+      if (!dr.length && extra[0] && extra[1]) tries.push([...base, L(extra[0]), L(extra[1])]);
       if (dr.length) tries.push([...base, L(dr.slice().sort((a, b) => a.p - b.p)[0])]); // cheapest drink: quick bite
       // pick the candidate whose price tier is most under-filled; ties keep the order above
       const gap = (lines) => { const t = tierOf(total(lines), false); return t ? want[t] - have(t) : -99; };
@@ -119,10 +124,10 @@ function build(items, opts = {}) {
         const sh = sides.find((s) => (needCarb ? s.carb : (s.share || s.p >= 5)) && sideOk(m, s) && sideOk(m2 || m, s));
         if (needCarb && !sh) return;
         const pairKey = [m.id, m2 && m2.id].sort().join('+');
-        if (m2 && dr[0] && !seenPairs.has(pairKey)) {
+        if (m2 && (dr[0] || sh) && !seenPairs.has(pairKey)) {
           seenPairs.add(pairKey);
           const d2 = dr[1] && drinkOk(m2, dr[1]) ? dr[1] : dr[0];
-          const lines = [L(m), L(m2)].concat(sh ? [L(sh)] : []).concat(d2 === dr[0] ? [L(dr[0], 2)] : [L(dr[0]), L(d2)]);
+          const lines = [L(m), L(m2)].concat(sh ? [L(sh)] : []).concat(!dr[0] ? [] : d2 === dr[0] ? [L(dr[0], 2)] : [L(dr[0]), L(d2)]);
           add(lines, true);
         }
       }
@@ -137,6 +142,14 @@ function build(items, opts = {}) {
         if (m.needs === 'carb' && !(s && s.carb)) continue;
         add([L(m)].concat(s ? [L(s)] : []).concat([L(d)]), false);
       }
+    }
+  });
+  // Menus with no drinks listed: fill with main + side, or main + dessert.
+  if (out.length < max && !drinks.length) mains.forEach((m) => {
+    for (const x of [...sides.filter((s) => sideOk(m, s)), ...desserts.filter((d) => m.taste !== 'sweet' && d.meal !== 'am' || m.meal === 'am')]) {
+      if (out.length >= max) return;
+      if (m.needs === 'carb' && !x.carb) continue;
+      add([L(m), L(x)], false);
     }
   });
 

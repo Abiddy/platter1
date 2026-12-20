@@ -1,0 +1,278 @@
+{
+ "slug": "ensenadas-surf-n-turf",
+ "name": "Ensenada's Surf N Turf Grill",
+ "addr": "4749 Artesia Blvd",
+ "city": "Lawndale, CA",
+ "website": "https://www.ensenadasurfnturf.com",
+ "doordash": "https://order.online/store/ensenada-s-surf-n-turf-grill-artesia-blvd-43305037",
+ "cuisine": "Baja fish tacos · Mexican seafood",
+ "priceNote": "Prices from Ensenada's own online ordering page. Prices at the counter may be lower.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "tacos",
+   "label": "Tacos",
+   "emoji": "🌮"
+  },
+  {
+   "id": "burrito",
+   "label": "Burritos & bowls",
+   "emoji": "🌯"
+  },
+  {
+   "id": "ceviche",
+   "label": "Ceviche & cocteles",
+   "emoji": "🦐"
+  }
+ ],
+ "items": [
+  {
+   "n": "Fish Tacos (2)",
+   "p": 14.88,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 5,
+   "t": [
+    "seafood"
+   ],
+   "s": "Tacos"
+  },
+  {
+   "n": "Shrimp Tacos (2)",
+   "p": 15.54,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 5,
+   "t": [
+    "seafood"
+   ],
+   "s": "Tacos"
+  },
+  {
+   "n": "Baja Tacos (2)",
+   "p": 20.26,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ],
+   "s": "Tacos"
+  },
+  {
+   "n": "Grilled Mahi Tacos (2)",
+   "p": 19.6,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ],
+   "s": "Tacos"
+  },
+  {
+   "n": "Meat Tacos (2)",
+   "p": 14.88,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 3,
+   "s": "Tacos"
+  },
+  {
+   "n": "Ensenada Surf & Turf Taco",
+   "p": 10.14,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ],
+   "s": "Tacos"
+  },
+  {
+   "n": "Baja's Burrito",
+   "p": 28.38,
+   "k": "main",
+   "c": [
+    "burrito"
+   ],
+   "pop": 5,
+   "t": [
+    "seafood"
+   ],
+   "s": "Burritos"
+  },
+  {
+   "n": "Fish Burrito",
+   "p": 25.68,
+   "k": "main",
+   "c": [
+    "burrito"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ],
+   "s": "Burritos"
+  },
+  {
+   "n": "Bean & Cheese Burrito",
+   "p": 17.56,
+   "k": "main",
+   "c": [
+    "burrito"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Burritos"
+  },
+  {
+   "n": "Baja Bowl",
+   "p": 28.38,
+   "k": "main",
+   "c": [
+    "burrito"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ],
+   "s": "Bowls"
+  },
+  {
+   "n": "Meat Bowl",
+   "p": 24.32,
+   "k": "main",
+   "c": [
+    "burrito"
+   ],
+   "pop": 3,
+   "s": "Bowls"
+  },
+  {
+   "n": "Shrimp Ceviche Tostada",
+   "p": 12.16,
+   "k": "main",
+   "c": [
+    "ceviche"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ],
+   "s": "Ceviche"
+  },
+  {
+   "n": "Fish Ceviche Tostada",
+   "p": 10.8,
+   "k": "main",
+   "c": [
+    "ceviche"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ],
+   "s": "Ceviche"
+  },
+  {
+   "n": "Fish & Chips",
+   "p": 18.91,
+   "k": "main",
+   "pop": 3,
+   "t": [
+    "seafood"
+   ],
+   "s": "Favorites"
+  },
+  {
+   "n": "Cheese Quesadilla",
+   "p": 12.16,
+   "k": "main",
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Favorites"
+  },
+  {
+   "n": "Half Rice & Half Beans",
+   "p": 4.72,
+   "k": "side",
+   "c": [
+    "tacos"
+   ],
+   "pop": 4,
+   "s": "Sides"
+  },
+  {
+   "n": "Avocado",
+   "p": 4.72,
+   "k": "side",
+   "c": [
+    "tacos",
+    "burrito"
+   ],
+   "pop": 3,
+   "s": "Sides"
+  },
+  {
+   "n": "Shrimp Mango Ceviche",
+   "p": 12.84,
+   "k": "side",
+   "c": [
+    "tacos",
+    "ceviche"
+   ],
+   "share": true,
+   "pop": 3,
+   "t": [
+    "seafood"
+   ],
+   "s": "Ceviche"
+  },
+  {
+   "n": "French Fries",
+   "p": 9.45,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "s": "Sides"
+  },
+  {
+   "n": "Agua Fresca",
+   "p": 5.75,
+   "k": "drink",
+   "pop": 5,
+   "s": "Drinks"
+  },
+  {
+   "n": "Can Soda",
+   "p": 2.7,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  },
+  {
+   "n": "Fountain Drink",
+   "p": 4.04,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  }
+ ]
+}

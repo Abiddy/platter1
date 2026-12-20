@@ -1332,7 +1332,7 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
     if (REST.listing) {
       $('dkCpGo').textContent = 'Pick up in person · ' + money(p.total);
       $('dkCpDd').hidden = false; $('dkCpDd').href = REST.doordash;
-      $('dkCpNote').hidden = false; $('dkCpNote').textContent = 'Prices are in-store prices and may change. DoorDash prices are usually higher than picking it up yourself.';
+      $('dkCpNote').hidden = false; $('dkCpNote').textContent = (REST.priceNote ? REST.priceNote + ' ' : 'Prices may change. ') + 'Delivery on DoorDash usually costs more than picking it up yourself.';
     } else $('dkCpGo').textContent = (PAY ? 'Order this combo' : 'Get this combo') + ' · ' + money(p.total);
     $('dkCpb').scrollTop = 0; $('dkCp').classList.add('on');
     try { history.pushState({dkCp: 1}, ''); } catch {}
