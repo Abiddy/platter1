@@ -46,7 +46,8 @@ module.exports = function makeFD(ctx) {
   // Listed restaurants show up in the app as non-partner places.
   { let ch = false;
     for (const r of getRestaurants().filter((x) => x.listing)) {
-      if (db.places.some((x) => x.slug === r.slug || x.id === r.slug)) continue;
+      const have = db.places.find((x) => x.slug === r.slug || x.id === r.slug);
+      if (have) { if (!have.partner) { const up = { name: r.name, city: r.city || '', addr: r.addr || '', lat: r.lat ?? null, lng: r.lng ?? null, doordash: r.doordash || '', cuisine: r.cuisine || '' }; if (JSON.stringify(up) !== JSON.stringify({ name: have.name, city: have.city, addr: have.addr, lat: have.lat, lng: have.lng, doordash: have.doordash, cuisine: have.cuisine })) { Object.assign(have, up); ch = true; } } continue; }
       db.places.push({ id: r.slug, name: r.name, city: r.city || '', addr: r.addr || '', lat: r.lat ?? null, lng: r.lng ?? null, slug: r.slug, partner: false, free: '', doordash: r.doordash || '', website: r.website || '', cuisine: r.cuisine || '', color: '#3f4a42', on: true });
       ch = true;
     }

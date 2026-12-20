@@ -7,7 +7,7 @@
  "doordash": "https://order.online/store/al-noor-halal-indian-pakistani-restaurant-lawndale-9124/",
  "cuisine": "Pakistani · Indian · Halal",
  "priceNote": "Prices from the restaurant's own online ordering page. Prices in store may be lower.",
- "v": 1,
+ "v": 2,
  "cravings": [
   {
    "id": "curry",
@@ -373,5 +373,7 @@
    "pop": 3,
    "s": "Drinks"
   }
- ]
+ ],
+ "lat": 33.8937,
+ "lng": -118.3611
 }

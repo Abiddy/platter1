@@ -7,7 +7,7 @@
  "doordash": "https://order.online/store/-87928/",
  "cuisine": "Pakistani · Indian · Halal",
  "priceNote": "Prices from Al-Watan's own online ordering page.",
- "v": 1,
+ "v": 2,
  "cravings": [
   {
    "id": "curry",
@@ -353,5 +353,7 @@
    "pop": 3,
    "s": "Drinks"
   }
- ]
+ ],
+ "lat": 33.9083,
+ "lng": -118.3611
 }

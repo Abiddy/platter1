@@ -7,7 +7,7 @@
  "doordash": "",
  "cuisine": "Cheesesteaks · Hoagies",
  "priceNote": "Prices from Philly's Best's own Toast ordering page.",
- "v": 1,
+ "v": 2,
  "cravings": [
   {
    "id": "cheesesteak",
@@ -246,5 +246,7 @@
    "pop": 2,
    "s": "Drinks"
   }
- ]
+ ],
+ "lat": 33.8065,
+ "lng": -118.3297
 }

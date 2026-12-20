@@ -588,7 +588,8 @@ http.createServer(async (req, res) => {
       const live = m.items.filter((i) => i.on !== false && i.p > 0); if (live.filter((i) => i.k !== 'drink').length < 2) continue;
       const by = new Map(live.map((i) => [i.id, i])); const f = m.free || {};
       const freeIds = new Set(f.on && Array.isArray(f.opts) ? f.opts : []); const floor = f.on ? (+f.min || 0) - (+f.grace || 0) : 0;
-      rests.push({ slug: r.slug, name: r.name, addr: r.addr || '', lat: (GEO[r.slug] || [])[0] ?? null, lng: (GEO[r.slug] || [])[1] ?? null, url: 'https://www.foodol.app/' + r.slug, free: f.on ? { name: f.name || 'free item', min: +f.min || 0 } : null });
+      rests.push({ slug: r.slug, name: r.name, addr: [r.addr, r.city].filter(Boolean).join(', '), lat: r.lat ?? (GEO[r.slug] || [])[0] ?? null, lng: r.lng ?? (GEO[r.slug] || [])[1] ?? null, url: 'https://www.foodol.app/' + r.slug, free: f.on ? { name: f.name || 'free item', min: +f.min || 0 } : null,
+        ...(r.listing ? { listing: true, doordash: r.doordash || ('https://www.doordash.com/search/store/' + encodeURIComponent(r.name + ' ' + (r.city || '')) + '/'), priceNote: r.priceNote || '', cuisine: r.cuisine || '' } : {}) });
       let n = 0;
       for (const pl of (m.library || [])) {
         if (pl.on === false || n >= 30) continue;

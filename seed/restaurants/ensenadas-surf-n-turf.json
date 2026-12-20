@@ -7,7 +7,7 @@
  "doordash": "https://order.online/store/ensenada-s-surf-n-turf-grill-artesia-blvd-43305037",
  "cuisine": "Baja fish tacos · Mexican seafood",
  "priceNote": "Prices from Ensenada's own online ordering page. Prices at the counter may be lower.",
- "v": 1,
+ "v": 2,
  "cravings": [
   {
    "id": "tacos",
@@ -274,5 +274,7 @@
    "pop": 3,
    "s": "Drinks"
   }
- ]
+ ],
+ "lat": 33.8731,
+ "lng": -118.3617
 }
