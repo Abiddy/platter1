@@ -433,6 +433,8 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
 .dk-cpbot .tot{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin:0 2px 10px}
 .dk-cpbot .tot b{color:var(--ink);font-size:18px}
 .dk-cpbot .btn{width:100%;max-width:524px;display:block;margin:0 auto}
+.dk-dd{display:flex;align-items:center;justify-content:center;gap:6px;max-width:524px;margin:10px auto 0;height:48px;border-radius:999px;border:1.5px solid var(--line);font-weight:800;font-size:15px;color:var(--ink);text-decoration:none}
+.dk-ddn{max-width:524px;margin:8px auto 0;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.4}
 /* combo decks (landing) */
 #decks{padding:14px 18px calc(12px + env(safe-area-inset-bottom));display:none;flex-direction:column;height:100dvh;overflow:hidden}
 #decks.on{display:flex}
@@ -664,7 +666,7 @@ h1{font-size:38px;line-height:1.02;letter-spacing:-.03em;font-weight:800}
 <div class="dk-cp" id="dkCp" role="dialog" aria-modal="true" aria-labelledby="dkCpt">
   <div class="dk-cph"><button id="dkCpx" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b id="dkCpn"></b></div>
   <div class="dk-cpb" id="dkCpb"></div>
-  <div class="dk-cpbot"><div class="tot"><span id="dkCpc"></span><b id="dkCpTot"></b></div><button class="btn" id="dkCpGo">Order this combo</button></div>
+  <div class="dk-cpbot"><div class="tot"><span id="dkCpc"></span><b id="dkCpTot"></b></div><button class="btn" id="dkCpGo">Order this combo</button><a class="dk-dd" id="dkCpDd" target="_blank" rel="noopener" hidden>Order on DoorDash <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a><p class="dk-ddn" id="dkCpNote" hidden></p></div>
 </div>
 <div class="dk-match" id="dkMatch" role="dialog" aria-modal="true" aria-labelledby="dkMt"><div class="dk-mbox">
   <div class="dk-duo" id="dkDuo"></div>
@@ -1005,6 +1007,7 @@ $('rwGo').onclick = () => { $('reward').classList.remove('on'); showTicket(); };
 const today = () => new Date().toLocaleDateString('en-CA');
 let pending = null;
 function placeOrder(btn, label, body){
+  if (REST.listing && window.__openComboItems) { window.__openComboItems(body.title, body.items); return; }
   const total = body.items.reduce((t,i) => t + i.p * i.q, 0);
   body.extra = hasFree(total) ? FREE_EXTRA : '';
   body.src = src;
@@ -1326,15 +1329,25 @@ $('menu').onclick = (e) => { if (e.target === $('menu') || e.target.hasAttribute
       + p.lines.map((l) => `<div class="dk-ci"><div class="ph" style="${l.i.img ? `background-image:url('${esc(l.i.img)}')` : ''}">${l.i.img ? '' : emo(p.cr[0])}</div><div class="row"><h4>${l.q > 1 ? `<span class="q">${l.q}×</span>` : ''}${esc(fullName(l.i))}</h4><span class="pp">${money(l.i.p * l.q)}</span></div>${(l.i.d || '').trim() ? `<p>${esc(l.i.d.trim())}</p>` : ''}</div>`).join('')
       + (FREE.on ? `<div class="dk-cpf">🎁 This combo gets you a free ${esc(PICK ? 'item of your choice' : FREE_EXTRA)}</div>` : '');
     $('dkCpc').textContent = 'Total'; $('dkCpTot').textContent = money(p.total);
-    $('dkCpGo').textContent = (PAY ? 'Order this combo' : 'Get this combo') + ' · ' + money(p.total);
+    if (REST.listing) {
+      $('dkCpGo').textContent = 'Pick up in person · ' + money(p.total);
+      $('dkCpDd').hidden = false; $('dkCpDd').href = REST.doordash;
+      $('dkCpNote').hidden = false; $('dkCpNote').textContent = 'Prices are in-store prices and may change. DoorDash prices are usually higher than picking it up yourself.';
+    } else $('dkCpGo').textContent = (PAY ? 'Order this combo' : 'Get this combo') + ' · ' + money(p.total);
     $('dkCpb').scrollTop = 0; $('dkCp').classList.add('on');
     try { history.pushState({dkCp: 1}, ''); } catch {}
   }
+  window.__openComboItems = (title, items) => { const lines = items.map((x) => ({i: byId.get(x.id), q: x.q || 1})).filter((l) => l.i); if (!lines.length) return; openCombo({id: '', name: title || 'Your combo', lines, total: lines.reduce((t, l) => t + l.i.p * l.q, 0), cr: [], img: ''}); };
   function closeCombo(fromPop){ if (!$('dkCp').classList.contains('on')) return; $('dkCp').classList.remove('on'); cpOpen = null; if (!fromPop) { try { if (history.state && history.state.dkCp) history.back(); } catch {} } }
   $('dkCpx').onclick = () => closeCombo(false);
   addEventListener('popstate', () => closeCombo(true));
   $('dkCpGo').onclick = () => {
-    const p = cpOpen; if (!p) return; closeCombo(false);
+    const p = cpOpen; if (!p) return;
+    if (REST.listing) { // not a partner: no ordering through Foodol, just directions to pick it up
+      const q = REST.lat != null ? REST.lat + ',' + REST.lng : encodeURIComponent(REST.name + ', ' + (REST.addr || ''));
+      window.open('https://www.google.com/maps/dir/?api=1&destination=' + q, '_blank', 'noopener'); return;
+    }
+    closeCombo(false);
     placeOrder($('dkCpGo'), $('dkCpGo').textContent, {kind: 'deck', title: p.name, party: 1, lib: [p.id], items: p.lines.map((l) => ({id: l.i.id, n: fullName(l.i), q: l.q, p: l.i.p}))});
   };
   function match(p, party){

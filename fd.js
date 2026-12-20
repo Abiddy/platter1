@@ -43,6 +43,14 @@ module.exports = function makeFD(ctx) {
 
   // Partner perk: one free item on your FIRST visit to each partner, with an order of `min` or more.
   const perkUsed = (device, placeId) => !!device && Object.values(db.passes).some((x) => x.device === device && x.place === placeId && x.redeemedAt);
+  // Listed restaurants show up in the app as non-partner places.
+  { let ch = false;
+    for (const r of getRestaurants().filter((x) => x.listing)) {
+      if (db.places.some((x) => x.slug === r.slug || x.id === r.slug)) continue;
+      db.places.push({ id: r.slug, name: r.name, city: r.city || '', addr: r.addr || '', lat: r.lat ?? null, lng: r.lng ?? null, slug: r.slug, partner: false, free: '', doordash: r.doordash || '', website: r.website || '', cuisine: r.cuisine || '', color: '#3f4a42', on: true });
+      ch = true;
+    }
+    if (ch) save(); }
   const placeOut = (pl, device) => ({ id: pl.id, name: pl.name, city: pl.city, addr: pl.addr, lat: pl.lat, lng: pl.lng, partner: !!pl.partner,
     slug: pl.slug || '', min: pl.partner ? (pl.min ?? 20) : 0, perkUsed: pl.partner ? perkUsed(device, pl.id) : false,
     free: pl.partner ? pl.free || '' : '', doordash: pl.doordash || ('https://www.doordash.com/search/store/' + encodeURIComponent(pl.name + ' ' + (pl.city || '')) + '/'),

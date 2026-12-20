@@ -181,6 +181,26 @@ if (fs.existsSync(REST_FILE)) {
   writeJSON(REST_FILE, restaurants);
 }
 const saveRestaurants = () => writeJSON(REST_FILE, restaurants);
+// Listed restaurants (not partners): seed/restaurants/<slug>.json → a restaurant page with in-store prices,
+// combos made by combo-builder.js, and no ordering through Foodol. Bump "v" in the file to rebuild it.
+try {
+  const { build } = require('./combo-builder');
+  const dir = path.join(__dirname, 'seed', 'restaurants');
+  let changed = false;
+  for (const f of (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((x) => x.endsWith('.json'))) {
+    const sd = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    let r = restaurants.find((x) => x.slug === sd.slug);
+    if (r && (!r.listing || (r.seedV || 0) >= (sd.v || 1))) continue; // never touch partners; skip if up to date
+    const items = sd.items.map((i, n) => ({ ...i, id: i.id || (sd.slug.slice(0, 6) + '-' + String(i.n).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 14) + '-' + n) }));
+    const library = build(items, { max: sd.max || 20 });
+    const menu = cleanMenu({ items: items.map((i) => ({ ...i, k: i.k === 'dessert' ? 'side' : i.k })), cravings: sd.cravings, library, decks: true, free: { on: false } });
+    const fields = { name: sd.name, addr: sd.addr || '', city: sd.city || '', lat: sd.lat ?? null, lng: sd.lng ?? null, website: sd.website || '', doordash: sd.doordash || '', cuisine: sd.cuisine || '', priceNote: sd.priceNote || '', listing: true, seedV: sd.v || 1, menu };
+    if (r) Object.assign(r, fields); else restaurants.push({ slug: sd.slug, owner: null, createdAt: new Date().toISOString(), ...fields });
+    changed = true;
+    console.log('seeded', sd.slug, menu.items.length, 'items', (menu.library || []).length, 'combos');
+  }
+  if (changed) writeJSON(REST_FILE, restaurants);
+} catch (e) { console.error('seed restaurants', e.message); }
 // One-time: add hand-picked combos (library-extras.json) to a restaurant's library if they aren't there yet.
 try {
   const extras = JSON.parse(fs.readFileSync(path.join(__dirname, 'library-extras.json'), 'utf8'));
@@ -995,7 +1015,7 @@ try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'a
   if (/^\/[a-z0-9-]+$/.test(p) && aliases[p.slice(1)]) return redirect(res, '/' + go(p.slice(1)) + url.search);
   const rest = /^\/[a-z0-9-]+$/.test(p) ? findR(p.slice(1)) : null;
   if (rest) {
-    const live = { restaurant: { slug: rest.slug, name: rest.name, addr: rest.addr || '', hours: Array.isArray(rest.hours) ? rest.hours : [] }, free: rest.menu.free, popular: rest.menu.popular, cravings: cravingsOf(rest.menu), decks: !!rest.menu.decks,
+    const live = { restaurant: { slug: rest.slug, name: rest.name, addr: rest.addr || '', hours: Array.isArray(rest.hours) ? rest.hours : [], ...(rest.listing ? { listing: true, doordash: rest.doordash || ('https://www.doordash.com/search/store/' + encodeURIComponent(rest.name + ' ' + (rest.city || '')) + '/'), lat: rest.lat ?? null, lng: rest.lng ?? null, priceNote: rest.priceNote || '' } : {}) }, free: rest.menu.free, popular: rest.menu.popular, cravings: cravingsOf(rest.menu), decks: !!rest.menu.decks,
       ...(rest.menu.library ? { library: rest.menu.library.filter((pl) => pl.on !== false), stats: Object.fromEntries(Object.entries(libStats(rest.slug)).map(([k, v]) => [k, [v[0], v[1]]])) } : {}),
       pay: rest.square && rest.square.appId ? { provider: 'square', appId: rest.square.appId, locationId: rest.square.locationId, sandbox: rest.square.env !== 'production' }
         : rest.clover && rest.clover.ecomPublic && rest.clover.ecomPrivate ? { provider: 'clover', publicKey: rest.clover.ecomPublic, merchantId: rest.clover.mid, sandbox: rest.clover.env !== 'production' } : null, items: rest.menu.items.filter((i) => i.on !== false && i.p > 0) };
