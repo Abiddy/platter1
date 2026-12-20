@@ -1,0 +1,211 @@
+{
+ "slug": "tendon-tempura-carlos-jr",
+ "name": "Tendon Tempura Carlos Jr. (Del Amo)",
+ "addr": "3525 W Carson St",
+ "city": "Torrance, CA",
+ "lat": 33.8317,
+ "lng": -118.346,
+ "website": "https://toast.app/r/tendon-tempura-california-3525-w-carson-st/order",
+ "doordash": "",
+ "cuisine": "Japanese tempura",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "tempura",
+   "label": "Tempura bowls",
+   "emoji": "🍤"
+  },
+  {
+   "id": "noodles",
+   "label": "Soba & udon",
+   "emoji": "🍜"
+  },
+  {
+   "id": "curry",
+   "label": "Curry & bento",
+   "emoji": "🍛"
+  }
+ ],
+ "items": [
+  {
+   "n": "Special Tendon Bowl",
+   "p": 17.99,
+   "k": "main",
+   "c": [
+    "tempura"
+   ],
+   "pop": 5,
+   "t": [
+    "seafood"
+   ],
+   "s": "Bowls"
+  },
+  {
+   "n": "Vegetable Tendon Bowl",
+   "p": 16.99,
+   "k": "main",
+   "c": [
+    "tempura"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Bowls"
+  },
+  {
+   "n": "Special Tempura Plate",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "tempura"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ],
+   "s": "Plates"
+  },
+  {
+   "n": "Small Tempura Bowl & Soba",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 4,
+   "s": "Noodles"
+  },
+  {
+   "n": "Small Tempura Bowl & Udon",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 4,
+   "s": "Noodles"
+  },
+  {
+   "n": "Beef Tsuke Soba",
+   "p": 15.99,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 3,
+   "s": "Noodles"
+  },
+  {
+   "n": "Beef Tsuke Udon",
+   "p": 15.99,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 3,
+   "s": "Noodles"
+  },
+  {
+   "n": "Carlos Shrimp Curry",
+   "p": 15.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ],
+   "s": "Curry"
+  },
+  {
+   "n": "Sukiyaki Beef Curry",
+   "p": 14.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3,
+   "s": "Curry"
+  },
+  {
+   "n": "A-Salmon Bento Box",
+   "p": 19.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ],
+   "s": "Bento"
+  },
+  {
+   "n": "Extra Shrimp Tempura",
+   "p": 2.99,
+   "k": "side",
+   "c": [
+    "tempura",
+    "noodles",
+    "curry"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ],
+   "s": "Single tempura"
+  },
+  {
+   "n": "Extra Half-Boiled Egg Tempura",
+   "p": 2.49,
+   "k": "side",
+   "c": [
+    "tempura",
+    "noodles"
+   ],
+   "pop": 4,
+   "s": "Single tempura"
+  },
+  {
+   "n": "Miso Soup",
+   "p": 1.49,
+   "k": "side",
+   "c": [
+    "curry"
+   ],
+   "pop": 3,
+   "s": "Sides"
+  },
+  {
+   "n": "Matcha Lemonade",
+   "p": 2.99,
+   "k": "drink",
+   "pop": 4,
+   "s": "Drinks"
+  },
+  {
+   "n": "Mango Lemonade",
+   "p": 2.99,
+   "k": "drink",
+   "pop": 4,
+   "s": "Drinks"
+  },
+  {
+   "n": "Green Tea",
+   "p": 2.49,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  },
+  {
+   "n": "Coke",
+   "p": 2.49,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  }
+ ]
+}

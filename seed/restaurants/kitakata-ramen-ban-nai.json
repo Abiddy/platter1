@@ -1,0 +1,207 @@
+{
+ "slug": "kitakata-ramen-ban-nai",
+ "name": "Kitakata Ramen Ban Nai",
+ "addr": "4338 Pacific Coast Hwy",
+ "city": "Torrance, CA",
+ "lat": 33.7925,
+ "lng": -118.35,
+ "website": "https://www.toasttab.com/local/order/kitakataramenbannaitr",
+ "doordash": "",
+ "cuisine": "Japanese ramen",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "max": 16,
+ "cravings": [
+  {
+   "id": "ramen",
+   "label": "Ramen",
+   "emoji": "🍜"
+  },
+  {
+   "id": "bowl",
+   "label": "Rice bowls",
+   "emoji": "🍚"
+  }
+ ],
+ "items": [
+  {
+   "n": "Kitakata Ramen",
+   "p": 13.95,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5,
+   "s": "Ramen"
+  },
+  {
+   "n": "Kitakata Miso Ramen",
+   "p": 15.45,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5,
+   "s": "Ramen"
+  },
+  {
+   "n": "Spicy Miso Ramen",
+   "p": 17.45,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ],
+   "s": "Ramen"
+  },
+  {
+   "n": "Chashu Ramen",
+   "p": 19.45,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4,
+   "s": "Ramen"
+  },
+  {
+   "n": "Green Chili Shio Ramen",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ],
+   "s": "Ramen"
+  },
+  {
+   "n": "Umakara Tan Tan Ramen",
+   "p": 17.45,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ],
+   "s": "Ramen"
+  },
+  {
+   "n": "Vegan Miso Ramen",
+   "p": 17.45,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Ramen"
+  },
+  {
+   "n": "Aburi Chashu Bowl",
+   "p": 16.45,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 4,
+   "s": "Rice bowls"
+  },
+  {
+   "n": "Juicy Fried Chicken Bowl",
+   "p": 16.45,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 4,
+   "s": "Rice bowls"
+  },
+  {
+   "n": "Ban Nai Curry",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3,
+   "s": "Rice bowls"
+  },
+  {
+   "n": "Pan Fried Gyoza (5)",
+   "p": 7.25,
+   "k": "side",
+   "share": true,
+   "pop": 5,
+   "s": "Appetizers"
+  },
+  {
+   "n": "Juicy Fried Chicken (5)",
+   "p": 8.25,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "s": "Appetizers"
+  },
+  {
+   "n": "Chashu Bun",
+   "p": 5.0,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4,
+   "s": "Appetizers"
+  },
+  {
+   "n": "Small Aburi Chashu Bowl",
+   "p": 5.45,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4,
+   "s": "Small bowls"
+  },
+  {
+   "n": "Small Fried Chicken Bowl",
+   "p": 5.45,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3,
+   "s": "Small bowls"
+  },
+  {
+   "n": "Edamame",
+   "p": 4.95,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Appetizers"
+  },
+  {
+   "n": "Takoyaki (6)",
+   "p": 8.95,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "seafood"
+   ],
+   "s": "Appetizers"
+  }
+ ]
+}

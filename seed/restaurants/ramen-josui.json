@@ -1,0 +1,221 @@
+{
+ "slug": "ramen-josui",
+ "name": "Josui Ramen",
+ "addr": "2212 Artesia Blvd, Ste B",
+ "city": "Torrance, CA",
+ "lat": 33.873,
+ "lng": -118.319,
+ "website": "",
+ "doordash": "https://order.online/store/-740512",
+ "cuisine": "Japanese ramen",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "ramen",
+   "label": "Ramen",
+   "emoji": "🍜"
+  },
+  {
+   "id": "bowl",
+   "label": "Rice bowls",
+   "emoji": "🍚"
+  }
+ ],
+ "items": [
+  {
+   "n": "Josui Ramen",
+   "p": 16.5,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5,
+   "s": "Ramen"
+  },
+  {
+   "n": "Josui Ramen with Garlic Oil",
+   "p": 17.0,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5,
+   "s": "Ramen"
+  },
+  {
+   "n": "Shoyu Ramen",
+   "p": 16.5,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4,
+   "s": "Ramen"
+  },
+  {
+   "n": "Miso Ramen",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4,
+   "s": "Ramen"
+  },
+  {
+   "n": "Tantan Men",
+   "p": 19.5,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5,
+   "t": [
+    "spicy"
+   ],
+   "s": "Ramen"
+  },
+  {
+   "n": "Spicy Ramen",
+   "p": 19.0,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ],
+   "s": "Ramen"
+  },
+  {
+   "n": "Abura Soba",
+   "p": 16.5,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3,
+   "s": "Ramen"
+  },
+  {
+   "n": "Vegan Miso Ramen",
+   "p": 20.0,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Ramen"
+  },
+  {
+   "n": "Chicken Nanban",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3,
+   "s": "Appetizers"
+  },
+  {
+   "n": "Chasu Bowl",
+   "p": 9.0,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4,
+   "s": "Rice bowls"
+  },
+  {
+   "n": "Karage Bowl",
+   "p": 9.0,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3,
+   "s": "Rice bowls"
+  },
+  {
+   "n": "Fried Chicken Karaage (6)",
+   "p": 9.5,
+   "k": "side",
+   "share": true,
+   "pop": 5,
+   "s": "Appetizers"
+  },
+  {
+   "n": "Pork Gyoza (5)",
+   "p": 7.5,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "s": "Appetizers"
+  },
+  {
+   "n": "Takoyaki (6)",
+   "p": 8.25,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "seafood"
+   ],
+   "s": "Appetizers"
+  },
+  {
+   "n": "Spicy Garlic Edamame",
+   "p": 7.5,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Appetizers"
+  },
+  {
+   "n": "Small Salad",
+   "p": 2.5,
+   "k": "side",
+   "c": [
+    "bowl"
+   ],
+   "pop": 2,
+   "s": "Salads"
+  },
+  {
+   "n": "Home Made Pudding",
+   "p": 5.0,
+   "k": "dessert",
+   "pop": 4,
+   "s": "Desserts"
+  },
+  {
+   "n": "Calpico",
+   "p": 3.75,
+   "k": "drink",
+   "pop": 4,
+   "s": "Drinks"
+  },
+  {
+   "n": "Iced Green Tea",
+   "p": 3.75,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  },
+  {
+   "n": "Coke",
+   "p": 3.25,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "slug": "loft-hawaiian",
+ "name": "The Loft Hawaiian",
+ "addr": "2210 W Artesia Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.8729,
+ "lng": -118.3175,
+ "website": "https://order.toasttab.com/online/loft-hawaiian-north-torrance",
+ "doordash": "",
+ "cuisine": "Hawaiian plate lunch",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "max": 14,
+ "cravings": [
+  {
+   "id": "plate",
+   "label": "Plate lunch",
+   "emoji": "🍱"
+  },
+  {
+   "id": "local",
+   "label": "Local favorites",
+   "emoji": "🍳"
+  }
+ ],
+ "items": [
+  {
+   "n": "Korean Barbecued Beef Plate",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 5,
+   "s": "Plates"
+  },
+  {
+   "n": "Island Style Fried Chicken Plate",
+   "p": 13.45,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 5,
+   "s": "Plates"
+  },
+  {
+   "n": "Chicken Teriyaki Plate",
+   "p": 13.45,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "s": "Plates"
+  },
+  {
+   "n": "Kalua Pork Plate",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "s": "Plates"
+  },
+  {
+   "n": "Chicken Katsu Plate",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "s": "Plates"
+  },
+  {
+   "n": "Asian Barbecued Chicken Plate",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 3,
+   "s": "Plates"
+  },
+  {
+   "n": "2 Item Combination Plate",
+   "p": 21.95,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "s": "Combination plates"
+  },
+  {
+   "n": "Loco Moco",
+   "p": 14.45,
+   "k": "main",
+   "c": [
+    "local"
+   ],
+   "pop": 5,
+   "s": "Local favorites"
+  },
+  {
+   "n": "Spam and Eggs",
+   "p": 13.45,
+   "k": "main",
+   "c": [
+    "local"
+   ],
+   "pop": 3,
+   "s": "Local favorites"
+  },
+  {
+   "n": "Portuguese Sausage and Eggs",
+   "p": 13.45,
+   "k": "main",
+   "c": [
+    "local"
+   ],
+   "pop": 3,
+   "s": "Local favorites"
+  },
+  {
+   "n": "Bacon Fried Rice",
+   "p": 14.45,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "s": "Fried rice"
+  },
+  {
+   "n": "Chinese Chicken Salad",
+   "p": 12.95,
+   "k": "side",
+   "c": [
+    "plate"
+   ],
+   "share": true,
+   "pop": 4,
+   "s": "Salads"
+  }
+ ]
+}

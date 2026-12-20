@@ -13,6 +13,7 @@
 //   • A sweet main never gets a dessert or a sweet side.
 //   • Sides must fit the main: same craving, or a side with no craving (fries, rice, chips).
 //   • A main that needs a carb (a curry) always comes with naan or rice.
+//   • A vegetarian main only gets vegetarian sides (or plain bread / rice).
 //   • Price tiers: quick bite < $15 · regular $15–25 · hungry $25–40 · for two $30–60.
 //   • Variety: a main appears in at most 2 combos (3 on small menus), a side in 4, a drink in 5. No repeat item sets.
 
@@ -39,7 +40,10 @@ function build(items, opts = {}) {
 
   const cravingFit = (m, s) => !s.c || !s.c.length || (m.c || []).some((c) => s.c.includes(c));
   const mealFit = (m, x) => (x.meal === 'am' ? m.meal === 'am' : true) && (m.meal === 'am' ? x.meal !== 'pm' : true);
-  const sideOk = (m, s) => cravingFit(m, s) && mealFit(m, s) && !(m.taste === 'sweet' && s.taste === 'sweet');
+  const veg = (i) => (i.t || []).includes('vegetarian');
+  // A vegetarian main only gets vegetarian sides (or plain bread / rice).
+  const vegFit = (m, s) => !veg(m) || veg(s) || !!s.carb;
+  const sideOk = (m, s) => cravingFit(m, s) && mealFit(m, s) && vegFit(m, s) && !(m.taste === 'sweet' && s.taste === 'sweet');
   const dessertOk = (m, d) => m.taste !== 'sweet' && mealFit(m, d);
   const drinkOk = (m, d) => mealFit(m, d);
 

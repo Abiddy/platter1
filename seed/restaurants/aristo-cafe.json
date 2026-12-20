@@ -1,0 +1,220 @@
+{
+ "slug": "aristo-cafe",
+ "name": "Aristo Cafe",
+ "addr": "3768 W 242nd St",
+ "city": "Torrance, CA",
+ "lat": 33.801,
+ "lng": -118.352,
+ "website": "",
+ "doordash": "https://order.online/store/-6102/",
+ "cuisine": "Mediterranean · Lebanese · Halal",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "pita",
+   "label": "Pita wraps",
+   "emoji": "🥙"
+  },
+  {
+   "id": "plate",
+   "label": "Plates & salads",
+   "emoji": "🥗"
+  }
+ ],
+ "items": [
+  {
+   "n": "Falafel Pita Wrap",
+   "p": 11.75,
+   "k": "main",
+   "c": [
+    "pita"
+   ],
+   "pop": 4,
+   "t": [
+    "halal",
+    "vegetarian"
+   ],
+   "s": "Pitas"
+  },
+  {
+   "n": "Gyro Pita",
+   "p": 11.95,
+   "k": "main",
+   "c": [
+    "pita"
+   ],
+   "pop": 4,
+   "t": [
+    "halal"
+   ],
+   "s": "Pitas"
+  },
+  {
+   "n": "Chicken Kabob Pita Wrap",
+   "p": 12.75,
+   "k": "main",
+   "c": [
+    "pita"
+   ],
+   "pop": 5,
+   "t": [
+    "halal"
+   ],
+   "s": "Pitas"
+  },
+  {
+   "n": "Lule Kabob Pita Wrap",
+   "p": 12.75,
+   "k": "main",
+   "c": [
+    "pita"
+   ],
+   "pop": 3,
+   "t": [
+    "halal"
+   ],
+   "s": "Pitas"
+  },
+  {
+   "n": "Chicken Kabob Lunch Plate",
+   "p": 17.75,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 5,
+   "t": [
+    "halal"
+   ],
+   "s": "Lunch specials"
+  },
+  {
+   "n": "Gyros Lunch Plate",
+   "p": 17.75,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "t": [
+    "halal"
+   ],
+   "s": "Lunch specials"
+  },
+  {
+   "n": "Falafel Lunch Plate",
+   "p": 17.75,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 3,
+   "t": [
+    "halal",
+    "vegetarian"
+   ],
+   "s": "Lunch specials"
+  },
+  {
+   "n": "Aristo Salad with Chicken",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 3,
+   "t": [
+    "halal"
+   ],
+   "s": "Salads"
+  },
+  {
+   "n": "Fatoush",
+   "p": 16.49,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Salads"
+  },
+  {
+   "n": "Hummus",
+   "p": 10.5,
+   "k": "side",
+   "c": [
+    "pita"
+   ],
+   "share": true,
+   "pop": 5,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Starters"
+  },
+  {
+   "n": "Baba Ganooj",
+   "p": 11.95,
+   "k": "side",
+   "c": [
+    "pita"
+   ],
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Starters"
+  },
+  {
+   "n": "Dolmathes",
+   "p": 11.95,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Starters"
+  },
+  {
+   "n": "Fried Cauliflower",
+   "p": 16.95,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Starters"
+  },
+  {
+   "n": "Lentil Soup",
+   "p": 8.95,
+   "k": "side",
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Soups"
+  },
+  {
+   "n": "Baklava",
+   "p": 5.95,
+   "k": "dessert",
+   "pop": 5,
+   "s": "Desserts"
+  },
+  {
+   "n": "Aristo Coffee Cake",
+   "p": 6.95,
+   "k": "dessert",
+   "pop": 3,
+   "s": "Desserts"
+  }
+ ]
+}

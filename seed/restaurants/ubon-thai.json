@@ -1,0 +1,258 @@
+{
+ "slug": "ubon-thai",
+ "name": "Ubon Thai Kitchen",
+ "addr": "24631 Crenshaw Blvd, Ste J",
+ "city": "Torrance, CA",
+ "lat": 33.7973,
+ "lng": -118.33,
+ "website": "https://order.toasttab.com/online/ubon-thai-kitchen",
+ "doordash": "",
+ "cuisine": "Thai",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "noodles",
+   "label": "Noodles",
+   "emoji": "🍜"
+  },
+  {
+   "id": "curry",
+   "label": "Curries",
+   "emoji": "🍛"
+  },
+  {
+   "id": "rice",
+   "label": "Rice plates",
+   "emoji": "🍚"
+  }
+ ],
+ "items": [
+  {
+   "n": "Pad Thai",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 5,
+   "s": "Noodles"
+  },
+  {
+   "n": "Pad See Ew",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 5,
+   "s": "Noodles"
+  },
+  {
+   "n": "Kee Mao (Drunken Noodles)",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ],
+   "s": "Noodles"
+  },
+  {
+   "n": "Boat Noodle Soup",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ],
+   "s": "Noodle soups"
+  },
+  {
+   "n": "Khao Soi",
+   "p": 20.95,
+   "k": "main",
+   "c": [
+    "noodles",
+    "curry"
+   ],
+   "pop": 4,
+   "s": "Noodle soups"
+  },
+  {
+   "n": "Green Curry with Rice",
+   "p": 16.45,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ],
+   "s": "Curries"
+  },
+  {
+   "n": "Panang Curry with Rice",
+   "p": 16.45,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 5,
+   "s": "Curries"
+  },
+  {
+   "n": "Yellow Curry with Rice",
+   "p": 16.45,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3,
+   "s": "Curries"
+  },
+  {
+   "n": "Pineapple Fried Rice",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 4,
+   "s": "Fried rice"
+  },
+  {
+   "n": "Thai Fried Rice",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 3,
+   "s": "Fried rice"
+  },
+  {
+   "n": "Spicy Basil with Rice",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ],
+   "s": "Entrees"
+  },
+  {
+   "n": "Crispy Pork Ka Prow",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ],
+   "s": "Entrees"
+  },
+  {
+   "n": "Fresh Roll",
+   "p": 8.95,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "s": "Appetizers"
+  },
+  {
+   "n": "Egg Rolls",
+   "p": 7.45,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "s": "Appetizers"
+  },
+  {
+   "n": "Chicken Satay",
+   "p": 13.45,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "s": "Appetizers"
+  },
+  {
+   "n": "Curry Fried Wonton",
+   "p": 7.45,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "s": "Appetizers"
+  },
+  {
+   "n": "Tom Kha (small)",
+   "p": 9.45,
+   "k": "side",
+   "c": [
+    "curry",
+    "rice"
+   ],
+   "pop": 4,
+   "s": "Soups"
+  },
+  {
+   "n": "Thai's Papaya Salad",
+   "p": 15.95,
+   "k": "side",
+   "c": [
+    "rice",
+    "noodles"
+   ],
+   "share": true,
+   "pop": 3,
+   "s": "Salads"
+  },
+  {
+   "n": "Mango Sticky Rice",
+   "p": 10.95,
+   "k": "dessert",
+   "pop": 5,
+   "s": "Dessert"
+  },
+  {
+   "n": "Thai Tea",
+   "p": 5.5,
+   "k": "drink",
+   "pop": 5,
+   "s": "Drinks"
+  },
+  {
+   "n": "Thai Coffee",
+   "p": 5.5,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  },
+  {
+   "n": "Fresh Coconut",
+   "p": 6.95,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  },
+  {
+   "n": "Soda",
+   "p": 2.5,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  }
+ ]
+}

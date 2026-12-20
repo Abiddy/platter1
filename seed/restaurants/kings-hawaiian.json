@@ -1,0 +1,240 @@
+{
+ "slug": "kings-hawaiian",
+ "name": "King's Hawaiian Bakery & Restaurant",
+ "addr": "2808 Sepulveda Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.824,
+ "lng": -118.332,
+ "website": "https://order.toasttab.com/online/king-s-hawaiian-bakery-restaurant-master-sepulveda-blvd",
+ "doordash": "",
+ "cuisine": "Hawaiian · Bakery",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "breakfast",
+   "label": "Breakfast",
+   "emoji": "🥞"
+  },
+  {
+   "id": "plate",
+   "label": "Plates",
+   "emoji": "🍱"
+  },
+  {
+   "id": "bakery",
+   "label": "Bakery",
+   "emoji": "🍰"
+  }
+ ],
+ "items": [
+  {
+   "n": "KING'S HAWAIIAN French Toast",
+   "p": 10.0,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "taste": "sweet",
+   "pop": 5,
+   "s": "Breakfast"
+  },
+  {
+   "n": "Big Island Breakfast",
+   "p": 13.5,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 5,
+   "s": "Breakfast"
+  },
+  {
+   "n": "Hawaiian Breakfast Burrito",
+   "p": 16.0,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4,
+   "s": "Breakfast"
+  },
+  {
+   "n": "King's Scramble",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3,
+   "s": "Breakfast"
+  },
+  {
+   "n": "Chicken Katsu Plate",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 5,
+   "s": "Plates"
+  },
+  {
+   "n": "Huli Huli Chicken Plate",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "s": "Plates"
+  },
+  {
+   "n": "Kalua Pork Plate",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "s": "Plates"
+  },
+  {
+   "n": "Loco Moco Plate",
+   "p": 13.5,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "s": "Plates"
+  },
+  {
+   "n": "Mix Plate",
+   "p": 19.0,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "s": "Plates"
+  },
+  {
+   "n": "Oxtail Soup",
+   "p": 23.0,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "s": "Soups"
+  },
+  {
+   "n": "Saimin",
+   "p": 11.0,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 3,
+   "s": "Noodles"
+  },
+  {
+   "n": "SPAM Musubi",
+   "p": 8.0,
+   "k": "side",
+   "c": [
+    "plate",
+    "breakfast"
+   ],
+   "pop": 4,
+   "s": "Starters"
+  },
+  {
+   "n": "Macadamia Nut Onion Rings",
+   "p": 14.0,
+   "k": "side",
+   "c": [
+    "plate"
+   ],
+   "share": true,
+   "pop": 3,
+   "s": "Starters"
+  },
+  {
+   "n": "Hawaiian Potatoes",
+   "p": 3.5,
+   "k": "side",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3,
+   "s": "Sides"
+  },
+  {
+   "n": "Fries",
+   "p": 2.45,
+   "k": "side",
+   "c": [
+    "plate"
+   ],
+   "pop": 3,
+   "s": "Sides"
+  },
+  {
+   "n": "Malasada (custard)",
+   "p": 2.75,
+   "k": "dessert",
+   "pop": 5,
+   "s": "Bakery"
+  },
+  {
+   "n": "Dobash Cake Slice",
+   "p": 4.5,
+   "k": "dessert",
+   "pop": 4,
+   "s": "Bakery"
+  },
+  {
+   "n": "Haupia Cake Slice",
+   "p": 4.5,
+   "k": "dessert",
+   "pop": 4,
+   "s": "Bakery"
+  },
+  {
+   "n": "Paradise Cake Slice",
+   "p": 5.5,
+   "k": "dessert",
+   "pop": 5,
+   "s": "Bakery"
+  },
+  {
+   "n": "King's Iced Tea",
+   "p": 3.5,
+   "k": "drink",
+   "pop": 4,
+   "s": "Drinks"
+  },
+  {
+   "n": "Pineapple Juice",
+   "p": 4.75,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  },
+  {
+   "n": "Orange Juice",
+   "p": 5.0,
+   "k": "drink",
+   "meal": "am",
+   "pop": 3,
+   "s": "Drinks"
+  }
+ ]
+}

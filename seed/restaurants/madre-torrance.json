@@ -1,0 +1,261 @@
+{
+ "slug": "madre-torrance",
+ "name": "Madre! Oaxacan Restaurant",
+ "addr": "1261 Cabrillo Ave",
+ "city": "Torrance, CA",
+ "lat": 33.8335,
+ "lng": -118.316,
+ "website": "",
+ "doordash": "https://order.online/store/-146636/",
+ "cuisine": "Oaxacan · Mexican",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "tacos",
+   "label": "Tacos & burritos",
+   "emoji": "🌮"
+  },
+  {
+   "id": "mole",
+   "label": "Moles & platos",
+   "emoji": "🍫"
+  },
+  {
+   "id": "antojitos",
+   "label": "Antojitos",
+   "emoji": "🫓"
+  }
+ ],
+ "items": [
+  {
+   "n": "Asada Tacos (2)",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 4,
+   "s": "Tacos"
+  },
+  {
+   "n": "Carnitas Tacos (2)",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 4,
+   "s": "Tacos"
+  },
+  {
+   "n": "Camaron Tacos (2)",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ],
+   "s": "Tacos"
+  },
+  {
+   "n": "Madre Burrito",
+   "p": 16.0,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 5,
+   "s": "Tacos & mas"
+  },
+  {
+   "n": "Madre Bowl",
+   "p": 17.0,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 4,
+   "s": "Tacos & mas"
+  },
+  {
+   "n": "Chicken Mole Negro",
+   "p": 27.0,
+   "k": "main",
+   "c": [
+    "mole"
+   ],
+   "pop": 5,
+   "s": "Platos fuertes"
+  },
+  {
+   "n": "Chicken Coloradito",
+   "p": 27.0,
+   "k": "main",
+   "c": [
+    "mole"
+   ],
+   "pop": 4,
+   "s": "Platos fuertes"
+  },
+  {
+   "n": "Tlayuda",
+   "p": 24.0,
+   "k": "main",
+   "c": [
+    "mole",
+    "antojitos"
+   ],
+   "pop": 5,
+   "s": "Platos fuertes"
+  },
+  {
+   "n": "Cochinita Pibil",
+   "p": 24.0,
+   "k": "main",
+   "c": [
+    "mole"
+   ],
+   "pop": 3,
+   "s": "Platos fuertes"
+  },
+  {
+   "n": "Pozole",
+   "p": 22.0,
+   "k": "main",
+   "c": [
+    "mole"
+   ],
+   "pop": 3,
+   "s": "Platos fuertes"
+  },
+  {
+   "n": "Tamale de Mole",
+   "p": 11.0,
+   "k": "main",
+   "c": [
+    "antojitos"
+   ],
+   "pop": 4,
+   "s": "Entradas"
+  },
+  {
+   "n": "Memela",
+   "p": 9.0,
+   "k": "main",
+   "c": [
+    "antojitos"
+   ],
+   "pop": 3,
+   "s": "Entradas"
+  },
+  {
+   "n": "Chips & Guacamole",
+   "p": 8.0,
+   "k": "side",
+   "share": true,
+   "pop": 5,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Botanas"
+  },
+  {
+   "n": "Esquite",
+   "p": 13.0,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ],
+   "s": "Entradas"
+  },
+  {
+   "n": "Molotes",
+   "p": 14.0,
+   "k": "side",
+   "c": [
+    "antojitos",
+    "mole"
+   ],
+   "share": true,
+   "pop": 3,
+   "s": "Botanas"
+  },
+  {
+   "n": "Mexican Rice",
+   "p": 3.0,
+   "k": "side",
+   "c": [
+    "tacos",
+    "antojitos"
+   ],
+   "pop": 2,
+   "s": "Sides"
+  },
+  {
+   "n": "Black Beans",
+   "p": 3.0,
+   "k": "side",
+   "c": [
+    "tacos",
+    "antojitos"
+   ],
+   "pop": 2,
+   "s": "Sides"
+  },
+  {
+   "n": "Churros",
+   "p": 10.0,
+   "k": "dessert",
+   "pop": 5,
+   "s": "Desserts"
+  },
+  {
+   "n": "Tres Leches",
+   "p": 10.0,
+   "k": "dessert",
+   "pop": 4,
+   "s": "Desserts"
+  },
+  {
+   "n": "Flan",
+   "p": 10.0,
+   "k": "dessert",
+   "pop": 3,
+   "s": "Desserts"
+  },
+  {
+   "n": "Horchata",
+   "p": 4.5,
+   "k": "drink",
+   "pop": 5,
+   "s": "Drinks"
+  },
+  {
+   "n": "Passionfruit Agua Fresca",
+   "p": 4.5,
+   "k": "drink",
+   "pop": 4,
+   "s": "Drinks"
+  },
+  {
+   "n": "Mexican Soda",
+   "p": 5.0,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  },
+  {
+   "n": "Cafe de Olla",
+   "p": 4.5,
+   "k": "drink",
+   "pop": 3,
+   "s": "Drinks"
+  }
+ ]
+}
