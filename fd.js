@@ -63,7 +63,44 @@ module.exports = function makeFD(ctx) {
       total: Math.round(po.items.reduce((t, i) => t + (+i.p || 0), 0) * 100) / 100,
       likes: likes.length, liked: device ? likes.includes(device) : false, comments: (db.comments[po.id] || []).length };
   };
-  const findPost = (pid) => db.posts.find((x) => x.id === pid && x.on !== false);
+  // Every combo on Foodol becomes a post in the app's feed (one per library combo, for places in the app).
+  const EMOJI = [[/musubi|onigiri/i,'🍙'],[/pancake|french toast|waffle/i,'🥞'],[/iced tea|lemonade|soda|coke|cola|agua|juice|water|calpico|sprite|7 ?up/i,'🥤'],[/taco/i,'🌮'],[/burrito|wrap/i,'🌯'],[/quesadilla|tostada|tlayuda|memela|sope/i,'🫓'],[/ramen|soba|udon|noodle|saimin|pho|pad |kee mao|khao soi|tantan/i,'🍜'],
+    [/curry|masala|korma|qorma|karahi|nehari|haleem|palak|dal|daal|chana|channa|mole|coloradito/i,'🍛'],[/biryani|pulao|fried rice|chaufa|rice/i,'🍚'],[/naan|paratha|roti|pita|bread|toast/i,'🫓'],
+    [/kabob|kabab|kebab|seekh|tikka|tandoori|satay|skewer/i,'🍢'],[/chicken|pollo|katsu|karaage|karage|wings|tenders/i,'🍗'],[/burger/i,'🍔'],[/cheesesteak|hoagie|sandwich|sub|bun|meatball|parmesan/i,'🥪'],
+    [/fries|chips|yuca/i,'🍟'],[/onion ring/i,'🧅'],[/shrimp|camaron|tempura|tendon/i,'🍤'],[/fish|ceviche|salmon|mahi|mariscos|coctel|poke/i,'🐟'],[/salad|fatoush|papaya|slaw/i,'🥗'],
+    [/soup|aguadito|pozole|caldo|tom /i,'🍲'],[/samosa|pakora|empanada|dumpling|gyoza|egg roll|fresh roll|spring roll|wonton|molote/i,'🥟'],[/hummus|baba|dolma|guac/i,'🥙'],
+    [/egg|scramble|breakfast/i,'🍳'],[/pancake|french toast|waffle/i,'🥞'],[/steak|beef|lomo|asada|carne|barbacoa|kalbi/i,'🥩'],[/pork|kalua|chashu|chasu|carnitas|pibil|spam/i,'🍖'],
+    [/lassi|shake|smoothie|boba|milk tea|thai tea|horchata/i,'🥤'],[/coffee|chai|tea|cafe|olla/i,'☕'],[/soda|coke|cola|lemonade|agua|juice|water|calpico|beer|drink/i,'🥤'],
+    [/cake|cheesecake|leches|flan|pudding|kheer|halwa|jamun|baklava|malasada|alfajor|churro|sticky rice|kulfi|rasmalai|tastykake|kandy|krimpet/i,'🍰'],[/edamame|vegetable|veggie|palak/i,'🥬']];
+  const emojiFor = (i) => { for (const [re, e] of EMOJI) if (re.test(i.n)) return e; return i.k === 'drink' ? '🥤' : i.k === 'side' ? '🍽️' : '🍽️'; };
+  const comboPostId = (slug, pid) => crypto.createHash('sha1').update('combo:' + slug + ':' + pid).digest('hex').slice(0, 12);
+  let comboCache = { at: 0, list: [] };
+  function comboPosts() {
+    if (Date.now() - comboCache.at < 60000) return comboCache.list;
+    const rs = new Map(getRestaurants().map((r) => [r.slug, r]));
+    const perPlace = [];
+    for (const pl of db.places.filter((x) => x.on !== false)) {
+      const r = rs.get(pl.slug || pl.id); const m = r && r.menu; if (!m || !Array.isArray(m.library)) continue;
+      const by = new Map((m.items || []).filter((i) => i.on !== false).map((i) => [i.id, i]));
+      const list = [];
+      for (const lib of m.library) {
+        if (lib.on === false) continue;
+        const lines = (lib.items || []).map((x) => ({ i: by.get(x.id), q: +x.q || 1 }));
+        if (!lines.length || lines.some((l) => !l.i)) continue;
+        const name = String(lib.n || '').replace(/^./, (c) => c.toUpperCase());
+        list.push({ id: comboPostId(r.slug, lib.id), place: pl.id, gen: true, caption: name + (lib.why ? ' · ' + lib.why : ''),
+          items: lines.map((l) => ({ n: (l.q > 1 ? l.q + '× ' : '') + l.i.n, p: Math.round(l.i.p * l.q * 100) / 100, img: l.i.img || '', emoji: l.i.img ? '' : emojiFor(l.i) })) });
+      }
+      if (list.length) perPlace.push(list);
+    }
+    // Round-robin across places so the feed mixes restaurants.
+    const out = []; const base = Date.UTC(2026, 0, 1);
+    for (let k = 0; perPlace.some((l) => l[k]); k++) for (const l of perPlace) if (l[k]) out.push(l[k]);
+    out.forEach((po, n) => { po.at = new Date(base - n * 60000).toISOString(); });
+    comboCache = { at: Date.now(), list: out };
+    return out;
+  }
+  const findPost = (pid) => db.posts.find((x) => x.id === pid && x.on !== false) || comboPosts().find((x) => x.id === pid);
   const findPlace = (pid) => db.places.find((x) => x.id === pid);
   const cors = (res) => res.setHeader('Access-Control-Allow-Origin', '*');
   const lastComment = new Map();
@@ -75,7 +112,7 @@ module.exports = function makeFD(ctx) {
       const dev = okDevice(url.searchParams.get('device')) ? url.searchParams.get('device') : '';
       const places = db.places.filter((x) => x.on !== false);
       const live = new Set(places.map((x) => x.id));
-      const posts = db.posts.filter((x) => x.on !== false && live.has(x.place)).sort((a, b) => b.at.localeCompare(a.at)).map((x) => postOut(x, dev));
+      const posts = db.posts.filter((x) => x.on !== false && live.has(x.place)).sort((a, b) => b.at.localeCompare(a.at)).concat(comboPosts().filter((x) => live.has(x.place))).map((x) => postOut(x, dev));
       send(res, 200, { places: places.map((x) => placeOut(x, dev)), posts, at: new Date().toISOString() }); return true;
     }
     let m = p.match(/^\/api\/fd\/posts\/([a-f0-9]+)\/(like|comments)$/);
