@@ -64,15 +64,7 @@ module.exports = function makeFD(ctx) {
       likes: likes.length, liked: device ? likes.includes(device) : false, comments: (db.comments[po.id] || []).length };
   };
   // Every combo on Foodol becomes a post in the app's feed (one per library combo, for places in the app).
-  const EMOJI = [[/musubi|onigiri/i,'🍙'],[/pancake|french toast|waffle/i,'🥞'],[/iced tea|lemonade|soda|coke|cola|agua|juice|water|calpico|sprite|7 ?up/i,'🥤'],[/taco/i,'🌮'],[/burrito|wrap/i,'🌯'],[/quesadilla|tostada|tlayuda|memela|sope/i,'🫓'],[/ramen|soba|udon|noodle|saimin|pho|pad |kee mao|khao soi|tantan/i,'🍜'],
-    [/curry|masala|korma|qorma|karahi|nehari|haleem|palak|dal|daal|chana|channa|mole|coloradito/i,'🍛'],[/biryani|pulao|fried rice|chaufa|rice/i,'🍚'],[/naan|paratha|roti|pita|bread|toast/i,'🫓'],
-    [/kabob|kabab|kebab|seekh|tikka|tandoori|satay|skewer/i,'🍢'],[/chicken|pollo|katsu|karaage|karage|wings|tenders/i,'🍗'],[/burger/i,'🍔'],[/cheesesteak|hoagie|sandwich|sub|bun|meatball|parmesan/i,'🥪'],
-    [/fries|chips|yuca/i,'🍟'],[/onion ring/i,'🧅'],[/shrimp|camaron|tempura|tendon/i,'🍤'],[/fish|ceviche|salmon|mahi|mariscos|coctel|poke/i,'🐟'],[/salad|fatoush|papaya|slaw/i,'🥗'],
-    [/soup|aguadito|pozole|caldo|tom /i,'🍲'],[/samosa|pakora|empanada|dumpling|gyoza|egg roll|fresh roll|spring roll|wonton|molote/i,'🥟'],[/hummus|baba|dolma|guac/i,'🥙'],
-    [/egg|scramble|breakfast/i,'🍳'],[/pancake|french toast|waffle/i,'🥞'],[/steak|beef|lomo|asada|carne|barbacoa|kalbi/i,'🥩'],[/pork|kalua|chashu|chasu|carnitas|pibil|spam/i,'🍖'],
-    [/lassi|shake|smoothie|boba|milk tea|thai tea|horchata/i,'🥤'],[/coffee|chai|tea|cafe|olla/i,'☕'],[/soda|coke|cola|lemonade|agua|juice|water|calpico|beer|drink/i,'🥤'],
-    [/cake|cheesecake|leches|flan|pudding|kheer|halwa|jamun|baklava|malasada|alfajor|churro|sticky rice|kulfi|rasmalai|tastykake|kandy|krimpet/i,'🍰'],[/edamame|vegetable|veggie|palak/i,'🥬']];
-  const emojiFor = (i) => { for (const [re, e] of EMOJI) if (re.test(i.n)) return e; return i.k === 'drink' ? '🥤' : i.k === 'side' ? '🍽️' : '🍽️'; };
+  const { emojiFor } = require('./emoji');
   const comboPostId = (slug, pid) => crypto.createHash('sha1').update('combo:' + slug + ':' + pid).digest('hex').slice(0, 12);
   let comboCache = { at: 0, list: [] };
   function comboPosts() {

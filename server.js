@@ -6,6 +6,7 @@
 //   guests.jsonl      guest emails per restaurant
 //   secret            random key that signs login cookies
 const http = require('http');
+const { emojiFor } = require('./emoji');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -598,7 +599,7 @@ http.createServer(async (req, res) => {
         const total = Math.round(lines.reduce((t, l) => t + l.i.p * l.q, 0) * 100) / 100;
         if (f.on && total < floor) continue;
         combos.push({ id: r.slug + ':' + pl.id, slug: r.slug, name: String(pl.n || '').replace(/^./, (c) => c.toUpperCase()), moods: pl.cr || [], total,
-          items: lines.map((l) => ({ id: l.i.id, name: l.i.n, price: l.i.p, qty: l.q, desc: l.i.d || '', img: abs(l.i.img), kind: l.i.k || '' })) });
+          items: lines.map((l) => ({ id: l.i.id, name: l.i.n, price: l.i.p, qty: l.q, desc: l.i.d || '', img: abs(l.i.img), kind: l.i.k || '', emoji: emojiFor({ n: l.i.n, k: l.i.k }) })) });
         n++;
       }
     }

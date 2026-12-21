@@ -1,0 +1,12 @@
+// Emoji for a menu item from its name and kind (used where there's no photo).
+const EMOJI = [[/malasada|coffee cake|cheesecake|tres leches|alfajor|churro|gulab|kheer|rasmalai|baklava|kulfi|flan|pudding|sticky rice|tastykake|cake slice/i,'🍰'],[/aguadito|soup|pozole|tom kha|caldo/i,'🍲'],[/khorma|korma|qorma|keema|qeema|aji de gallina|karahi|nehari|haleem|curry/i,'🍛'],[/pizza steak/i,'🥪'],[/platano|plantain/i,'🍌'],[/papa|potato/i,'🥔'],[/cauliflower|broccoli/i,'🥦'],[/raita|yogurt/i,'🥛'],[/edamame/i,'🫛'],[/plate|combination|mix plate|bento/i,'🍱'],[/loco moco/i,'🍳'],[/crepe/i,'🥞'],[/pizza/i,'🍕'],[/ice cream|gelato|sundae/i,'🍨'],[/cookie/i,'🍪'],[/donut|doughnut/i,'🍩'],[/coconut/i,'🥥'],[/bowl$/i,'🥣'],[/musubi|onigiri/i,'🍙'],[/pancake|french toast|waffle/i,'🥞'],[/iced tea|lemonade|soda|coke|cola|agua|juice|water|calpico|sprite|7 ?up/i,'🥤'],[/taco/i,'🌮'],[/burrito|wrap/i,'🌯'],[/quesadilla|tostada|tlayuda|memela|sope/i,'🫓'],[/ramen|soba|udon|noodle|saimin|pho|pad |kee mao|khao soi|tantan/i,'🍜'],
+  [/curry|masala|korma|qorma|karahi|nehari|haleem|palak|dal|daal|chana|channa|mole|coloradito/i,'🍛'],[/biryani|pulao|fried rice|chaufa|rice/i,'🍚'],[/naan|paratha|roti|pita|bread|toast/i,'🫓'],
+  [/kabob|kabab|kebab|seekh|tikka|tandoori|satay|skewer/i,'🍢'],[/chicken|pollo|katsu|karaage|karage|wings|tenders/i,'🍗'],[/burger/i,'🍔'],[/cheesesteak|hoagie|sandwich|sub|bun|meatball|parmesan/i,'🥪'],
+  [/fries|chips|yuca/i,'🍟'],[/onion ring/i,'🧅'],[/shrimp|camaron|tempura|tendon/i,'🍤'],[/fish|ceviche|salmon|mahi|mariscos|coctel|poke/i,'🐟'],[/salad|fatoush|papaya|slaw/i,'🥗'],
+  [/soup|aguadito|pozole|caldo|tom /i,'🍲'],[/samosa|pakora|empanada|dumpling|gyoza|egg roll|fresh roll|spring roll|wonton|molote/i,'🥟'],[/hummus|baba|dolma|guac/i,'🥙'],
+  [/egg|scramble|breakfast/i,'🍳'],[/pancake|french toast|waffle/i,'🥞'],[/steak|beef|lomo|\basada|carne|barbacoa|kalbi/i,'🥩'],[/pork|kalua|chashu|chasu|carnitas|pibil|spam/i,'🍖'],
+  [/lassi|shake|smoothie|boba|milk tea|thai tea|horchata/i,'🥤'],[/coffee|chai|tea|cafe|olla/i,'☕'],[/soda|coke|cola|lemonade|agua|juice|water|calpico|beer|drink/i,'🥤'],
+  [/cake|cheesecake|leches|flan|pudding|kheer|halwa|jamun|baklava|malasada|alfajor|churro|sticky rice|kulfi|rasmalai|tastykake|kandy|krimpet/i,'🍰'],[/edamame|vegetable|veggie|palak/i,'🥬']];
+const emojiFor = (i) => { for (const [re, e] of EMOJI) if (re.test(i.n)) return e; return i.k === 'drink' ? '🥤' : i.k === 'side' ? '🍽️' : '🍽️'; };
+
+module.exports = { emojiFor };
