@@ -88,6 +88,50 @@ function enqueue(text, values) {
     });
 }
 /** Postgres mode: connect, create tables, load everything into memory. Files mode: nothing to do. */
+
+// First start on an empty database: copy the files in DATA_DIR (the old storage) into Postgres,
+// in one transaction, and check the counts. The files are never changed. Without this, an empty
+// database would start a blank Foodol and the backup writes would overwrite the old files.
+function fileStamp(d) {
+    const o = d && d.order;
+    for (const v of [d && d.at, o && o.createdAt, d && d.createdAt, d && d.lastSeen, d && d.firstSeen, d && d.doneAt])
+        if (typeof v === 'string' && !isNaN(Date.parse(v))) return v;
+    return null;
+}
+async function importFilesIfEmpty() {
+    const have = Number((await pool.query('select (select count(*) from kv) + (select count(*) from events) as n')).rows[0].n);
+    if (have > 0) return;
+    const docs = [];
+    for (const name of ['restaurants', 'aliases', 'fooddecks']) {
+        const f = jsonFile(name);
+        if (fs.existsSync(f)) docs.push([name, JSON.parse(fs.readFileSync(f, 'utf8'))]);
+    }
+    const sf = path.join(DATA_DIR, 'secret');
+    if (fs.existsSync(sf)) docs.push(['secret', fs.readFileSync(sf, 'utf8').trim()]);
+    const events = [];
+    for (const st of STREAMS) {
+        const f = streamFile(st);
+        if (!fs.existsSync(f)) continue;
+        for (const line of fs.readFileSync(f, 'utf8').split('\n')) {
+            if (!line.trim()) continue;
+            try { events.push([st, JSON.parse(line)]); } catch { /* skip unreadable line */ }
+        }
+    }
+    if (!docs.length && !events.length) return;
+    const c = await pool.connect();
+    try {
+        await c.query('begin');
+        for (const [name, data] of docs)
+            await c.query('insert into kv (name, data) values ($1, $2::jsonb)', [name, JSON.stringify(data)]);
+        for (const [st, d] of events)
+            await c.query('insert into events (stream, data, at) values ($1, $2::jsonb, coalesce($3::timestamptz, now()))', [st, JSON.stringify(d), fileStamp(d)]);
+        const n = Number((await c.query('select count(*) as n from events')).rows[0].n);
+        if (n !== events.length) throw new Error(`import count mismatch: ${events.length} lines, ${n} rows`);
+        await c.query('commit');
+        console.log(`[store] first start: copied ${docs.length} documents and ${events.length} events from ${DATA_DIR} into Postgres (files unchanged)`);
+    } catch (e) { await c.query('rollback').catch(() => {}); throw e; }
+    finally { c.release(); }
+}
 async function init() {
     if (exports.mode === 'files' || ready) {
         ready = true;
@@ -98,6 +142,7 @@ async function init() {
     const ssl = /sslmode=disable|localhost|127\.0\.0\.1|\.railway\.internal/.test(DATABASE_URL) ? undefined : { rejectUnauthorized: false };
     pool = new Pool({ connectionString: DATABASE_URL, ssl, max: 4 });
     await pool.query(exports.SCHEMA);
+    await importFilesIfEmpty();
     const kvRows = (await pool.query('select name, data from kv')).rows;
     for (const row of kvRows)
         kvMem.set(String(row.name), row.data);
