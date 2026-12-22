@@ -1,0 +1,207 @@
+{
+ "slug": "kotohira-gardena",
+ "name": "Kotohira",
+ "addr": "1747 W Redondo Beach Blvd",
+ "city": "Gardena, CA",
+ "lat": 33.8925,
+ "lng": -118.307,
+ "website": "https://www.allmenus.com/ca/gardena/373319-kotohira-restaurant/menu/",
+ "doordash": "",
+ "cuisine": "Japanese udon",
+ "priceNote": "Prices from an older online menu and may have changed.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "udon",
+   "label": "Udon & soba",
+   "emoji": "🍜"
+  },
+  {
+   "id": "set",
+   "label": "Combo sets",
+   "emoji": "🍱"
+  }
+ ],
+ "items": [
+  {
+   "n": "Kotohira Set (tempura + udon)",
+   "p": 20.95,
+   "k": "main",
+   "c": [
+    "set"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Mini Katsudon Set",
+   "p": 20.95,
+   "k": "main",
+   "c": [
+    "set"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Kara-Age Set",
+   "p": 20.95,
+   "k": "main",
+   "c": [
+    "set"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Spam Omusubi Set",
+   "p": 20.95,
+   "k": "main",
+   "c": [
+    "set"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Unagi Don Set",
+   "p": 22.45,
+   "k": "main",
+   "c": [
+    "set"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Curry Rice Set",
+   "p": 21.95,
+   "k": "main",
+   "c": [
+    "set"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Tanuki Udon",
+   "p": 15.45,
+   "k": "main",
+   "c": [
+    "udon"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Beef Udon",
+   "p": 17.45,
+   "k": "main",
+   "c": [
+    "udon"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Kakuni Udon",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "udon"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Curry Nanban Udon",
+   "p": 17.45,
+   "k": "main",
+   "c": [
+    "udon"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Creamy Tarako Udon",
+   "p": 18.45,
+   "k": "main",
+   "c": [
+    "udon"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Zaru Soba",
+   "p": 15.45,
+   "k": "main",
+   "c": [
+    "udon"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Kara Age Chicken",
+   "p": 10.95,
+   "k": "side",
+   "c": [
+    "udon"
+   ],
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Gyoza",
+   "p": 10.95,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Takoyaki",
+   "p": 11.25,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Agedashi Tofu",
+   "p": 10.95,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Tempura",
+   "p": 14.95,
+   "k": "side",
+   "c": [
+    "udon"
+   ],
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Edamame",
+   "p": 5.95,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Potato Salad",
+   "p": 6.95,
+   "k": "side",
+   "pop": 2
+  }
+ ],
+ "max": 14
+}

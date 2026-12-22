@@ -1,0 +1,250 @@
+{
+ "slug": "thai-food-to-go",
+ "name": "Thai Food To Go",
+ "addr": "3417 Torrance Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.837,
+ "lng": -118.341,
+ "website": "",
+ "doordash": "https://order.online/store/-457347/",
+ "cuisine": "Thai",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "noodles",
+   "label": "Noodles",
+   "emoji": "🍜"
+  },
+  {
+   "id": "curry",
+   "label": "Curries",
+   "emoji": "🍛"
+  },
+  {
+   "id": "rice",
+   "label": "Rice plates",
+   "emoji": "🍚"
+  }
+ ],
+ "items": [
+  {
+   "n": "Pad Thai Noodles",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Pad See You",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Pad Kee Mow",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Thai Boat Noodle Soup",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Tom Yam Noodle Soup",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "noodles"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Green Curry",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Pa-nang Curry",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Massaman Curry",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Kra Prao with Egg Over Rice",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 5,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Pineapple Fried Rice",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Crab Fried Rice",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Orange Chicken",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Teriyaki Chicken Over Rice",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Steamed Rice",
+   "p": 2.0,
+   "k": "side",
+   "c": [
+    "curry"
+   ],
+   "carb": true,
+   "pop": 3
+  },
+  {
+   "n": "Pot Stickers",
+   "p": 10.95,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Spring Rolls",
+   "p": 7.95,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Sa-tay",
+   "p": 13.95,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Papaya Salad",
+   "p": 13.95,
+   "k": "side",
+   "c": [
+    "rice",
+    "noodles"
+   ],
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Coconut Chicken Soup",
+   "p": 17.95,
+   "k": "side",
+   "c": [
+    "curry",
+    "rice"
+   ],
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Mango Sticky Rice",
+   "p": 13.95,
+   "k": "dessert",
+   "pop": 5
+  },
+  {
+   "n": "Thai Iced Tea",
+   "p": 5.95,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Thai Iced Coffee",
+   "p": 6.95,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Taro Smoothie",
+   "p": 6.49,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Soda",
+   "p": 1.99,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

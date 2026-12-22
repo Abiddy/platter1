@@ -1,0 +1,217 @@
+{
+ "slug": "king-mediterrano",
+ "name": "King Mediterrano",
+ "addr": "4354 Redondo Beach Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.8924,
+ "lng": -118.36,
+ "website": "https://www.toasttab.com/local/order/king-mediterrano",
+ "doordash": "",
+ "cuisine": "Mediterranean",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "bowl",
+   "label": "Bowls & plates",
+   "emoji": "🥙"
+  },
+  {
+   "id": "wrap",
+   "label": "Wraps & burritos",
+   "emoji": "🌯"
+  }
+ ],
+ "items": [
+  {
+   "n": "Traditional Gyro Wrap",
+   "p": 8.0,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Falafel Wrap",
+   "p": 9.99,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Shawarma Mediterranean Burrito",
+   "p": 15.49,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Gyro Mediterranean Burrito",
+   "p": 15.49,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Medi-Burger",
+   "p": 10.99,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chicken Shawarma Bowl",
+   "p": 15.49,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Gyro Bowl",
+   "p": 15.49,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "King Bowl",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Falafel Bowl",
+   "p": 15.49,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Kebob Plate",
+   "p": 21.49,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Half & Half Plate",
+   "p": 23.99,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Gyro Loaded Fries",
+   "p": 16.99,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Hummus with 2 Pitas",
+   "p": 7.49,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "French Fries",
+   "p": 5.49,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Falafel Pieces (8)",
+   "p": 4.49,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Side Fried Zucchini",
+   "p": 8.99,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Greek Salad",
+   "p": 11.99,
+   "k": "side",
+   "c": [
+    "bowl"
+   ],
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Baklava (5 pc)",
+   "p": 7.99,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Coca-Cola",
+   "p": 2.49,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Brisk Iced Tea",
+   "p": 2.49,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Sparkling Water",
+   "p": 2.49,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

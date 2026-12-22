@@ -1,0 +1,247 @@
+{
+ "slug": "piccini-torrance",
+ "name": "Piccini Italian Takeout",
+ "addr": "4642 Del Amo Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.8475,
+ "lng": -118.362,
+ "website": "https://www.toasttab.com/local/order/piccini",
+ "doordash": "",
+ "cuisine": "Pizza · Italian",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "pizza",
+   "label": "Pizza",
+   "emoji": "🍕"
+  },
+  {
+   "id": "pasta",
+   "label": "Pasta",
+   "emoji": "🍝"
+  },
+  {
+   "id": "sandwich",
+   "label": "Sandwiches",
+   "emoji": "🥪"
+  }
+ ],
+ "items": [
+  {
+   "n": "Cheese Pizza",
+   "p": 14.49,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Pepperoni Pizza",
+   "p": 16.24,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Queen Margherita",
+   "p": 19.49,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Sweet Diavola",
+   "p": 21.49,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "The Classic",
+   "p": 21.49,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Bacon BBQ Chicken",
+   "p": 20.49,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Spaghetti & Meatballs",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Spinach Alfredo",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Fusilli Bolognese",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Spaghetti Marinara",
+   "p": 11.95,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Mac And Cheese",
+   "p": 9.49,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Piccini Italian Sub",
+   "p": 12.95,
+   "k": "main",
+   "c": [
+    "sandwich"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Meatball Sandwich",
+   "p": 13.95,
+   "k": "main",
+   "c": [
+    "sandwich"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Grilled Chicken Pesto",
+   "p": 13.95,
+   "k": "main",
+   "c": [
+    "sandwich"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Garlic Cheese Ciabatta",
+   "p": 9.49,
+   "k": "side",
+   "c": [
+    "pizza",
+    "pasta"
+   ],
+   "share": true,
+   "pop": 5,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Meatballs",
+   "p": 11.95,
+   "k": "side",
+   "c": [
+    "pizza",
+    "pasta"
+   ],
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Chicken Tenders",
+   "p": 11.95,
+   "k": "side",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Side Caesar Salad",
+   "p": 8.49,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Side Farm Salad",
+   "p": 8.49,
+   "k": "side",
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Handmade Tiramisu",
+   "p": 7.49,
+   "k": "dessert",
+   "pop": 5
+  },
+  {
+   "n": "Pizza Cookie",
+   "p": 8.95,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Coca-Cola",
+   "p": 2.89,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "San Pellegrino Aranciata",
+   "p": 3.89,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Bottled Ice Tea",
+   "p": 3.89,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

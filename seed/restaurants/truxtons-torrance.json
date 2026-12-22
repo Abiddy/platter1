@@ -1,0 +1,326 @@
+{
+ "slug": "truxtons-torrance",
+ "name": "Truxton's American Bistro",
+ "addr": "24530 Hawthorne Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.7985,
+ "lng": -118.348,
+ "website": "https://www.toasttab.com/local/order/truxtons-torrance-24530-hawthorne-blvd/r-617bffee-6797-4662-a328-2baa68835482",
+ "doordash": "",
+ "cuisine": "American bistro",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "burger",
+   "label": "Burgers & sandwiches",
+   "emoji": "🍔"
+  },
+  {
+   "id": "plate",
+   "label": "Plates & bowls",
+   "emoji": "🍽️"
+  },
+  {
+   "id": "pasta",
+   "label": "Pasta & flatbreads",
+   "emoji": "🍝"
+  },
+  {
+   "id": "brunch",
+   "label": "Brunch",
+   "emoji": "🍳"
+  }
+ ],
+ "items": [
+  {
+   "n": "All American Burger",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Berkeley Burger",
+   "p": 19.45,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Candied Jalapeño Chicken Burger",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Turkey & Avocado Club",
+   "p": 19.65,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Ahi Burger",
+   "p": 21.35,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Rotisserie Chicken",
+   "p": 14.65,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Donna's Fish & Chips",
+   "p": 16.9,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Crispy Baja Fish Tacos",
+   "p": 19.75,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "New Delhi Curry Bowl",
+   "p": 22.85,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Ahi Poké Bowl",
+   "p": 21.75,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Chili Basil Salmon",
+   "p": 30.65,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Kicked Up Mac & Cheese",
+   "p": 19.65,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Spaghetti & Meatballs",
+   "p": 19.65,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Pepperoni Mushroom Flatbread",
+   "p": 20.25,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Pablo's Breakfast Burrito",
+   "p": 18.15,
+   "k": "main",
+   "c": [
+    "brunch"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "Chicken & Applewood Bacon Waffle",
+   "p": 22.15,
+   "k": "main",
+   "c": [
+    "brunch"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "Truxton's Breakfast Plate",
+   "p": 15.65,
+   "k": "main",
+   "c": [
+    "brunch"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Buffalo Cauliflower",
+   "p": 11.75,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Monkey Bread",
+   "p": 9.95,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "taste": "sweet"
+  },
+  {
+   "n": "Spinach Dip",
+   "p": 16.85,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Creamy Caesar",
+   "p": 11.15,
+   "k": "side",
+   "c": [
+    "burger",
+    "plate",
+    "pasta"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Tater Tots!",
+   "p": 4.55,
+   "k": "side",
+   "c": [
+    "burger",
+    "brunch"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Fruit",
+   "p": 5.15,
+   "k": "side",
+   "c": [
+    "brunch"
+   ],
+   "meal": "am",
+   "pop": 2
+  },
+  {
+   "n": "Bistro Cookie",
+   "p": 11.65,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Banana Pudding",
+   "p": 8.45,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Flourless Chocolate Cake",
+   "p": 10.95,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Strawberry Lemonade",
+   "p": 4.35,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Arnold Palmer",
+   "p": 3.95,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Iced Tea",
+   "p": 3.95,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Coke",
+   "p": 3.95,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Coffee",
+   "p": 3.75,
+   "k": "drink",
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Orange Juice",
+   "p": 4.55,
+   "k": "drink",
+   "meal": "am",
+   "pop": 2
+  }
+ ]
+}

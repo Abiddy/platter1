@@ -1,0 +1,157 @@
+{
+ "slug": "santouka-torrance",
+ "name": "Hokkaido Ramen Santouka",
+ "addr": "3525 W Carson St (Mitsuwa)",
+ "city": "Torrance, CA",
+ "lat": 33.832403,
+ "lng": -118.348393,
+ "website": "",
+ "doordash": "https://order.online/store/-1102945/",
+ "cuisine": "Japanese ramen",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "ramen",
+   "label": "Ramen",
+   "emoji": "🍜"
+  },
+  {
+   "id": "bowl",
+   "label": "Rice bowls",
+   "emoji": "🍚"
+  }
+ ],
+ "items": [
+  {
+   "n": "Salt Ramen",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Soy Sauce Ramen",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Miso Ramen",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Spicy Miso Ramen",
+   "p": 18.6,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Char Siu Shio Ramen",
+   "p": 21.0,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Toroniku Salt Ramen",
+   "p": 21.6,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Toroniku Spicy Miso Ramen",
+   "p": 22.2,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Sake Ikura Rice Bowl",
+   "p": 11.0,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Chashu Rice Bowl",
+   "p": 10.0,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Negi Rice Bowl",
+   "p": 7.0,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Mentaiko Rice Bowl",
+   "p": 11.0,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 2,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Flavored Egg",
+   "p": 3.25,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Toroniku Dish",
+   "p": 12.5,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3
+  }
+ ],
+ "max": 14
+}

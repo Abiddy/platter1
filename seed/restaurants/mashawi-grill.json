@@ -1,0 +1,208 @@
+{
+ "slug": "mashawi-grill",
+ "name": "Mashawi Grill",
+ "addr": "25362 Crenshaw Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.7927,
+ "lng": -118.3301,
+ "website": "",
+ "doordash": "https://order.online/store/-45030/",
+ "cuisine": "Mediterranean · Kebabs",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "wrap",
+   "label": "Wraps",
+   "emoji": "🌯"
+  },
+  {
+   "id": "kebab",
+   "label": "Kebab plates",
+   "emoji": "🍢"
+  }
+ ],
+ "items": [
+  {
+   "n": "Falafel Wrap",
+   "p": 13.15,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Kebob Wrap",
+   "p": 13.85,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Gyro Wrap",
+   "p": 14.75,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Shawarma Wrap",
+   "p": 14.35,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Beef Kefta Wrap",
+   "p": 13.85,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chicken Kebob Plate (Half)",
+   "p": 19.25,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Steak Shish Kebob Plate (Half)",
+   "p": 21.0,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Shawarma Plate",
+   "p": 19.85,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Gyro Plate",
+   "p": 20.95,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Gyro & Chicken Shawarma Combo Plate",
+   "p": 21.9,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Falafel Plate",
+   "p": 19.45,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Salmon Plate",
+   "p": 22.75,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 2,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Hummus",
+   "p": 7.85,
+   "k": "side",
+   "pop": 5,
+   "share": true,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Garlic Fries",
+   "p": 8.5,
+   "k": "side",
+   "pop": 4,
+   "share": true,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Fries",
+   "p": 7.85,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Falafel (4)",
+   "p": 9.5,
+   "k": "side",
+   "pop": 3,
+   "share": true,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Fattoush Salad (Half)",
+   "p": 15.85,
+   "k": "side",
+   "c": [
+    "kebab"
+   ],
+   "pop": 3,
+   "share": true,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Soft Drink",
+   "p": 3.5,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Bottled Water",
+   "p": 2.0,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

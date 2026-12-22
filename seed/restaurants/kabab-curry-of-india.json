@@ -1,0 +1,289 @@
+{
+ "slug": "kabab-curry-of-india",
+ "name": "Kabab Curry of India",
+ "addr": "25332 Crenshaw Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.7935,
+ "lng": -118.33,
+ "website": "",
+ "doordash": "https://order.online/store/-15479/",
+ "cuisine": "Indian",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "curry",
+   "label": "Curries",
+   "emoji": "🍛"
+  },
+  {
+   "id": "bbq",
+   "label": "Tandoori",
+   "emoji": "🍢"
+  },
+  {
+   "id": "biryani",
+   "label": "Biryani",
+   "emoji": "🍚"
+  },
+  {
+   "id": "veg",
+   "label": "Vegetarian",
+   "emoji": "🥬"
+  }
+ ],
+ "items": [
+  {
+   "n": "Chicken Tikka Masala",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 5
+  },
+  {
+   "n": "Butter Chicken (Makhani)",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 5
+  },
+  {
+   "n": "Chicken Korma",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 3
+  },
+  {
+   "n": "Chicken Vindaloo",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Lamb Tikka Masala",
+   "p": 20.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 4
+  },
+  {
+   "n": "Goat Curry",
+   "p": 22.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 3
+  },
+  {
+   "n": "Saag Paneer",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "needs": "carb",
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chana Masala",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Daal Makhani",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Biryani",
+   "p": 16.99,
+   "k": "main",
+   "c": [
+    "biryani"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Lamb Biryani",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "biryani"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Vegetable Biryani",
+   "p": 11.99,
+   "k": "main",
+   "c": [
+    "biryani",
+    "veg"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Tandoori Chicken (Half)",
+   "p": 19.99,
+   "k": "main",
+   "c": [
+    "bbq"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Tikka Kabab",
+   "p": 19.99,
+   "k": "main",
+   "c": [
+    "bbq"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Lamb Sheekh Kabab",
+   "p": 24.99,
+   "k": "main",
+   "c": [
+    "bbq"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Naan",
+   "p": 4.99,
+   "k": "side",
+   "carb": true,
+   "pop": 4
+  },
+  {
+   "n": "Garlic Naan",
+   "p": 5.99,
+   "k": "side",
+   "carb": true,
+   "share": true,
+   "pop": 5
+  },
+  {
+   "n": "Plain Rice",
+   "p": 5.99,
+   "k": "side",
+   "c": [
+    "curry",
+    "veg",
+    "bbq"
+   ],
+   "carb": true,
+   "pop": 3
+  },
+  {
+   "n": "Vegetable Samosa (2)",
+   "p": 6.99,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Vegetable Pakoras",
+   "p": 6.99,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Raita",
+   "p": 5.99,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Gulab Jamun",
+   "p": 6.99,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Mango Kulfi",
+   "p": 6.99,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Kheer",
+   "p": 6.99,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Mango Lassi",
+   "p": 6.99,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Indian Masala Tea",
+   "p": 4.25,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Soft Drink",
+   "p": 2.99,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "slug": "local-kitchen-torrance",
+ "name": "Local Kitchen",
+ "addr": "1321 Sartori Ave",
+ "city": "Torrance, CA",
+ "lat": 33.835,
+ "lng": -118.315,
+ "website": "https://www.toasttab.com/local/order/local-kitchen-1321-sartori-ave",
+ "doordash": "",
+ "cuisine": "American · Bar & grill",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "burger",
+   "label": "Burgers",
+   "emoji": "🍔"
+  },
+  {
+   "id": "sandwich",
+   "label": "Sandwiches",
+   "emoji": "🥪"
+  },
+  {
+   "id": "tacos",
+   "label": "Tacos",
+   "emoji": "🌮"
+  },
+  {
+   "id": "plate",
+   "label": "Plates",
+   "emoji": "🍽️"
+  },
+  {
+   "id": "breakfast",
+   "label": "Breakfast",
+   "emoji": "🍳"
+  }
+ ],
+ "items": [
+  {
+   "n": "Tavern Burger",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "BBQ Chophouse Burger",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Patty Melt",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Philly Cheesesteak",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "sandwich"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Club",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "sandwich"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Tri Tip Au Jus",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "sandwich"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Buffalo Chicken Sandwich",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "sandwich"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Fish Tacos",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Steak Tacos",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Fish and Chips",
+   "p": 19.95,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Chicken & Waffles",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Tavern Mac & Cheese",
+   "p": 16.5,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "BBQ Ribs",
+   "p": 25.95,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Pan Seared Salmon",
+   "p": 24.95,
+   "k": "main",
+   "c": [
+    "plate"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Tavern Breakfast Burrito",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "Belgian Waffle",
+   "p": 9.95,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "taste": "sweet",
+   "pop": 3
+  },
+  {
+   "n": "Sweet Potato Fries",
+   "p": 6.95,
+   "k": "side",
+   "c": [
+    "burger",
+    "sandwich"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Side Fries",
+   "p": 6.5,
+   "k": "side",
+   "c": [
+    "burger",
+    "sandwich",
+    "plate"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Side Onion Rings",
+   "p": 6.96,
+   "k": "side",
+   "c": [
+    "burger",
+    "sandwich"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Wyatts Wings",
+   "p": 15.95,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Giant Pretzel W Cheese",
+   "p": 16.45,
+   "k": "side",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Tomato Bisque Cup",
+   "p": 4.95,
+   "k": "side",
+   "c": [
+    "sandwich",
+    "plate"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chips and Salsa",
+   "p": 7.95,
+   "k": "side",
+   "c": [
+    "tacos"
+   ],
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chocolate Chunk Skillet",
+   "p": 9.0,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Chocolate Brownie Sundae",
+   "p": 10.0,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Strawberry Poundcake",
+   "p": 10.0,
+   "k": "dessert",
+   "pop": 3
+  }
+ ]
+}

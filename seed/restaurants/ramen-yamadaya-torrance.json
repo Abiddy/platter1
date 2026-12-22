@@ -1,0 +1,253 @@
+{
+ "slug": "ramen-yamadaya-torrance",
+ "name": "Ramen Yamadaya",
+ "addr": "3118 W 182nd St",
+ "city": "Torrance, CA",
+ "lat": 33.865,
+ "lng": -118.326,
+ "website": "",
+ "doordash": "https://order.online/store/-30430/",
+ "cuisine": "Japanese ramen",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "ramen",
+   "label": "Ramen",
+   "emoji": "🍜"
+  },
+  {
+   "id": "bowl",
+   "label": "Rice bowls",
+   "emoji": "🍚"
+  },
+  {
+   "id": "roll",
+   "label": "Sushi rolls",
+   "emoji": "🍣"
+  }
+ ],
+ "items": [
+  {
+   "n": "Yamadaya Tonkotsu",
+   "p": 19.75,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Tonkotsu Spicy Ramen",
+   "p": 17.45,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Tonkotsu Shoyu",
+   "p": 17.45,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Tonkotsu Miso",
+   "p": 18.35,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Kakuni Shoyu",
+   "p": 19.4,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Premium Chicken Ramen",
+   "p": 18.25,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Tsukemen",
+   "p": 18.25,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Garlic Ramen",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Vegan Ramen",
+   "p": 18.25,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Katsu Curry Bowl",
+   "p": 19.8,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Teriyaki Bowl",
+   "p": 17.35,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chashu Bowl",
+   "p": 14.95,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Karaage Chicken",
+   "p": 10.72,
+   "k": "side",
+   "pop": 5,
+   "share": true
+  },
+  {
+   "n": "Beef Gyoza",
+   "p": 8.95,
+   "k": "side",
+   "pop": 4,
+   "share": true
+  },
+  {
+   "n": "Spam Musubi",
+   "p": 6.75,
+   "k": "side",
+   "pop": 4
+  },
+  {
+   "n": "Yamadaya Bun",
+   "p": 7.85,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Takoyaki",
+   "p": 9.45,
+   "k": "side",
+   "pop": 3,
+   "share": true,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Edamame",
+   "p": 8.65,
+   "k": "side",
+   "pop": 3,
+   "share": true,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "California Roll (8pc)",
+   "p": 7.95,
+   "k": "side",
+   "pop": 3,
+   "share": true,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Small Salad",
+   "p": 6.23,
+   "k": "side",
+   "c": [
+    "bowl"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Taiyaki (2)",
+   "p": 8.36,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Green Tea Cheesecake",
+   "p": 7.95,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Calpico Water",
+   "p": 4.0,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Iced Green Tea",
+   "p": 4.0,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Soda",
+   "p": 3.0,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Lemonade",
+   "p": 3.5,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}
