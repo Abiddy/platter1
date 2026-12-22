@@ -1,0 +1,204 @@
+{
+ "slug": "saffron-mediterranean-lawndale",
+ "name": "Saffron Mediterranean Grill",
+ "addr": "16711 Hawthorne Blvd",
+ "city": "Lawndale, CA",
+ "lat": 33.8836,
+ "lng": -118.3524,
+ "website": "https://www.toasttab.com/local/order/saffronlawndale",
+ "doordash": "",
+ "cuisine": "Mediterranean · Lebanese",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "kebab",
+   "label": "Kebab plates",
+   "emoji": "🍢"
+  },
+  {
+   "id": "wrap",
+   "label": "Wraps & bowls",
+   "emoji": "🌯"
+  }
+ ],
+ "items": [
+  {
+   "n": "Chicken Kebab Plate",
+   "p": 20.0,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Kefta Kebab Plate",
+   "p": 23.0,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Lamb Kebab Plate",
+   "p": 25.0,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chicken Shawarma Plate",
+   "p": 19.0,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Beef & Lamb Shawarma Plate",
+   "p": 19.0,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Falafel Plate",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "kebab"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Shawarma Wrap",
+   "p": 19.0,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Gyro Wrap",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Falafel Wrap",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Shawarma Bowl",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Shawarma Fries",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "wrap"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Hummus",
+   "p": 9.0,
+   "k": "side",
+   "share": true,
+   "pop": 5,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Baba Ghanoush",
+   "p": 7.0,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Warak Inab (Grape Leaves)",
+   "p": 7.0,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Tabbouleh",
+   "p": 7.0,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "French Fries",
+   "p": 7.0,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Shorba Soup",
+   "p": 8.0,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Saffron Mango Smoothie",
+   "p": 6.95,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Homemade Iced Tea",
+   "p": 4.5,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Coke",
+   "p": 2.89,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

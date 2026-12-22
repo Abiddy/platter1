@@ -1,0 +1,151 @@
+{
+ "slug": "on-on-kitchen-torrance",
+ "name": "ON + ON Kitchen",
+ "addr": "1441 W Knox St",
+ "city": "Torrance, CA",
+ "lat": 33.831,
+ "lng": -118.301,
+ "website": "",
+ "doordash": "https://order.online/store/-447175/",
+ "cuisine": "Korean-Japanese bowls",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "bowl",
+   "label": "Rice bowls",
+   "emoji": "🍚"
+  }
+ ],
+ "items": [
+  {
+   "n": "Classic B.B.Q. Beef Bowl",
+   "p": 15.45,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Galbi (Short Ribs) Bowl",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Kimchi Pork Bowl",
+   "p": 16.25,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Nori Salmon Bowl",
+   "p": 18.9,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Fiesta Chicken Bowl",
+   "p": 16.7,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Grilled Chicken Bowl",
+   "p": 13.75,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Spicy Pork Bowl",
+   "p": 15.25,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Veggie Bowl",
+   "p": 12.7,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Gyoza (Dumplings)",
+   "p": 4.45,
+   "k": "side",
+   "pop": 4
+  },
+  {
+   "n": "Shrimp Tempura",
+   "p": 4.95,
+   "k": "side",
+   "pop": 4
+  },
+  {
+   "n": "Chicken Wings",
+   "p": 5.95,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Salmon Chowder Soup",
+   "p": 3.95,
+   "k": "side",
+   "pop": 4
+  },
+  {
+   "n": "Black Sesame Pudding",
+   "p": 4.95,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Almond Black Sesame Caramel Popcorn",
+   "p": 5.45,
+   "k": "dessert",
+   "pop": 2
+  },
+  {
+   "n": "Housemade Lemonade",
+   "p": 5.45,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Fountain Drink",
+   "p": 3.45,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "slug": "nira-indian-torrance",
+ "name": "NIRA Indian Cuisine",
+ "addr": "2404 Sepulveda Blvd Suite B",
+ "city": "Torrance, CA",
+ "lat": 33.8243,
+ "lng": -118.327,
+ "website": "https://toast.app/r/nira-indian-cuisine-2404-sepulveda-blvd-suite-b-90501/order",
+ "doordash": "",
+ "cuisine": "South Indian · Indian",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "curry",
+   "label": "Curries",
+   "emoji": "🍛"
+  },
+  {
+   "id": "biryani",
+   "label": "Biryani",
+   "emoji": "🍚"
+  },
+  {
+   "id": "bbq",
+   "label": "Tandoori & 65",
+   "emoji": "🍢"
+  },
+  {
+   "id": "veg",
+   "label": "Vegetarian",
+   "emoji": "🥬"
+  }
+ ],
+ "items": [
+  {
+   "n": "Chicken Tikka Masala",
+   "p": 22.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Chicken Butter Masala",
+   "p": 21.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Chettinad Curry",
+   "p": 21.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Goat Coconut Curry",
+   "p": 21.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Malabar Fish Curry",
+   "p": 23.99,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 2,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Paneer Butter Masala",
+   "p": 20.99,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Palak Paneer",
+   "p": 21.99,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Channa Masala",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Yellow Dal Tadka",
+   "p": 16.99,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Chukka Biryani",
+   "p": 21.99,
+   "k": "main",
+   "c": [
+    "biryani"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Goat Biryani",
+   "p": 23.99,
+   "k": "main",
+   "c": [
+    "biryani"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Vegetable Biryani",
+   "p": 17.99,
+   "k": "main",
+   "c": [
+    "biryani"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Tandoori Chicken",
+   "p": 19.99,
+   "k": "main",
+   "c": [
+    "bbq"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken 65",
+   "p": 17.99,
+   "k": "main",
+   "c": [
+    "bbq"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Garlic Naan",
+   "p": 4.99,
+   "k": "side",
+   "carb": true,
+   "share": true,
+   "pop": 5
+  },
+  {
+   "n": "Naan",
+   "p": 3.99,
+   "k": "side",
+   "carb": true,
+   "pop": 3
+  },
+  {
+   "n": "Cheese Naan",
+   "p": 5.99,
+   "k": "side",
+   "carb": true,
+   "pop": 3
+  },
+  {
+   "n": "Onion Pakoda",
+   "p": 9.99,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Gobi 65",
+   "p": 12.99,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Yogurt Raita",
+   "p": 3.99,
+   "k": "side",
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Gulab Jamun",
+   "p": 3.99,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Rasamalai",
+   "p": 3.99,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Carrot Halwa",
+   "p": 3.99,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Mango Lassi",
+   "p": 7.49,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Cucumber Mint Lemonade",
+   "p": 6.49,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Thumbs Up",
+   "p": 3.99,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Maazda, Mango",
+   "p": 5.99,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

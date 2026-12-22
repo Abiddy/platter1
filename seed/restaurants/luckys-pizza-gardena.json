@@ -1,0 +1,174 @@
+{
+ "slug": "luckys-pizza-gardena",
+ "name": "Lucky's Pizza",
+ "addr": "1373 W Redondo Beach Blvd",
+ "city": "Gardena, CA",
+ "lat": 33.892,
+ "lng": -118.299,
+ "website": "",
+ "doordash": "https://order.online/store/lucky-s-pizza-gardena-33401597",
+ "cuisine": "Pizza",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "pizza",
+   "label": "Pizza",
+   "emoji": "🍕"
+  }
+ ],
+ "items": [
+  {
+   "n": "10\" Pepperoni",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "10\" Cheese",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "10\" Margherita",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "10\" Hawaiian",
+   "p": 14.5,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "10\" Supreme",
+   "p": 16.5,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "10\" Meat Lovers",
+   "p": 16.5,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "10\" Spicy BBQ Chicken",
+   "p": 15.0,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "10\" Buffalo Chicken",
+   "p": 15.0,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "10\" Veggie",
+   "p": 15.0,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Build your Own 18\"",
+   "p": 27.0,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Garlic Bread",
+   "p": 5.0,
+   "k": "side",
+   "share": true,
+   "pop": 5,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "House Salad",
+   "p": 5.99,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Tiramisu",
+   "p": 8.0,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "NY Style Cheesecake",
+   "p": 6.0,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Coke Can",
+   "p": 2.0,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Dr Pepper Can",
+   "p": 2.0,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Sprite Can",
+   "p": 2.0,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

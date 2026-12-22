@@ -1,0 +1,204 @@
+{
+ "slug": "toast-and-yolk-lawndale",
+ "name": "Toast & Yolk",
+ "addr": "16711 Hawthorne Blvd",
+ "city": "Lawndale, CA",
+ "lat": 33.8834,
+ "lng": -118.3526,
+ "website": "",
+ "doordash": "https://order.online/store/-32543043",
+ "cuisine": "Breakfast sandwiches · Bowls",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "sando",
+   "label": "Egg sandwiches",
+   "emoji": "🥪"
+  },
+  {
+   "id": "bowl",
+   "label": "Bowls & toasts",
+   "emoji": "🥣"
+  }
+ ],
+ "items": [
+  {
+   "n": "Americana",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Classic",
+   "p": 11.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Country Boy",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Mahalo",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chicken and Waffles",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Thee Chicken Sando",
+   "p": 16.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "El Valiente",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Vegan Classic",
+   "p": 11.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Americana Bowl",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Casablanca Bowl",
+   "p": 15.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Smothered Chicken Toast",
+   "p": 15.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Guac Toast (Vegan)",
+   "p": 10.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Tots",
+   "p": 5.0,
+   "k": "side",
+   "pop": 5,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Garlic Parmesan Tots",
+   "p": 6.0,
+   "k": "side",
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Truffle Tots",
+   "p": 8.0,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Churro Waffle Bites",
+   "p": 5.0,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Vietnamese Iced Coffee",
+   "p": 7.0,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Strawberry Hibiscus Lemonade",
+   "p": 5.0,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Cold Brew",
+   "p": 4.0,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Matcha Latte",
+   "p": 7.0,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Simply OJ",
+   "p": 5.0,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "slug": "fiesta-grill-torrance",
+ "name": "Fiesta Grill",
+ "addr": "1153 W Carson St",
+ "city": "Torrance, CA",
+ "lat": 33.831,
+ "lng": -118.295,
+ "website": "",
+ "doordash": "https://order.online/store/-259508/",
+ "cuisine": "Persian",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "kabob",
+   "label": "Kabob plates",
+   "emoji": "🍢"
+  },
+  {
+   "id": "stew",
+   "label": "Persian stews",
+   "emoji": "🍲"
+  },
+  {
+   "id": "sando",
+   "label": "Sandwiches",
+   "emoji": "🥙"
+  }
+ ],
+ "items": [
+  {
+   "n": "Beef Koobideh Plate",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "kabob"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Chicken Koobideh Plate",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "kabob"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Boneless Chicken Kabob",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "kabob"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Barg (Filet Mignon)",
+   "p": 25.95,
+   "k": "main",
+   "c": [
+    "kabob"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chicken Shish Kabob",
+   "p": 21.95,
+   "k": "main",
+   "c": [
+    "kabob"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Shrimp Kabob",
+   "p": 24.95,
+   "k": "main",
+   "c": [
+    "kabob"
+   ],
+   "pop": 2,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Vegetables Kabob",
+   "p": 14.95,
+   "k": "main",
+   "c": [
+    "kabob"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Ghorme Sabzi",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "stew"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Gheimeh Bademjan",
+   "p": 19.95,
+   "k": "main",
+   "c": [
+    "stew"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Fesenjan",
+   "p": 20.95,
+   "k": "main",
+   "c": [
+    "stew"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Lamb Shank A",
+   "p": 20.95,
+   "k": "main",
+   "c": [
+    "stew"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Beef Koobideh Sandwich",
+   "p": 14.95,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Koobideh Sandwich",
+   "p": 14.95,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Cutlet Sandwich",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Olivieh Salad Sandwich",
+   "p": 14.95,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Falafel Wrap",
+   "p": 14.95,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Tahdig (Crispy Rice)",
+   "p": 6.95,
+   "k": "side",
+   "c": [
+    "kabob",
+    "stew"
+   ],
+   "share": true,
+   "pop": 5
+  },
+  {
+   "n": "Shirazi Salad",
+   "p": 8.95,
+   "k": "side",
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Kashke Bademjan",
+   "p": 11.95,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Must-O-Khiar",
+   "p": 9.95,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Dolmeh (6 Pieces)",
+   "p": 10.45,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Ashe Reshteh",
+   "p": 12.95,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Baklava (2 Pieces)",
+   "p": 4.95,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Doogh",
+   "p": 3.45,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Hot Tea",
+   "p": 2.5,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Soft Drink",
+   "p": 2.5,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "slug": "wahoos-fish-taco-torrance",
+ "name": "Wahoo's Fish Taco",
+ "addr": "3556 Torrance Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.8361,
+ "lng": -118.359,
+ "website": "",
+ "doordash": "https://order.online/store/WahoosFishTaco-10518",
+ "cuisine": "Mexican · Fish tacos",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "mex",
+   "label": "Tacos & burritos",
+   "emoji": "🌮"
+  },
+  {
+   "id": "bowl",
+   "label": "Bowls",
+   "emoji": "🥣"
+  }
+ ],
+ "items": [
+  {
+   "n": "Two Ensenada Tacos Entree",
+   "p": 13.65,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 5,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Street Taco Combo",
+   "p": 13.65,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Crispy Fish Sandwich",
+   "p": 12.5,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Banzai Burrito",
+   "p": 13.1,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Hawaiian Burrito",
+   "p": 14.1,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Girlfriends California Burrito",
+   "p": 12.95,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Scream'n Burrito",
+   "p": 12.75,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 2,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Banzai Bowl",
+   "p": 13.75,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Wahoo's Bowl",
+   "p": 13.75,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Maui Bowl",
+   "p": 15.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Wahoo's Salad",
+   "p": 13.75,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 2
+  },
+  {
+   "n": "Chips Salsa & Guacamole",
+   "p": 6.5,
+   "k": "side",
+   "share": true,
+   "pop": 5,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Maui Onion Rings",
+   "p": 7.25,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Tacos de Papa",
+   "p": 9.4,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Taquitos",
+   "p": 8.95,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Churro Chips",
+   "p": 4.99,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Brownie",
+   "p": 3.5,
+   "k": "dessert",
+   "pop": 2
+  },
+  {
+   "n": "Regular Fountain Drink",
+   "p": 3.1,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Brewed Iced Tea",
+   "p": 3.1,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Poppi Strawberry Lemon",
+   "p": 3.85,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

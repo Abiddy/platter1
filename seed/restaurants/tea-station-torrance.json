@@ -1,0 +1,187 @@
+{
+ "slug": "tea-station-torrance",
+ "name": "Tea Station",
+ "addr": "4620 Del Amo Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.847,
+ "lng": -118.36,
+ "website": "",
+ "doordash": "https://order.online/store/-24950808",
+ "cuisine": "Taiwanese · Boba",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "tw",
+   "label": "Taiwanese rice plates",
+   "emoji": "🍚"
+  },
+  {
+   "id": "snack",
+   "label": "Taiwanese snacks",
+   "emoji": "🍗"
+  }
+ ],
+ "items": [
+  {
+   "n": "Pork Stew Rice",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "tw"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Three Flavored Chicken Rice",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "tw"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Popcorn Chicken Rice",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "tw"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Taiwanese Sausage Rice",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "tw"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Beef Don Rice",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "tw"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Teriyaki Chicken Rice",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "tw"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Fried Tofu Rice",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "tw"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Popcorn Chicken",
+   "p": 10.0,
+   "k": "main",
+   "c": [
+    "snack"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Fried Sesame Balls (12)",
+   "p": 9.5,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Plum Sweet Potato Fries",
+   "p": 9.0,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Fried Egg Roll (6)",
+   "p": 9.0,
+   "k": "side",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Fried Squid Balls",
+   "p": 10.0,
+   "k": "side",
+   "share": true,
+   "pop": 2,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Honey Toast",
+   "p": 6.25,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Red Bean Soup with Rice Balls",
+   "p": 8.75,
+   "k": "dessert",
+   "pop": 2
+  },
+  {
+   "n": "Milk Tea",
+   "p": 6.5,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Brown Sugar Boba Fresh Milk",
+   "p": 8.0,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Thai Tea",
+   "p": 7.25,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Lychee Green Tea",
+   "p": 7.0,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Taro Milk Drink",
+   "p": 7.25,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Mango Snow Ice",
+   "p": 7.75,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

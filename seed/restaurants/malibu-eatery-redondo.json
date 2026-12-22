@@ -1,0 +1,213 @@
+{
+ "slug": "malibu-eatery-redondo",
+ "name": "Malibu Eatery",
+ "addr": "725 N Pacific Coast Hwy",
+ "city": "Redondo Beach, CA",
+ "lat": 33.856,
+ "lng": -118.39,
+ "website": "",
+ "doordash": "https://order.online/store/-2210/",
+ "cuisine": "Healthy · Bowls & salads",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "bowl",
+   "label": "Bowls & salads",
+   "emoji": "🥗"
+  },
+  {
+   "id": "sando",
+   "label": "Burgers & wraps",
+   "emoji": "🌯"
+  }
+ ],
+ "items": [
+  {
+   "n": "California Bowl",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Baja Bowl",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Street Corn Bowl",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Keto Bonsai Bowl",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Avocado + Arugula Salad",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 5,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Kale and Quinoa Salad",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chopped Greek Salad",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "bowl"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Grass-Fed Barn Burger",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Avo Wrap",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Sriracha Steak Wrap",
+   "p": 15.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Salmon Market Wrap",
+   "p": 17.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "L.A.'s Best Fish Sandwich",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Veggie Garden Burger",
+   "p": 12.0,
+   "k": "main",
+   "c": [
+    "sando"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Sweet Potato Fries",
+   "p": 7.0,
+   "k": "side",
+   "c": [
+    "sando"
+   ],
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Sea Salt French Fries",
+   "p": 7.0,
+   "k": "side",
+   "c": [
+    "sando"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Hummus & Pita",
+   "p": 7.0,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Gourmet Chocolate Chip Cookie",
+   "p": 3.0,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Pure Leaf Raspberry Iced Tea",
+   "p": 4.5,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "San Pellegrino Sparkling Water",
+   "p": 4.0,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "slug": "saigon-eatery-torrance",
+ "name": "Saigon Eatery",
+ "addr": "20527 S Western Ave",
+ "city": "Torrance, CA",
+ "lat": 33.847,
+ "lng": -118.309,
+ "website": "",
+ "doordash": "https://order.online/store/-1008176/",
+ "cuisine": "Vietnamese · Pho & banh mi",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "pho",
+   "label": "Pho",
+   "emoji": "🍜"
+  },
+  {
+   "id": "street",
+   "label": "Street food",
+   "emoji": "🥖"
+  }
+ ],
+ "items": [
+  {
+   "n": "Special Beef Pho",
+   "p": 15.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Beef Pho",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Oxtail Pho",
+   "p": 16.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Pho Filet Mignon",
+   "p": 16.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chicken Pho",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Shrimp Pho",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 2,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Banh Mi",
+   "p": 12.0,
+   "k": "main",
+   "c": [
+    "street"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Garlic Noodles",
+   "p": 15.0,
+   "k": "main",
+   "c": [
+    "street"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Rice Plate",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "street"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Vermicelli Noodle",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "street"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Saigon Fries",
+   "p": 15.0,
+   "k": "main",
+   "c": [
+    "street"
+   ],
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Eggrolls",
+   "p": 8.0,
+   "k": "side",
+   "share": true,
+   "pop": 5
+  },
+  {
+   "n": "Summer Rolls",
+   "p": 9.0,
+   "k": "side",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Spring Rolls",
+   "p": 8.0,
+   "k": "side",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Saigon Wings (5)",
+   "p": 9.0,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Golden Bao (2)",
+   "p": 9.0,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Vietnamese Iced Coffee",
+   "p": 4.5,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Thai Iced Tea",
+   "p": 5.0,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Strawberry Hibiscus Tea",
+   "p": 5.0,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Lemonade",
+   "p": 4.45,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "slug": "northern-cafe-gardena",
+ "name": "Northern Cafe",
+ "addr": "15486 S Western Ave",
+ "city": "Gardena, CA",
+ "lat": 33.8935,
+ "lng": -118.309,
+ "website": "",
+ "doordash": "https://order.online/en-CA/store/northern-cafe-gardena-1343561",
+ "cuisine": "Chinese · Dumplings & noodles",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "dumpling",
+   "label": "Dumplings",
+   "emoji": "🥟"
+  },
+  {
+   "id": "noodle",
+   "label": "Hand-pulled noodles",
+   "emoji": "🍜"
+  },
+  {
+   "id": "wok",
+   "label": "Wok dishes",
+   "emoji": "🥢"
+  }
+ ],
+ "items": [
+  {
+   "n": "Juicy Pork Dumplings (10)",
+   "p": 14.99,
+   "k": "main",
+   "c": [
+    "dumpling"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Pork Wonton w/ Chili Oil (10)",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "dumpling"
+   ],
+   "pop": 5,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Chive, Pork & Shrimp Dumplings (10)",
+   "p": 14.99,
+   "k": "main",
+   "c": [
+    "dumpling"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Steamed Vegetable Dumplings (10)",
+   "p": 14.99,
+   "k": "main",
+   "c": [
+    "dumpling"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Beef Roll",
+   "p": 15.5,
+   "k": "main",
+   "c": [
+    "dumpling"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "House Special Beef Noodle Soup",
+   "p": 17.5,
+   "k": "main",
+   "c": [
+    "noodle"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Spicy Beef Noodle Soup",
+   "p": 17.5,
+   "k": "main",
+   "c": [
+    "noodle"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Tomato Beef Noodle Soup w/ Fried Egg",
+   "p": 17.99,
+   "k": "main",
+   "c": [
+    "noodle"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Dan Dan Noodle",
+   "p": 16.99,
+   "k": "main",
+   "c": [
+    "noodle"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Oil Spill Noodle",
+   "p": 15.99,
+   "k": "main",
+   "c": [
+    "noodle"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Chicken Chow Mein",
+   "p": 15.99,
+   "k": "main",
+   "c": [
+    "noodle"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Kung Bao Chicken",
+   "p": 17.5,
+   "k": "main",
+   "c": [
+    "wok"
+   ],
+   "needs": "carb",
+   "pop": 3
+  },
+  {
+   "n": "Orange Chicken",
+   "p": 17.5,
+   "k": "main",
+   "c": [
+    "wok"
+   ],
+   "needs": "carb",
+   "pop": 3
+  },
+  {
+   "n": "Mapo Tofu",
+   "p": 14.5,
+   "k": "main",
+   "c": [
+    "wok"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Rice",
+   "p": 2.5,
+   "k": "side",
+   "c": [
+    "wok"
+   ],
+   "carb": true,
+   "pop": 2
+  },
+  {
+   "n": "Scallion Pancake",
+   "p": 9.5,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chinese Cucumber Salad",
+   "p": 9.5,
+   "k": "side",
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Lamb Skewer",
+   "p": 10.99,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Vege Spring Rolls",
+   "p": 12.5,
+   "k": "side",
+   "share": true,
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Fried Sesame Balls (6)",
+   "p": 8.99,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Classic Coke",
+   "p": 3.0,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Sprite",
+   "p": 3.0,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

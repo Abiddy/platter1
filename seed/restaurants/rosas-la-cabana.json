@@ -1,0 +1,255 @@
+{
+ "slug": "rosas-la-cabana",
+ "name": "Rosas La Cabana",
+ "addr": "24403 Hawthorne Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.793,
+ "lng": -118.353,
+ "website": "",
+ "doordash": "https://order.online/store/-28394360/",
+ "cuisine": "Mexican · Family",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "mex",
+   "label": "Combos & plates",
+   "emoji": "🌮"
+  },
+  {
+   "id": "burrito",
+   "label": "Burritos",
+   "emoji": "🌯"
+  },
+  {
+   "id": "breakfast",
+   "label": "Breakfast",
+   "emoji": "🍳"
+  }
+ ],
+ "items": [
+  {
+   "n": "Two Cheese Enchiladas",
+   "p": 15.3,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "One Enchilada & One Taco",
+   "p": 17.1,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Two Carne Asada Tacos",
+   "p": 16.5,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chile Verde Plate",
+   "p": 17.94,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Carnitas Plate",
+   "p": 17.94,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chicken Mole",
+   "p": 19.5,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Birria",
+   "p": 18.3,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Camarones a La Diabla",
+   "p": 18.9,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood",
+    "spicy"
+   ]
+  },
+  {
+   "n": "Taco Burrito",
+   "p": 19.14,
+   "k": "main",
+   "c": [
+    "burrito"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Carne Asada Burrito",
+   "p": 14.34,
+   "k": "main",
+   "c": [
+    "burrito"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chimichanga",
+   "p": 16.74,
+   "k": "main",
+   "c": [
+    "burrito"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Bean & Cheese Burrito",
+   "p": 7.5,
+   "k": "main",
+   "c": [
+    "burrito"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Breakfast Burrito",
+   "p": 12.3,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "Chilaquiles",
+   "p": 15.54,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Huevos Rancheros",
+   "p": 16.5,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Guacamole",
+   "p": 7.14,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Albondigas",
+   "p": 7.5,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Tortilla Soup",
+   "p": 8.1,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Chips & Cheese",
+   "p": 9.9,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Churros",
+   "p": 2.34,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Flan",
+   "p": 5.1,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Sopapilla",
+   "p": 7.14,
+   "k": "dessert",
+   "pop": 2
+  },
+  {
+   "n": "Horchata",
+   "p": 4.2,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Agua De Jamaica",
+   "p": 4.2,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Coke",
+   "p": 4.2,
+   "k": "drink",
+   "pop": 2
+  },
+  {
+   "n": "Coffee",
+   "p": 4.2,
+   "k": "drink",
+   "meal": "am",
+   "pop": 2
+  }
+ ]
+}

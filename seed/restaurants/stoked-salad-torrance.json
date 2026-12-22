@@ -1,0 +1,135 @@
+{
+ "slug": "stoked-salad-torrance",
+ "name": "Stoked Salad",
+ "addr": "970 W 190th St Unit C2",
+ "city": "Torrance, CA",
+ "lat": 33.8582,
+ "lng": -118.293,
+ "website": "https://toast.app/r/stokesalad/order",
+ "doordash": "",
+ "cuisine": "Poke · Salads",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "poke",
+   "label": "Poke bowls",
+   "emoji": "🐟"
+  },
+  {
+   "id": "salad",
+   "label": "Salads & wraps",
+   "emoji": "🥗"
+  }
+ ],
+ "items": [
+  {
+   "n": "Best Mate 2.0 Poke Bowl",
+   "p": 17.9,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 5,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Curl Curl Poke Bowl",
+   "p": 17.9,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Yin Yang Poke Bowl",
+   "p": 17.9,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Poke Burrito",
+   "p": 17.5,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Barrenjoey Salad",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "salad"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Noosa Salad",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "salad"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Kingswood Salad",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "salad"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Crunch Wrap",
+   "p": 15.9,
+   "k": "main",
+   "c": [
+    "salad"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Mango House Soda",
+   "p": 4.5,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Strawberry Dragonfruit House Soda",
+   "p": 4.5,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Pressed Juice, Daily Citrus",
+   "p": 7.0,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Iced Americano",
+   "p": 4.5,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

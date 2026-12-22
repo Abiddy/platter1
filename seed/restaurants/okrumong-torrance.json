@@ -1,0 +1,192 @@
+{
+ "slug": "okrumong-torrance",
+ "name": "Okrumong",
+ "addr": "2814 Sepulveda Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.824,
+ "lng": -118.3422,
+ "website": "https://www.allmenus.com/ca/torrance/395846-okrumong/menu/",
+ "doordash": "",
+ "cuisine": "Korean dessert café · Porridge",
+ "priceNote": "Prices from an older online menu and may have changed.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "porridge",
+   "label": "Porridge",
+   "emoji": "🥣"
+  },
+  {
+   "id": "snow",
+   "label": "Snow bowls",
+   "emoji": "🍧"
+  },
+  {
+   "id": "cafe",
+   "label": "Bakery & tea",
+   "emoji": "🍵"
+  }
+ ],
+ "items": [
+  {
+   "n": "Traditional Red Bean Porridge",
+   "p": 17.45,
+   "k": "main",
+   "c": [
+    "porridge"
+   ],
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Sweet Pumpkin Porridge",
+   "p": 14.95,
+   "k": "main",
+   "c": [
+    "porridge"
+   ],
+   "taste": "sweet",
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Tteokbokki",
+   "p": 18.45,
+   "k": "main",
+   "c": [
+    "porridge"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "OG Snow Bowl with Red Bean",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "snow"
+   ],
+   "taste": "sweet",
+   "share": true,
+   "pop": 5,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Green Snow Bowl with Red Bean",
+   "p": 17.45,
+   "k": "main",
+   "c": [
+    "snow"
+   ],
+   "taste": "sweet",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Oreo Snow Bowl",
+   "p": 18.25,
+   "k": "main",
+   "c": [
+    "snow"
+   ],
+   "taste": "sweet",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Strawberry Snow Bowl",
+   "p": 18.25,
+   "k": "main",
+   "c": [
+    "snow"
+   ],
+   "taste": "sweet",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Fresh Baked Black Rice Cake",
+   "p": 6.25,
+   "k": "side",
+   "c": [
+    "porridge",
+    "cafe"
+   ],
+   "pop": 5,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Garlic Butter Scone",
+   "p": 4.25,
+   "k": "side",
+   "c": [
+    "cafe"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Taiyaki",
+   "p": 4.5,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Basque Cheesecake (Sliced)",
+   "p": 9.75,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Authentic Red Bean Bread",
+   "p": 6.75,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Yuzu (Citron) Tea",
+   "p": 7.5,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Sweet Rice (Sik hye)",
+   "p": 6.95,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Americano",
+   "p": 6.25,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Vietnamese Cold Brew",
+   "p": 9.25,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Royal Milk Tea",
+   "p": 7.5,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

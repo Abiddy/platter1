@@ -1,0 +1,223 @@
+{
+ "slug": "coco-ichibanya-torrance",
+ "name": "Curry House CoCo Ichibanya",
+ "addr": "2455 Sepulveda Blvd Ste C",
+ "city": "Torrance, CA",
+ "lat": 33.824,
+ "lng": -118.325,
+ "website": "https://order.toasttab.com/online/cocoichibanya-torrance",
+ "doordash": "",
+ "cuisine": "Japanese curry",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "curry",
+   "label": "Curry rice",
+   "emoji": "🍛"
+  },
+  {
+   "id": "udon",
+   "label": "Curry udon",
+   "emoji": "🍜"
+  }
+ ],
+ "items": [
+  {
+   "n": "Chicken Cutlet Curry",
+   "p": 15.85,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Pork Cutlet Curry",
+   "p": 15.85,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Double Chicken Cutlet Curry",
+   "p": 20.9,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Fried Chicken Curry",
+   "p": 15.05,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Stewed Beef Curry",
+   "p": 18.55,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Garlic Shrimp Curry",
+   "p": 17.8,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Vegetable Curry",
+   "p": 13.6,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Cheese Curry",
+   "p": 12.3,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Cutlet Omelet Curry",
+   "p": 18.35,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Keema Curry",
+   "p": 11.3,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chicken Cutlet Curry Udon",
+   "p": 14.95,
+   "k": "main",
+   "c": [
+    "udon"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Curry Udon",
+   "p": 9.9,
+   "k": "main",
+   "c": [
+    "udon"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Thin Sliced Beef Curry Udon",
+   "p": 13.9,
+   "k": "main",
+   "c": [
+    "udon"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Garlic Naan",
+   "p": 3.0,
+   "k": "side",
+   "c": [
+    "curry"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Garlic Fries",
+   "p": 3.49,
+   "k": "side",
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Keema Cheese Fries",
+   "p": 5.99,
+   "k": "side",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Teriyaki Fried Chicken",
+   "p": 5.25,
+   "k": "side",
+   "pop": 4
+  },
+  {
+   "n": "Corn Salad",
+   "p": 3.5,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Fried Chicken Salad",
+   "p": 6.75,
+   "k": "side",
+   "pop": 2
+  },
+  {
+   "n": "Mango Lassi",
+   "p": 4.49,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Thai Tea",
+   "p": 3.29,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Coke",
+   "p": 2.29,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Lemonade",
+   "p": 2.29,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

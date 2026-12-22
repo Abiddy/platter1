@@ -1,0 +1,296 @@
+{
+ "slug": "addis-darbar",
+ "name": "Addi's Darbar",
+ "addr": "800 Torrance Blvd",
+ "city": "Redondo Beach, CA",
+ "lat": 33.8335,
+ "lng": -118.383,
+ "website": "https://www.toasttab.com/local/order/addisdarbar",
+ "doordash": "",
+ "cuisine": "Indian",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "curry",
+   "label": "Curries",
+   "emoji": "🍛"
+  },
+  {
+   "id": "bbq",
+   "label": "Tandoori",
+   "emoji": "🍢"
+  },
+  {
+   "id": "biryani",
+   "label": "Biryani",
+   "emoji": "🍚"
+  },
+  {
+   "id": "veg",
+   "label": "Vegetarian",
+   "emoji": "🥬"
+  }
+ ],
+ "items": [
+  {
+   "n": "Butter Chicken",
+   "p": 23.5,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 5
+  },
+  {
+   "n": "Chicken Tikka Masala",
+   "p": 23.95,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 5
+  },
+  {
+   "n": "Chicken Korma",
+   "p": 22.95,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 3
+  },
+  {
+   "n": "Chicken Vindaloo",
+   "p": 22.95,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Lamb Rogan Josh",
+   "p": 23.95,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 3
+  },
+  {
+   "n": "Shrimp Masala",
+   "p": 23.95,
+   "k": "main",
+   "c": [
+    "curry"
+   ],
+   "needs": "carb",
+   "pop": 2,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Saag Paneer",
+   "p": 21.95,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "needs": "carb",
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Butter Paneer",
+   "p": 21.95,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chana Masala",
+   "p": 19.95,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Dal Makhani",
+   "p": 18.5,
+   "k": "main",
+   "c": [
+    "veg"
+   ],
+   "needs": "carb",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Biryani",
+   "p": 22.95,
+   "k": "main",
+   "c": [
+    "biryani"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Lamb Biryani",
+   "p": 24.95,
+   "k": "main",
+   "c": [
+    "biryani"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Tandoori Chicken",
+   "p": 20.95,
+   "k": "main",
+   "c": [
+    "bbq"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Tikka",
+   "p": 21.95,
+   "k": "main",
+   "c": [
+    "bbq"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Garlic Naan",
+   "p": 4.75,
+   "k": "side",
+   "carb": true,
+   "share": true,
+   "pop": 5
+  },
+  {
+   "n": "Naan",
+   "p": 3.95,
+   "k": "side",
+   "carb": true,
+   "pop": 4
+  },
+  {
+   "n": "Butter Garlic Naan",
+   "p": 5.5,
+   "k": "side",
+   "carb": true,
+   "pop": 3
+  },
+  {
+   "n": "Basmati Rice",
+   "p": 5.75,
+   "k": "side",
+   "c": [
+    "curry",
+    "veg",
+    "bbq"
+   ],
+   "carb": true,
+   "pop": 3
+  },
+  {
+   "n": "Veg Samosa",
+   "p": 7.5,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Vegetable Pakoras",
+   "p": 7.5,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Raita",
+   "p": 4.25,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Gulab Jamun",
+   "p": 9.95,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Mango Kulfi",
+   "p": 10.95,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Carrot Halwa",
+   "p": 10.95,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Mango Lassi",
+   "p": 8.95,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Sweet Lassie",
+   "p": 7.95,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Masala Tea",
+   "p": 8.5,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Soda",
+   "p": 5.95,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

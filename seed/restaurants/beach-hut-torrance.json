@@ -1,0 +1,257 @@
+{
+ "slug": "beach-hut-torrance",
+ "name": "The Beach Hut",
+ "addr": "4322 Pacific Coast Hwy",
+ "city": "Torrance, CA",
+ "lat": 33.8045,
+ "lng": -118.352,
+ "website": "",
+ "doordash": "https://order.online/store/-69815",
+ "cuisine": "Hawaiian breakfast & plates",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "breakfast",
+   "label": "Island breakfast",
+   "emoji": "🍳"
+  },
+  {
+   "id": "hawaiian",
+   "label": "Plates & bowls",
+   "emoji": "🌺"
+  },
+  {
+   "id": "burger",
+   "label": "Burgers",
+   "emoji": "🍔"
+  }
+ ],
+ "items": [
+  {
+   "n": "Loco Moco",
+   "p": 15.45,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 5
+  },
+  {
+   "n": "#5 Hawaiian (Portuguese sausage & hash)",
+   "p": 15.95,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "#10 Spam Special",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "#8A Hapa (teriyaki steak & chicken)",
+   "p": 16.0,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Ha-O-Le Special",
+   "p": 13.75,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Breakfast Burrito",
+   "p": 13.75,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "Sweetbread French Toast Special",
+   "p": 13.75,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "taste": "sweet",
+   "pop": 3
+  },
+  {
+   "n": "Plate A (teriyaki chicken, chow fun)",
+   "p": 16.25,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Plate B (teriyaki chicken & steak)",
+   "p": 17.25,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Katsu Plate",
+   "p": 18.25,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chicken Bowl",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Spam Bowl",
+   "p": 13.0,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Saimin Soup",
+   "p": 11.5,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Teriyaki Cheeseburger",
+   "p": 16.25,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Pocho Burger",
+   "p": 16.75,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Musubi",
+   "p": 4.5,
+   "k": "side",
+   "pop": 5
+  },
+  {
+   "n": "Macaroni Salad",
+   "p": 4.5,
+   "k": "side",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Portuguese Sausage (6 pcs)",
+   "p": 4.95,
+   "k": "side",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Hash Browns",
+   "p": 5.25,
+   "k": "side",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "French Fries",
+   "p": 4.95,
+   "k": "side",
+   "c": [
+    "burger"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Onion Rings",
+   "p": 4.95,
+   "k": "side",
+   "c": [
+    "burger"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Hawaiian Sun",
+   "p": 4.0,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Iced Mocha",
+   "p": 4.95,
+   "k": "drink",
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Coffee",
+   "p": 3.75,
+   "k": "drink",
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Soda",
+   "p": 3.95,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

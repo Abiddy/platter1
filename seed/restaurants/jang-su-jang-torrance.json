@@ -1,0 +1,186 @@
+{
+ "slug": "jang-su-jang-torrance",
+ "name": "Jang Su Jang",
+ "addr": "2814 Sepulveda Blvd Ste A",
+ "city": "Torrance, CA",
+ "lat": 33.824,
+ "lng": -118.342,
+ "website": "",
+ "doordash": "https://order.online/store/-31644061/",
+ "cuisine": "Korean · Soon tofu",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "tofu",
+   "label": "Soon tofu",
+   "emoji": "🍲"
+  },
+  {
+   "id": "noodle",
+   "label": "Noodles & dumplings",
+   "emoji": "🥟"
+  },
+  {
+   "id": "rice",
+   "label": "Bibimbap",
+   "emoji": "🍚"
+  }
+ ],
+ "items": [
+  {
+   "n": "Beef Soon Tofu",
+   "p": 20.0,
+   "k": "main",
+   "c": [
+    "tofu"
+   ],
+   "pop": 5,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Seafood Soon Tofu",
+   "p": 20.0,
+   "k": "main",
+   "c": [
+    "tofu"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood",
+    "spicy"
+   ]
+  },
+  {
+   "n": "Kimchi & Beef Soon Tofu",
+   "p": 20.0,
+   "k": "main",
+   "c": [
+    "tofu"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Dumpling Soon Tofu",
+   "p": 20.0,
+   "k": "main",
+   "c": [
+    "tofu"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Vegetable Soon Tofu",
+   "p": 20.0,
+   "k": "main",
+   "c": [
+    "tofu"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Yookgejang",
+   "p": 24.0,
+   "k": "main",
+   "c": [
+    "tofu"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Chicken Kalguksoo",
+   "p": 23.0,
+   "k": "main",
+   "c": [
+    "noodle"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Wang Mandooguk",
+   "p": 23.0,
+   "k": "main",
+   "c": [
+    "noodle"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Buckwheat Mul Naengmyun",
+   "p": 24.0,
+   "k": "main",
+   "c": [
+    "noodle"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Bibimbap",
+   "p": 22.0,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Kimchi Fried Rice",
+   "p": 24.0,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chicken Teriyaki",
+   "p": 29.0,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 2
+  },
+  {
+   "n": "Haemul Pajeon",
+   "p": 28.0,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Japchae",
+   "p": 27.0,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Mul Mandoo",
+   "p": 23.0,
+   "k": "side",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Soda",
+   "p": 3.0,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

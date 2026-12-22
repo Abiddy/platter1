@@ -1,0 +1,237 @@
+{
+ "slug": "pho-south-bay",
+ "name": "Pho South Bay",
+ "addr": "2130 W Redondo Beach Blvd #D",
+ "city": "Torrance, CA",
+ "lat": 33.892,
+ "lng": -118.3237,
+ "website": "https://www.toasttab.com/local/order/pho-south-bay-2130-west-redondo-beach-boulevard-d",
+ "doordash": "",
+ "cuisine": "Vietnamese · Pho",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "pho",
+   "label": "Pho & noodle soup",
+   "emoji": "🍜"
+  },
+  {
+   "id": "rice",
+   "label": "Rice & vermicelli",
+   "emoji": "🍚"
+  },
+  {
+   "id": "noodle",
+   "label": "Stir-fried noodles",
+   "emoji": "🍝"
+  }
+ ],
+ "items": [
+  {
+   "n": "P5 Signature Pho",
+   "p": 17.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "P2 Pho Oxtail",
+   "p": 20.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "P3 Pho Short-Rib",
+   "p": 19.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "P7 Pho Brisket",
+   "p": 17.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "P11 Pho Chicken",
+   "p": 16.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "P12 Veggie & Tofu Pho",
+   "p": 16.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "P1 Spicy Beef Soup",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "N2 Wonton Noodle",
+   "p": 16.0,
+   "k": "main",
+   "c": [
+    "pho"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "V3 Grilled Pork & Egg Roll Vermicelli",
+   "p": 17.0,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "V7 Grilled Chicken Vermicelli",
+   "p": 17.0,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "C1 Pork Chop, Shrimp & Fried Egg",
+   "p": 17.0,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "C7 Shaken Beef Filet Mignon",
+   "p": 20.0,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "C8 Korean BBQ Short-Rib",
+   "p": 21.0,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "S12 Garlic Butter Noodle",
+   "p": 21.0,
+   "k": "main",
+   "c": [
+    "noodle"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "S10 Beef Chow Fun",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "noodle"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "A2 Shrimp Spring Rolls",
+   "p": 11.5,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "A3 Grilled Pork Spring Rolls",
+   "p": 11.5,
+   "k": "side",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "A10 Fried Wonton",
+   "p": 12.0,
+   "k": "side",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "A12 French Fries",
+   "p": 8.0,
+   "k": "side",
+   "share": true,
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Condensed Milk Coffee",
+   "p": 5.5,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Thai Tea",
+   "p": 6.0,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Mango Smoothie",
+   "p": 7.0,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Taro Milk Tea",
+   "p": 6.0,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Soda",
+   "p": 3.0,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

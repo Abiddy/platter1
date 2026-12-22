@@ -1,0 +1,234 @@
+{
+ "slug": "eboshi-ramen-bar",
+ "name": "Eboshi Ramen Bar",
+ "addr": "2383 Lomita Blvd Ste 116",
+ "city": "Lomita, CA",
+ "lat": 33.7975,
+ "lng": -118.3205,
+ "website": "https://order.toasttab.com/online/eboshi-ramen-bar-2383-lomita-blvd-ste-116",
+ "doordash": "",
+ "cuisine": "Japanese · Ramen & izakaya",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "ramen",
+   "label": "Ramen",
+   "emoji": "🍜"
+  },
+  {
+   "id": "rice",
+   "label": "Fried rice & yakisoba",
+   "emoji": "🍳"
+  }
+ ],
+ "items": [
+  {
+   "n": "Miso Ramen",
+   "p": 11.8,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Shoyu Ramen",
+   "p": 11.5,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Creamy Tonkotsu",
+   "p": 13.88,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Tan Tan Men",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Chashu Pork Ramen",
+   "p": 13.8,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Kimchi Pork Ramen",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Kaisen (Seafood) Ramen",
+   "p": 18.0,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 2,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Vegan Yasai Miso Ramen",
+   "p": 14.6,
+   "k": "main",
+   "c": [
+    "ramen"
+   ],
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Eboshi Fried Rice",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Eboshi House Made Curry Rice",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Sauce Yakisoba",
+   "p": 14.0,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Tori Kara Set",
+   "p": 13.8,
+   "k": "main",
+   "c": [
+    "rice"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Gyoza 6pc",
+   "p": 9.2,
+   "k": "side",
+   "share": true,
+   "pop": 5
+  },
+  {
+   "n": "Mini Gyoza 3pc",
+   "p": 5.2,
+   "k": "side",
+   "pop": 4
+  },
+  {
+   "n": "Tori Kara 6pc",
+   "p": 9.0,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Mini Eboshi Fried Rice",
+   "p": 7.6,
+   "k": "side",
+   "c": [
+    "ramen"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Edamame",
+   "p": 5.8,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Takoyaki",
+   "p": 8.0,
+   "k": "side",
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Mango Pudding",
+   "p": 2.8,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Mochi",
+   "p": 2.8,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "New York Cheesecake",
+   "p": 4.5,
+   "k": "dessert",
+   "pop": 2
+  },
+  {
+   "n": "Ramune",
+   "p": 3.8,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Calpico",
+   "p": 3.8,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Green Tea",
+   "p": 3.8,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Coke",
+   "p": 3.5,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

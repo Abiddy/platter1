@@ -1,0 +1,248 @@
+{
+ "slug": "red-car-brewery",
+ "name": "Red Car Brewery & Restaurant",
+ "addr": "1266 Sartori Ave",
+ "city": "Torrance, CA",
+ "lat": 33.8361,
+ "lng": -118.3405,
+ "website": "https://toast.app/r/red-car-brewery-restaurant/order",
+ "doordash": "",
+ "cuisine": "American · Brewpub",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "american",
+   "label": "Burgers & sandwiches",
+   "emoji": "🍔"
+  },
+  {
+   "id": "pizza",
+   "label": "Wood-oven pizza",
+   "emoji": "🍕"
+  },
+  {
+   "id": "plates",
+   "label": "Entrees",
+   "emoji": "🍽️"
+  }
+ ],
+ "items": [
+  {
+   "n": "American Classic Burger",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "BBQ Bacon Burger",
+   "p": 19.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Jalapeño Western Burger",
+   "p": 19.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 3,
+   "t": [
+    "spicy"
+   ]
+  },
+  {
+   "n": "Pulled Pork Sandwich",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Red Car Club Sandwich",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Butcher's Block Pizza",
+   "p": 19.95,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Pepperoni Pizza",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Margherita Classico",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Cellarman's Fish And Chips",
+   "p": 21.95,
+   "k": "main",
+   "c": [
+    "plates"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Paige's Mac and Cheese",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "plates"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chicken Picatta",
+   "p": 23.95,
+   "k": "main",
+   "c": [
+    "plates"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Pan Seared Salmon",
+   "p": 25.95,
+   "k": "main",
+   "c": [
+    "plates"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "El Prado Pretzel",
+   "p": 15.95,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Small Wings",
+   "p": 9.95,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Onion Rings",
+   "p": 14.95,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Side Garlic Fries",
+   "p": 7.95,
+   "k": "side",
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Small Caesar Salad",
+   "p": 6.95,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Cup Clam Chowder",
+   "p": 8.0,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Wood Oven Skillet Cookie",
+   "p": 9.95,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Triple Chocolate Brownie",
+   "p": 9.95,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Nutella Cheesecake",
+   "p": 8.95,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Hank Root Beer",
+   "p": 4.95,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Arnold Palmer",
+   "p": 3.95,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Lemonade",
+   "p": 3.95,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Coca-Cola",
+   "p": 3.95,
+   "k": "drink",
+   "pop": 2
+  }
+ ]
+}

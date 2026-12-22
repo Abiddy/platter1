@@ -1,0 +1,239 @@
+{
+ "slug": "the-crest-torrance",
+ "name": "The Crest Sports Bar & Grill",
+ "addr": "1625 Cabrillo Ave",
+ "city": "Torrance, CA",
+ "lat": 33.836,
+ "lng": -118.341,
+ "website": "",
+ "doordash": "https://order.online/store/-698433/",
+ "cuisine": "American · Sports bar",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "american",
+   "label": "Burgers & sandwiches",
+   "emoji": "🍔"
+  },
+  {
+   "id": "pizza",
+   "label": "Pizza",
+   "emoji": "🍕"
+  },
+  {
+   "id": "plates",
+   "label": "Plates",
+   "emoji": "🍽️"
+  }
+ ],
+ "items": [
+  {
+   "n": "Hamburger",
+   "p": 14.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Bacon Cheeseburger",
+   "p": 17.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Smash Burger",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Western Burger",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "The Best Old Town Philly Cheesesteak",
+   "p": 21.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Patty Melt",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Beef Dip",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Italian Sub",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "american"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Medium Cheese Pizza",
+   "p": 19.25,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Medium 1 Topping Pizza",
+   "p": 21.25,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Hawaiian Deluxe Pizza",
+   "p": 23.75,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Fish & Chips",
+   "p": 20.95,
+   "k": "main",
+   "c": [
+    "plates"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Chicken Parmesan Dinner",
+   "p": 20.95,
+   "k": "main",
+   "c": [
+    "plates"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Teriyaki Chicken with Rice",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "plates"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Spaghetti",
+   "p": 14.95,
+   "k": "main",
+   "c": [
+    "plates"
+   ],
+   "pop": 2
+  },
+  {
+   "n": "Wings",
+   "p": 17.95,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Garlic Bread",
+   "p": 4.95,
+   "k": "side",
+   "c": [
+    "pizza",
+    "plates"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Basket of Tater Tots",
+   "p": 6.95,
+   "k": "side",
+   "c": [
+    "american"
+   ],
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chili Cheese Fries",
+   "p": 13.95,
+   "k": "side",
+   "c": [
+    "american"
+   ],
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Fried Mozzarella Sticks",
+   "p": 10.95,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Jalapeño Poppers",
+   "p": 10.95,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  }
+ ]
+}

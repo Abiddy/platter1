@@ -1,0 +1,239 @@
+{
+ "slug": "fuego-cravings-lawndale",
+ "name": "Fuego Cravings",
+ "addr": "16711 Hawthorne Blvd",
+ "city": "Lawndale, CA",
+ "lat": 33.8835,
+ "lng": -118.3525,
+ "website": "https://www.toasttab.com/local/order/lawndale/r-11d429e1-44f4-4a84-b347-1dd9a1741193",
+ "doordash": "",
+ "cuisine": "Mexican · Birria",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "birria",
+   "label": "Birria",
+   "emoji": "🌮"
+  },
+  {
+   "id": "tacos",
+   "label": "Tacos & burritos",
+   "emoji": "🌯"
+  },
+  {
+   "id": "breakfast",
+   "label": "Breakfast",
+   "emoji": "🍳"
+  }
+ ],
+ "items": [
+  {
+   "n": "Quesabirrias (3)",
+   "p": 10.0,
+   "k": "main",
+   "c": [
+    "birria"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Birria Plate",
+   "p": 17.99,
+   "k": "main",
+   "c": [
+    "birria"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Birria Ramen",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "birria"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Birria Burrito",
+   "p": 14.99,
+   "k": "main",
+   "c": [
+    "birria"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Birria Fries",
+   "p": 14.99,
+   "k": "main",
+   "c": [
+    "birria"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Street Tacos (4)",
+   "p": 10.0,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "California Burrito",
+   "p": 15.99,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Surf & Turf Burrito",
+   "p": 15.99,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Carne Asada Plate",
+   "p": 17.99,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Protein Bowl",
+   "p": 10.0,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Fish Taco Special",
+   "p": 9.99,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "La California Torta",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "tacos"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Breakfast Burrito",
+   "p": 15.49,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "Chilaquiles Plate",
+   "p": 14.99,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Consome",
+   "p": 1.29,
+   "k": "side",
+   "c": [
+    "birria"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Chips and Guac",
+   "p": 6.99,
+   "k": "side",
+   "share": true,
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chips and Salsa",
+   "p": 5.99,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Rice",
+   "p": 2.99,
+   "k": "side",
+   "c": [
+    "tacos",
+    "birria"
+   ],
+   "pop": 2
+  },
+  {
+   "n": "Beans",
+   "p": 2.99,
+   "k": "side",
+   "c": [
+    "tacos",
+    "birria"
+   ],
+   "pop": 2
+  },
+  {
+   "n": "Churro Bites",
+   "p": 4.99,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Cheesecake",
+   "p": 6.99,
+   "k": "dessert",
+   "pop": 2
+  },
+  {
+   "n": "Aguas Frescas",
+   "p": 4.99,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Can Coke",
+   "p": 2.99,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

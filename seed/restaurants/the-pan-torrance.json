@@ -1,0 +1,275 @@
+{
+ "slug": "the-pan-torrance",
+ "name": "The Pan",
+ "addr": "3160 Pacific Coast Hwy",
+ "city": "Torrance, CA",
+ "lat": 33.7985,
+ "lng": -118.33,
+ "website": "https://toast.app/r/the-pan-torrance-3160-pacific-coast-hwy/order",
+ "doordash": "",
+ "cuisine": "Breakfast · American",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "breakfast",
+   "label": "Breakfast",
+   "emoji": "🍳"
+  },
+  {
+   "id": "sweet",
+   "label": "Pancakes & French toast",
+   "emoji": "🥞"
+  },
+  {
+   "id": "lunch",
+   "label": "Lunch",
+   "emoji": "🍔"
+  }
+ ],
+ "items": [
+  {
+   "n": "The Lumberjack",
+   "p": 21,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "\"Original\" Loaded Hash Browns",
+   "p": 19,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 5
+  },
+  {
+   "n": "Two Egg Breakfast",
+   "p": 18,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Classic Breakfast Burrito",
+   "p": 15,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "Chicken 'N' Waffles",
+   "p": 20,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "Short Rib Benedict",
+   "p": 22,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Lupe's Chilaquiles",
+   "p": 21,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Shaki's Strawberry Nutella French Toast",
+   "p": 16,
+   "k": "main",
+   "c": [
+    "sweet"
+   ],
+   "meal": "am",
+   "taste": "sweet",
+   "pop": 4
+  },
+  {
+   "n": "Cinnamon Roll Pancakes",
+   "p": 14,
+   "k": "main",
+   "c": [
+    "sweet"
+   ],
+   "meal": "am",
+   "taste": "sweet",
+   "pop": 4
+  },
+  {
+   "n": "Stack of Buttermilk",
+   "p": 14,
+   "k": "main",
+   "c": [
+    "sweet"
+   ],
+   "meal": "am",
+   "taste": "sweet",
+   "pop": 3
+  },
+  {
+   "n": "The Cast Iron Burger",
+   "p": 17,
+   "k": "main",
+   "c": [
+    "lunch"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Jinx's Fried Chicken Sandwich",
+   "p": 17,
+   "k": "main",
+   "c": [
+    "lunch"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Smoke House Pulled Pork Sandwich",
+   "p": 16,
+   "k": "main",
+   "c": [
+    "lunch"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Fish Tacos",
+   "p": 15,
+   "k": "main",
+   "c": [
+    "lunch"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Hash Browns",
+   "p": 5,
+   "k": "side",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "(2) Bacon Strips",
+   "p": 4,
+   "k": "side",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "Fresh Fruit",
+   "p": 5,
+   "k": "side",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Breakfast Potatoes",
+   "p": 5,
+   "k": "side",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "French Fries",
+   "p": 8,
+   "k": "side",
+   "c": [
+    "lunch"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Sweet Potato Fries",
+   "p": 9,
+   "k": "side",
+   "c": [
+    "lunch"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Sticky Fingers Buffalo Wings 5 pcs",
+   "p": 10,
+   "k": "side",
+   "c": [
+    "lunch"
+   ],
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Iced Spanish Latte",
+   "p": 7.0,
+   "k": "drink",
+   "pop": 4,
+   "meal": "am"
+  },
+  {
+   "n": "Coffee",
+   "p": 3.89,
+   "k": "drink",
+   "pop": 4,
+   "meal": "am"
+  },
+  {
+   "n": "Orange Juice",
+   "p": 4.89,
+   "k": "drink",
+   "pop": 3,
+   "meal": "am"
+  },
+  {
+   "n": "Homemade Horchata",
+   "p": 5.89,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Original Lemonade",
+   "p": 3.89,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

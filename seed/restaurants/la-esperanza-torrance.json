@@ -1,0 +1,256 @@
+{
+ "slug": "la-esperanza-torrance",
+ "name": "La Esperanza Restaurant",
+ "addr": "22832 S Western Ave",
+ "city": "Torrance, CA",
+ "lat": 33.817,
+ "lng": -118.309,
+ "website": "https://www.allmenus.com/ca/torrance/380366-la-esperanza-restaurant/menu/",
+ "doordash": "",
+ "cuisine": "Guatemalan · Salvadoran · Mexican",
+ "priceNote": "Prices from an older online menu and may have changed.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "guate",
+   "label": "Central American plates",
+   "emoji": "🫓"
+  },
+  {
+   "id": "mex",
+   "label": "Mexican",
+   "emoji": "🌮"
+  },
+  {
+   "id": "breakfast",
+   "label": "Breakfast",
+   "emoji": "🍳"
+  }
+ ],
+ "items": [
+  {
+   "n": "Pepian",
+   "p": 22.99,
+   "k": "main",
+   "c": [
+    "guate"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Pollo en Crema",
+   "p": 22.99,
+   "k": "main",
+   "c": [
+    "guate"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Hilachas",
+   "p": 23.99,
+   "k": "main",
+   "c": [
+    "guate"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Plato de Pupusas",
+   "p": 15.5,
+   "k": "main",
+   "c": [
+    "guate"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Carne Adobada",
+   "p": 24.99,
+   "k": "main",
+   "c": [
+    "guate"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Shuco",
+   "p": 11.99,
+   "k": "main",
+   "c": [
+    "guate"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Burrito Mojado",
+   "p": 17.99,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "3 Tacos con Arroz y Frijoles",
+   "p": 15.99,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "4 Flautas con Arroz y Frijoles",
+   "p": 16.99,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Quesadilla Grande",
+   "p": 15.99,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 2
+  },
+  {
+   "n": "Desayuno Chapin",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 4
+  },
+  {
+   "n": "Tipico Salvadoreno",
+   "p": 14.99,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Huevos Divorciados",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Chilaquiles",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Pupusa Revuelta",
+   "p": 5.99,
+   "k": "side",
+   "pop": 5
+  },
+  {
+   "n": "Tamal Guatemalteco",
+   "p": 6.99,
+   "k": "side",
+   "pop": 4
+  },
+  {
+   "n": "Chuchitos",
+   "p": 4.99,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Garlic-Parmesan Yuca Fries",
+   "p": 8.99,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Pan con Frijoles",
+   "p": 6.99,
+   "k": "side",
+   "meal": "am",
+   "pop": 2,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "3 Leches Cake",
+   "p": 8.99,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Napolitan Flan",
+   "p": 8.99,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Arroz en Leche",
+   "p": 7.99,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Horchata",
+   "p": 4.75,
+   "k": "drink",
+   "pop": 5
+  },
+  {
+   "n": "Jamaica",
+   "p": 3.25,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Tamarindo",
+   "p": 3.25,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Kolashampan Soda",
+   "p": 5.99,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Cafe de Olla",
+   "p": 5.99,
+   "k": "drink",
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Atol de Elote",
+   "p": 6.99,
+   "k": "drink",
+   "meal": "am",
+   "pop": 2
+  }
+ ]
+}

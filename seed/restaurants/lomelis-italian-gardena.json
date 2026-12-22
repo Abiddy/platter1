@@ -1,0 +1,263 @@
+{
+ "slug": "lomelis-italian-gardena",
+ "name": "Lomeli's Italian Restaurant",
+ "addr": "2223 W Redondo Beach Blvd",
+ "city": "Gardena, CA",
+ "lat": 33.892,
+ "lng": -118.317,
+ "website": "https://order.toasttab.com/online/lomelis-italian-restaurant-gardena-2223-w-redondo-beach-blvd",
+ "doordash": "",
+ "cuisine": "Italian · Pizza",
+ "priceNote": "Prices from the restaurant's own Toast ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "pasta",
+   "label": "Pasta & bakes",
+   "emoji": "🍝"
+  },
+  {
+   "id": "pizza",
+   "label": "Pizza",
+   "emoji": "🍕"
+  },
+  {
+   "id": "sandwich",
+   "label": "Subs",
+   "emoji": "🥪"
+  }
+ ],
+ "items": [
+  {
+   "n": "Lasagna Meat Sauce",
+   "p": 15.75,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Fettuccine Chicken Alfredo",
+   "p": 16.4,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Parmigiana",
+   "p": 16.95,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Baked Mostaccioli",
+   "p": 14.55,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Stuffed Shells",
+   "p": 15.45,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Ravioli",
+   "p": 13.75,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Shrimp Scampi",
+   "p": 19.45,
+   "k": "main",
+   "c": [
+    "pasta"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "10\" Deluxe Pizza",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "10\" Meat Lovers",
+   "p": 18.95,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "10\" Margherita",
+   "p": 16.45,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "10\" BBQ Chicken",
+   "p": 16.7,
+   "k": "main",
+   "c": [
+    "pizza"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Submarine 12\"",
+   "p": 14.95,
+   "k": "main",
+   "c": [
+    "sandwich"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Meatball Sandwich",
+   "p": 10.95,
+   "k": "main",
+   "c": [
+    "sandwich"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Parm Sandwich",
+   "p": 15.45,
+   "k": "main",
+   "c": [
+    "sandwich"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Torpedo 7\"",
+   "p": 10.25,
+   "k": "main",
+   "c": [
+    "sandwich"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Cheesy Garlic Bread",
+   "p": 3.95,
+   "k": "side",
+   "c": [
+    "pasta",
+    "pizza"
+   ],
+   "pop": 5,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Triple M (minestrone, meatball, garlic bread)",
+   "p": 10.95,
+   "k": "side",
+   "c": [
+    "pasta",
+    "sandwich"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Small Salad",
+   "p": 6.75,
+   "k": "side",
+   "c": [
+    "pasta",
+    "pizza"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Mozzarella Sticks",
+   "p": 9.85,
+   "k": "side",
+   "share": true,
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Caesar Salad",
+   "p": 10.45,
+   "k": "side",
+   "c": [
+    "pasta",
+    "pizza"
+   ],
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Tiramisu",
+   "p": 10.45,
+   "k": "dessert",
+   "pop": 4
+  },
+  {
+   "n": "Pistachio Cheesecake",
+   "p": 10.95,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Ice Cream",
+   "p": 4.45,
+   "k": "dessert",
+   "pop": 3
+  },
+  {
+   "n": "Coke",
+   "p": 3.75,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Strawberry Lemonade",
+   "p": 4.75,
+   "k": "drink",
+   "pop": 3
+  },
+  {
+   "n": "Iced Tea",
+   "p": 3.75,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

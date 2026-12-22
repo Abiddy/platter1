@@ -1,0 +1,161 @@
+{
+ "slug": "maui-chicken-poke-torrance",
+ "name": "Maui Chicken & Poke",
+ "addr": "4509 Sepulveda Blvd",
+ "city": "Torrance, CA",
+ "lat": 33.824,
+ "lng": -118.364,
+ "website": "",
+ "doordash": "https://order.online/store/-457169/",
+ "cuisine": "Hawaiian · Teriyaki",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "hawaiian",
+   "label": "Hawaiian plates",
+   "emoji": "🌺"
+  },
+  {
+   "id": "poke",
+   "label": "Poke",
+   "emoji": "🐟"
+  }
+ ],
+ "items": [
+  {
+   "n": "Teriyaki Chicken Bowl",
+   "p": 10.4,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Chicken Katsu Bowl",
+   "p": 11.7,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Teriyaki Chicken Plate",
+   "p": 17.9,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Teriyaki Chicken & Steak Combo Plate",
+   "p": 19.5,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Katsu & Teriyaki Plate",
+   "p": 18.2,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Bbq Short Ribs Plate",
+   "p": 23.4,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Garlic Shrimp Plate",
+   "p": 23.4,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Spam Fried Rice Plate",
+   "p": 19.5,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Boneless Hawaiian Wings Plate",
+   "p": 19.5,
+   "k": "main",
+   "c": [
+    "hawaiian"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Salmon with Avocado Bowl",
+   "p": 24.4,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Rainbow Poke Bowl",
+   "p": 24.4,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Spam Musubi",
+   "p": 7.79,
+   "k": "side",
+   "pop": 5
+  },
+  {
+   "n": "Fried Gyoza (8 Pc)",
+   "p": 7.79,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Fried Shrimp (3 Pc)",
+   "p": 6.5,
+   "k": "side",
+   "pop": 3
+  },
+  {
+   "n": "Wonton Soup",
+   "p": 15.75,
+   "k": "side",
+   "share": true,
+   "pop": 4
+  }
+ ]
+}

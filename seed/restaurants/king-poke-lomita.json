@@ -1,0 +1,161 @@
+{
+ "slug": "king-poke-lomita",
+ "name": "King Poke",
+ "addr": "2366 Pacific Coast Hwy",
+ "city": "Lomita, CA",
+ "lat": 33.7905,
+ "lng": -118.317,
+ "website": "",
+ "doordash": "https://order.online/store/-299596/",
+ "cuisine": "Poke",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "poke",
+   "label": "Poke",
+   "emoji": "🐟"
+  }
+ ],
+ "items": [
+  {
+   "n": "Original Poke Bowl",
+   "p": 13.75,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 5,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Special Poke Bowl",
+   "p": 13.75,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Spicy Tuna Bowl",
+   "p": 13.25,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 4,
+   "t": [
+    "seafood",
+    "spicy"
+   ]
+  },
+  {
+   "n": "Poke Plate",
+   "p": 19.98,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Garlic Glazed Salmon Sauté",
+   "p": 18.25,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Glazed Garlic Shrimp Plate",
+   "p": 17.75,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Teriyaki Salmon Sauté",
+   "p": 18.25,
+   "k": "main",
+   "c": [
+    "poke"
+   ],
+   "pop": 2,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Fish Tacos (2)",
+   "p": 6.0,
+   "k": "side",
+   "pop": 4,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "California Roll",
+   "p": 7.5,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "seafood"
+   ]
+  },
+  {
+   "n": "Seaweed Salad",
+   "p": 4.5,
+   "k": "side",
+   "pop": 3,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Miso Soup",
+   "p": 2.25,
+   "k": "side",
+   "pop": 4,
+   "t": [
+    "vegetarian"
+   ]
+  },
+  {
+   "n": "Chocolate Pocky",
+   "p": 2.75,
+   "k": "dessert",
+   "pop": 2
+  },
+  {
+   "n": "Japanese Green Tea",
+   "p": 3.0,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Coke",
+   "p": 2.5,
+   "k": "drink",
+   "pop": 3
+  }
+ ]
+}

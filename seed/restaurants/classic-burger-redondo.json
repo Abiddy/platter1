@@ -1,0 +1,228 @@
+{
+ "slug": "classic-burger-redondo",
+ "name": "Classic Burger",
+ "addr": "622 Torrance Blvd",
+ "city": "Redondo Beach, CA",
+ "lat": 33.8352,
+ "lng": -118.385,
+ "website": "",
+ "doordash": "https://order.online/store/-16738/",
+ "cuisine": "Burgers · Diner",
+ "priceNote": "Prices from the restaurant's own online ordering page.",
+ "v": 1,
+ "cravings": [
+  {
+   "id": "burger",
+   "label": "Burgers",
+   "emoji": "🍔"
+  },
+  {
+   "id": "breakfast",
+   "label": "Breakfast",
+   "emoji": "🍳"
+  },
+  {
+   "id": "mex",
+   "label": "Burritos & tacos",
+   "emoji": "🌯"
+  }
+ ],
+ "items": [
+  {
+   "n": "Double with Cheese",
+   "p": 11.25,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Bacon Burger",
+   "p": 10.25,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Avocado Burger",
+   "p": 10.25,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Pastrami Burger",
+   "p": 14.75,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Chili Burger",
+   "p": 10.25,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Hot Pastrami Sandwich",
+   "p": 14.99,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Patty Melt",
+   "p": 10.5,
+   "k": "main",
+   "c": [
+    "burger"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Bacon Breakfast Burrito",
+   "p": 13.99,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 5
+  },
+  {
+   "n": "Asada Breakfast Burrito",
+   "p": 14.5,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Breakfast Special",
+   "p": 15.25,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Pancake Combo",
+   "p": 15.25,
+   "k": "main",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Carne Asada Burrito",
+   "p": 14.5,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 4
+  },
+  {
+   "n": "Chicken Burrito",
+   "p": 13.5,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "1/2 Rotisserie Chicken",
+   "p": 18.99,
+   "k": "main",
+   "c": [
+    "mex"
+   ],
+   "pop": 3
+  },
+  {
+   "n": "Fries",
+   "p": 4.99,
+   "k": "side",
+   "c": [
+    "burger",
+    "mex"
+   ],
+   "pop": 5
+  },
+  {
+   "n": "Onion Ring",
+   "p": 8.6,
+   "k": "side",
+   "c": [
+    "burger"
+   ],
+   "share": true,
+   "pop": 4
+  },
+  {
+   "n": "Chili Cheese Fries",
+   "p": 9.99,
+   "k": "side",
+   "c": [
+    "burger"
+   ],
+   "share": true,
+   "pop": 3
+  },
+  {
+   "n": "Hashbrown",
+   "p": 5.99,
+   "k": "side",
+   "c": [
+    "breakfast"
+   ],
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Fountain Soda",
+   "p": 3.75,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Orange Bang",
+   "p": 4.25,
+   "k": "drink",
+   "pop": 4
+  },
+  {
+   "n": "Coffee",
+   "p": 3.75,
+   "k": "drink",
+   "meal": "am",
+   "pop": 3
+  },
+  {
+   "n": "Orange Juice",
+   "p": 3.99,
+   "k": "drink",
+   "meal": "am",
+   "pop": 2
+  }
+ ]
+}
