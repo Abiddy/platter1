@@ -1,5 +1,5 @@
 // FoodDecks (the iPhone app): places, admin-posted combo posts, likes, comments, pickup passes.
-// Data: DATA_DIR/fooddecks.json  { places:[], posts:[], likes:{postId:[device]}, comments:{postId:[...]}, passes:{code:{...}} }
+// Data: document 'fooddecks' (DATA_DIR/fooddecks.json, or Postgres)  { places:[], posts:[], likes:{postId:[device]}, comments:{postId:[...]}, passes:{code:{...}} }
 //
 // A place is a restaurant shown in the app. It can be linked to a Foodol restaurant (slug), which lets the
 // admin pick items (with photos) from its menu. Partners give a free item with a pickup pass; everyone else
@@ -9,7 +9,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 module.exports = function makeFD(ctx) {
-  const { DATA_DIR, send, readBody, isAdmin, writeJSON, getRestaurants } = ctx;
+  const { DATA_DIR, send, readBody, isAdmin, writeJSON, getRestaurants } = ctx; // writeJSON/readJSON go through store.js
   const FILE = path.join(DATA_DIR, 'fooddecks.json');
   const clean = (s, n = 80) => String(s ?? '').trim().slice(0, n);
   const money = (v) => Math.max(0, Math.min(9999, Math.round((+v || 0) * 100) / 100));
@@ -18,7 +18,7 @@ module.exports = function makeFD(ctx) {
   const abs = (u) => !u ? '' : /^https?:/.test(u) ? u : 'https://www.foodol.app' + u;
 
   let db = { places: [], posts: [], likes: {}, comments: {}, passes: {} };
-  try { if (fs.existsSync(FILE)) db = { ...db, ...JSON.parse(fs.readFileSync(FILE, 'utf8')) }; } catch (e) { console.error('fooddecks.json unreadable', e.message); }
+  const saved = ctx.readJSON(FILE); if (saved) db = { ...db, ...saved };
   const save = () => writeJSON(FILE, db);
 
   // First run: seed Crepe Heaven as a partner with two posts from its saved combos, so the feed isn't empty.

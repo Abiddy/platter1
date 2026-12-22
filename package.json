@@ -4,12 +4,16 @@
   "private": true,
   "description": "Foodol: picks your perfect combo at the restaurant",
   "scripts": {
-    "start": "node server.js"
+    "start": "node start.js",
+    "migrate": "node migrate.js"
   },
   "engines": {
     "node": ">=18"
   },
   "devDependencies": {
     "wrangler": "^4.158.0"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }

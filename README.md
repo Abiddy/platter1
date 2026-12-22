@@ -23,3 +23,18 @@ Foodol lives on a QR code at the restaurant. Guests answer two quick questions (
 static files from `public/`, orders in a SQLite-backed Durable Object.
 Set the `OWNER_KEY` secret in the Worker's settings for `/owner?key=...`.
 Local: `npx wrangler dev`. Deploy: connected GitHub repo, or `npx wrangler deploy`.
+
+## Postgres storage (optional)
+
+By default Foodol stores data as files in `DATA_DIR`. If `DATABASE_URL` is set, it stores everything in Postgres instead
+(`kv` for restaurants, aliases, the FoodDecks app data and the cookie secret; `events` for orders, guests, leads and contact messages).
+Readable views: `v_restaurants`, `v_orders`, `v_redemptions`, `v_guests`, `v_leads`, `v_contact`.
+Files are still written as a backup unless `STORE_BACKUP_FILES=0`.
+
+Move an existing deployment (the files are never changed or deleted):
+
+1. Add a Postgres database to the Railway project and give the web service `DATABASE_URL` = the database's connection string.
+2. Copy the data once from the volume: `node migrate.js --dry-run`, then `node migrate.js` (needs `DATABASE_URL` and `DATA_DIR`).
+3. Deploy. `npm start` runs `start.js`, which connects to Postgres, loads everything, then starts the server.
+
+Writes go to Postgres through an ordered queue and are flushed on shutdown, so a hard crash can lose the last few writes (the file backup keeps them).
