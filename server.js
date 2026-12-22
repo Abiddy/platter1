@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 // Foodol server: guest app per restaurant (foodol.app/<slug>), one-time codes,
 // restaurant portal (email + password), Foodol admin (password only).
-// No dependencies. Data lives in DATA_DIR (a Railway volume in production):
+// Data lives in Postgres when DATABASE_URL is set (see store.ts), otherwise in DATA_DIR (a Railway volume):
 //   restaurants.json  restaurants, their menus, free item and owner login
 //   orders.jsonl      order + redeem events
 //   guests.jsonl      guest emails per restaurant
@@ -12,22 +12,15 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const LEGAL = require("./legal");
+const store = require("./store");
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const OWNER_KEY = process.env.OWNER_KEY || 'dev';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || OWNER_KEY;
 const APP_URL = (process.env.APP_URL || 'https://www.foodol.app').replace(/\/$/, '');
 const PUBLIC = path.join(__dirname, 'public');
-const LOG = path.join(DATA_DIR, 'orders.jsonl');
-const GUESTS_LOG = path.join(DATA_DIR, 'guests.jsonl');
-const LEADS_LOG = path.join(DATA_DIR, 'leads.jsonl');
-const CONTACT_LOG = path.join(DATA_DIR, 'contact.jsonl');
-const REST_FILE = path.join(DATA_DIR, 'restaurants.json');
 const FIRST = 'sausalido';
 const OG_GENERIC = '7a0ab0e2-ee00-4d9d-a327-7715c344b96b'; // link-preview image: Foodol + "Let's pick the perfect meal" // the original restaurant; old data and old QR codes belong to it
-// Old link names that now point at another restaurant (after a merge or rename).
-const ALIAS_FILE = path.join(DATA_DIR, 'aliases.json');
-fs.mkdirSync(DATA_DIR, { recursive: true });
 /* ---------- helpers ---------- */
 const clean = (s, n = 80) => String(s ?? '').slice(0, n);
 const num = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round((+v || 0) * 100) / 100));
@@ -37,12 +30,8 @@ const escH = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 const RESERVED = new Set(['admin', 'portal', 'api', 'privacy', 'unsubscribe', 'owner', 'login', 'static', 'assets', 'index', 'app', 'www', 'foodol', 'help', 'terms']);
 const slugify = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 40);
 const validSlug = (s) => /^[a-z0-9][a-z0-9-]{1,39}$/.test(s) && !RESERVED.has(s);
-function writeJSON(file, data) { const tmp = file + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(data, null, 1)); fs.renameSync(tmp, file); }
 // Secret for signing cookies, kept on the volume so logins survive deploys.
-const SECRET_FILE = path.join(DATA_DIR, 'secret');
-if (!fs.existsSync(SECRET_FILE))
-    fs.writeFileSync(SECRET_FILE, crypto.randomBytes(32).toString('hex'));
-const SECRET = process.env.SESSION_SECRET || fs.readFileSync(SECRET_FILE, 'utf8').trim();
+const SECRET = process.env.SESSION_SECRET || store.secret(() => crypto.randomBytes(32).toString('hex'));
 const sign = (v) => crypto.createHmac('sha256', SECRET).update(v).digest('base64url');
 function makeToken(kind, sub, days) { const exp = Date.now() + days * 864e5; const body = `${kind}.${sub}.${exp}`; return body + '.' + sign(body); }
 function readToken(tok, kind) {
@@ -177,18 +166,13 @@ function cleanLibrary(list, ids, craves) {
     }).filter((pl) => pl.items.length && pl.n);
 }
 let aliases = {};
-try {
-    if (fs.existsSync(ALIAS_FILE))
-        aliases = JSON.parse(fs.readFileSync(ALIAS_FILE, 'utf8'));
-}
-catch {
-    aliases = {};
-}
+aliases = store.getJSON('aliases') || {};
 const go = (slug) => { let x = slug; for (let k = 0; k < 8 && aliases[x]; k++)
     x = aliases[x]; return x; };
 let restaurants = [];
-if (fs.existsSync(REST_FILE)) {
-    restaurants = JSON.parse(fs.readFileSync(REST_FILE, 'utf8'));
+const storedRestaurants = store.getJSON('restaurants');
+if (storedRestaurants) {
+    restaurants = storedRestaurants;
 }
 else {
     // First boot after the multi-restaurant upgrade: Sausalido gets the existing menu.
@@ -200,9 +184,9 @@ else {
     }
     catch { /* keep default */ }
     restaurants = [{ slug: FIRST, name: m.restaurant || 'Sausalido Cafe', menu: { free: m.free, items: m.items }, owner: null, createdAt: new Date().toISOString() }];
-    writeJSON(REST_FILE, restaurants);
+    store.setJSON('restaurants', restaurants);
 }
-const saveRestaurants = () => writeJSON(REST_FILE, restaurants);
+const saveRestaurants = () => store.setJSON('restaurants', restaurants);
 const findR = (slug) => { const s2 = go(slug); return restaurants.find((r) => r.slug === s2); };
 /* ---------- orders ---------- */
 const orders = new Map();
@@ -226,10 +210,8 @@ function libStats(r) {
             }
     return out;
 }
-if (fs.existsSync(LOG)) {
-    for (const line of fs.readFileSync(LOG, 'utf8').split('\n')) {
-        if (!line.trim())
-            continue;
+{
+    for (const line of store.lines('orders')) {
         try {
             const ev = JSON.parse(line);
             if (ev.type === 'order')
@@ -246,7 +228,7 @@ if (fs.existsSync(LOG)) {
         catch { /* skip bad line */ }
     }
 }
-const append = (ev) => fs.appendFileSync(LOG, JSON.stringify(ev) + '\n');
+const append = (ev) => store.append('orders', ev);
 function newCode(r) {
     for (;;) {
         const c = String(crypto.randomInt(1000, 10000));
@@ -256,10 +238,8 @@ function newCode(r) {
 }
 /* ---------- guests (per restaurant) ---------- */
 const guests = new Map(); // key "slug:email"
-if (fs.existsSync(GUESTS_LOG)) {
-    for (const line of fs.readFileSync(GUESTS_LOG, 'utf8').split('\n')) {
-        if (!line.trim())
-            continue;
+{
+    for (const line of store.lines('guests')) {
         try {
             const raw = JSON.parse(line);
             if (raw.wipe) {
@@ -280,7 +260,7 @@ function upsertGuest(r, email, patch) {
     const now = new Date().toISOString(), k = r + ':' + email;
     const g = { r, email, firstSeen: now, orders: 0, consent: false, unsub: false, ...(guests.get(k) || {}), ...patch, lastSeen: now };
     guests.set(k, g);
-    fs.appendFileSync(GUESTS_LOG, JSON.stringify(g) + '\n');
+    store.append('guests', g);
     return g;
 }
 const unsubToken = (r, email) => crypto.createHmac('sha256', 'foodol-unsub:' + OWNER_KEY).update(r === FIRST ? email : r + ':' + email).digest('hex').slice(0, 24);
@@ -763,7 +743,7 @@ http.createServer(async (req, res) => {
             return send(res, 400, { error: 'Please add your name and a message.' });
         if (!msg.email)
             return send(res, 400, { error: 'That email doesn’t look right.' });
-        fs.appendFileSync(CONTACT_LOG, JSON.stringify(msg) + '\n');
+        store.append('contact', msg);
         return send(res, 200, { ok: true });
     }
     /* restaurant sign-ups from the landing page */
@@ -778,7 +758,7 @@ http.createServer(async (req, res) => {
             return send(res, 400, { error: 'Please add your name and restaurant.' });
         if (!lead.email)
             return send(res, 400, { error: 'That email doesn’t look right.' });
-        fs.appendFileSync(LEADS_LOG, JSON.stringify(lead) + '\n');
+        store.append('leads', lead);
         return send(res, 200, { ok: true });
     }
     /* Foodol admin (password only) */
@@ -799,30 +779,27 @@ http.createServer(async (req, res) => {
         if (!isAdmin(req))
             return send(res, 401, { error: 'login needed' });
         if (p === '/api/admin/restaurants' && req.method === 'GET') {
-            const leads = fs.existsSync(LEADS_LOG) ? fs.readFileSync(LEADS_LOG, 'utf8').split('\n').filter(Boolean).map((l) => { try {
+            const leads = store.lines('leads').map((l) => { try {
                 return JSON.parse(l);
             }
             catch {
                 return null;
-            } }).filter(Boolean).reverse() : [];
+            } }).filter(Boolean).reverse();
             const cmap = new Map();
-            if (fs.existsSync(CONTACT_LOG))
-                for (const l of fs.readFileSync(CONTACT_LOG, 'utf8').split('\n')) {
-                    if (!l)
-                        continue;
-                    try {
-                        const m = JSON.parse(l);
-                        cmap.set(m.id, { ...(cmap.get(m.id) || {}), ...m });
-                    }
-                    catch { /* skip */ }
+            for (const l of store.lines('contact')) {
+                try {
+                    const m = JSON.parse(l);
+                    cmap.set(m.id, { ...(cmap.get(m.id) || {}), ...m });
                 }
+                catch { /* skip */ }
+            }
             const messages = [...cmap.values()].filter((m) => m.message).sort((a, b) => b.at.localeCompare(a.at));
             return send(res, 200, { restaurants: restaurants.map(publicRest), leads, messages, legalVersion: LEGAL.VERSION, appUrl: APP_URL, emailOn: !!process.env.RESEND_API_KEY });
         }
         const dm = p.match(/^\/api\/admin\/messages\/([a-f0-9]+)$/);
         if (dm && req.method === 'PATCH') {
             const b = await readBody(req);
-            fs.appendFileSync(CONTACT_LOG, JSON.stringify({ id: dm[1], done: !!b.done, doneAt: new Date().toISOString() }) + '\n');
+            store.append('contact', { id: dm[1], done: !!b.done, doneAt: new Date().toISOString() });
             return send(res, 200, { ok: true });
         }
         if (p === '/api/admin/restaurants' && req.method === 'POST') {
@@ -1036,7 +1013,7 @@ http.createServer(async (req, res) => {
             for (const [id, o] of orders)
                 if (o.r === r.slug)
                     orders.delete(id);
-            fs.appendFileSync(GUESTS_LOG, JSON.stringify({ wipe: r.slug, at }) + '\n');
+            store.append('guests', { wipe: r.slug, at });
             for (const [k, g] of guests)
                 if (g.r === r.slug)
                     guests.delete(k);
@@ -1069,7 +1046,7 @@ http.createServer(async (req, res) => {
                 if (aliases[a] === from.slug)
                     aliases[a] = to.slug;
             aliases[from.slug] = to.slug;
-            writeJSON(ALIAS_FILE, aliases);
+            store.setJSON('aliases', aliases);
             restaurants = restaurants.filter((r) => r !== from);
             saveRestaurants();
             return send(res, 200, { ok: true, into: publicRest(to), ordersMoved: moved });
@@ -1088,14 +1065,14 @@ http.createServer(async (req, res) => {
             for (const [id, o] of orders)
                 if (o.r === r.slug)
                     orders.delete(id);
-            fs.appendFileSync(GUESTS_LOG, JSON.stringify({ wipe: r.slug, at }) + '\n');
+            store.append('guests', { wipe: r.slug, at });
             for (const [k, g] of guests)
                 if (g.r === r.slug)
                     guests.delete(k);
             for (const a of Object.keys(aliases))
                 if (aliases[a] === r.slug)
                     delete aliases[a];
-            writeJSON(ALIAS_FILE, aliases);
+            store.setJSON('aliases', aliases);
             restaurants = restaurants.filter((x) => x !== r);
             saveRestaurants();
             console.log('[delete] restaurant', r.slug, 'deleted at', at);

@@ -3,8 +3,12 @@
     "target": "ES2022",
     "module": "commonjs",
     "moduleResolution": "node",
-    "lib": ["ES2022"],
-    "types": ["node"],
+    "lib": [
+      "ES2022"
+    ],
+    "types": [
+      "node"
+    ],
     "strict": true,
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
@@ -14,5 +18,11 @@
     "rootDir": ".",
     "outDir": "."
   },
-  "files": ["server.ts", "legal.ts"]
+  "files": [
+    "server.ts",
+    "legal.ts",
+    "store.ts",
+    "start.ts",
+    "migrate.ts"
+  ]
 }

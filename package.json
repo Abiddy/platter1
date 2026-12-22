@@ -4,17 +4,22 @@
   "private": true,
   "description": "Foodol: picks your perfect combo at the restaurant",
   "scripts": {
-    "start": "node server.js",
+    "start": "node start.js",
     "compile": "tsc -p . && tsc -p public",
     "typecheck": "tsc -p . --noEmit && tsc -p public --noEmit",
-    "test": "node --test"
+    "test": "node --test",
+    "migrate": "node migrate.js"
   },
   "engines": {
     "node": ">=18"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
     "typescript": "^5.9.3",
     "wrangler": "^4.158.0"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }

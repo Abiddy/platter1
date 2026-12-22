@@ -35,3 +35,17 @@ Never edit the generated `.js` files by hand.
 static files from `public/`, orders in a SQLite-backed Durable Object.
 Set the `OWNER_KEY` secret in the Worker's settings for `/owner?key=...`.
 Local: `npx wrangler dev`. Deploy: connected GitHub repo, or `npx wrangler deploy`.
+
+## Postgres storage (branch `postgres-storage`)
+
+By default Foodol stores data as JSON files in `DATA_DIR`. If `DATABASE_URL` is set, it stores everything in Postgres instead
+(`kv` for restaurants/aliases/secret, `events` for orders, guests, leads and contact messages). Readable views: `v_restaurants`,
+`v_orders`, `v_redemptions`, `v_guests`, `v_leads`, `v_contact`. Files are still written as a backup unless `STORE_BACKUP_FILES=0`.
+
+Move an existing deployment (the files are never changed or deleted):
+
+1. Add a Postgres database to the Railway project and give the web service the variable `DATABASE_URL` = the database's connection string.
+2. Copy the data once: `DATABASE_URL=... DATA_DIR=/path/to/volume node migrate.js --dry-run`, then without `--dry-run`.
+3. Deploy. `npm start` runs `start.js`, which connects to Postgres and then starts the server.
+
+Writes go to Postgres through an ordered queue and are flushed on shutdown, so a hard crash can lose the last few events (the file backup keeps them).
